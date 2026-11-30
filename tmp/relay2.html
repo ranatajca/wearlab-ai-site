@@ -1,8 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>relay2</title>
-<button id="b" style="font-size:40px;padding:40px;margin:60px">Open Higgsfield</button><pre id="log"></pre>
-<script>
-document.getElementById('b').onclick=()=>{window.hf=window.open('https://higgsfield.ai/lipsync-studio','_blank');document.getElementById('log').textContent+='opened '+(!!window.hf)+'\n'};
-addEventListener('message',async e=>{if(!e.data||!e.data.want)return;document.getElementById('log').textContent+='want '+e.data.want+'\n';
- for(const n of e.data.want){const b=await (await fetch(n,{cache:'no-store'})).arrayBuffer();e.source.postMessage({wl:n,buf:b},'*',[b])}
- e.source.postMessage({wl:'done'},'*')});
-</script>

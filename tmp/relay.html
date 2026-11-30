@@ -1,5 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>relay</title><script>
-(async()=>{const t=window.opener||window.parent;const names=(new URLSearchParams(location.search).get('f')||'').split(',');
-for(const n of names){const b=await (await fetch(n,{cache:'no-store'})).arrayBuffer();t.postMessage({wl:n,buf:b},'*',[b])}
-t.postMessage({wl:'done'},'*')})();
-</script>relay
