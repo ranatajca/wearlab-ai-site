@@ -1747,7 +1747,7 @@ addEventListener("scroll",()=>{if(!parTick)parTick=requestAnimationFrame(onScrol
 addEventListener("resize",()=>{if(!parTick)parTick=requestAnimationFrame(onScroll)});
 
 /* ================= HOME v3 + funnel ================= */
-const FUNNEL={optin:"",calendar:"",film:""}; /* ClickFunnels: opt-in webhook URL, calendar embed URL, film file */
+const FUNNEL={optin:"",calendar:"",film:"media/demo-film.mp4"}; /* ClickFunnels: opt-in webhook URL, calendar embed URL, film file */
 const INDIMG={auto:["media/showroom.jpg",0],hvac:["media/house-warm.jpg",0],dental:["media/chair-3.webp",1],"med-spa":["media/medspa-loop.jpg",0],"small-business":["media/street-lit.jpg",0],fashion:["media/look-1.webp",1]};
 const PDACC=[["Answers every lead before your competitor does","Calls, texts, web forms and DMs get a reply in seconds, at 11 AM or 11 PM. No voicemail and no “we'll get back to you.”"],
  ["Turns interest into booked appointments","It asks your questions, offers real times from your calendar, books the slot and confirms it. It follows up the next day if they go quiet."],
@@ -1818,8 +1818,8 @@ function bindWatch(){const f=$("#fnF"),em=$("#fn_email"),more=$("#fnMore");const
     try{sessionStorage.setItem("wl_lead",v.first_name)}catch(_){}
     location.hash="demo-video"})}
 function demoVideo(){let n="";try{n=sessionStorage.getItem("wl_lead")||""}catch(e){}return `<div class="dv"><div class="wrap">
-  <h1>${n?n.replace(/[<>&"]/g,"")+", here":"Here"}'s your demo</h1><p>Two and a half minutes on how an AI employee answers, books and follows up for a local business. Then pick a time and we'll set one up with your services and prices.</p>
-  <div class="dv-film">${FUNNEL.film?`<video controls playsinline preload="metadata" src="${FUNNEL.film}"></video>`:`<div class="ph"><b style="font-size:1.1rem;color:#fff">The demo film goes here</b><br><br>It is in production. Until it's in, you can talk to an AI employee live.<br><br><button class="pd-btn" data-call="">Talk to one live</button></div>`}</div>
+  <h1>${n?n.replace(/[<>&"]/g,"")+", here":"Here"}'s your demo</h1><p>A minute and a half on how an AI employee answers, books and follows up for a local business. Then pick a time and we'll set one up with your services and prices.</p>
+  <div class="dv-film">${FUNNEL.film?`<video controls playsinline preload="metadata" poster="media/demo-film.jpg" src="${FUNNEL.film}"></video>`:`<div class="ph"><b style="font-size:1.1rem;color:#fff">The demo film goes here</b><br><br>It is in production. Until it's in, you can talk to an AI employee live.<br><br><button class="pd-btn" data-call="">Talk to one live</button></div>`}</div>
   <div class="dv-book"><div><h2>Book your 20-minute call</h2><ol><li>Tell us your industry and what you sell.</li><li>We set up an AI employee with your services and prices before the call.</li><li>You hear it handle your own customers, live.</li></ol></div>
    <div class="dv-cal">${FUNNEL.calendar?`<iframe src="${FUNNEL.calendar}" title="Book a call" loading="lazy"></iframe>`:`<div><b>Your booking calendar goes here</b><p style="color:#666;font-size:.88rem;margin-top:8px">It connects to the ClickFunnels calendar step once the link is added.</p></div>`}</div></div>
 </div></div>`}
