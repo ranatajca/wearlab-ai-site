@@ -605,6 +605,129 @@ body.noir header.top .pill{background:#fff;color:#151413}
 .au .drow small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .au+.arrive{margin-top:0;border-radius:0}
 @media (max-width:700px){.au .rw-stage{min-height:470px}.au .tick[aria-current="true"]{flex:0 0 70px}.au .tick span{display:none}.au .ticks{gap:4px}.au-leads{width:76%;top:24%}.au-track{left:7%;right:7%}.au-lead p{font-size:.74rem}.au-track .mk{font-size:.5rem}.au-vig{background:linear-gradient(to top,rgba(4,5,8,.8),rgba(4,5,8,.25) 50%,rgba(4,5,8,.4))}}
+/* ============ HOME v3 (Podium structure) ============ */
+.pd{--d:#16161b;--d2:#1e1e25;--dl:rgba(255,255,255,.12);--lt:#ECEBE8;color:var(--ink)}
+.pd-bar{background:linear-gradient(90deg,#3a2c14,#1b1b22 40%,#1a2233);color:#fff;font-size:.82rem;display:flex;gap:14px;justify-content:center;align-items:center;padding:11px 16px;flex-wrap:wrap;text-align:center}
+.pd-bar b{font-weight:600}.pd-bar a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.pd-dark{background:var(--d);color:#fff;position:relative;overflow:hidden}
+.pd-dark::before{content:"";position:absolute;inset:0;background:radial-gradient(42% 60% at 0% 0%,rgba(214,150,60,.28),transparent 70%),radial-gradient(40% 60% at 100% 40%,rgba(70,100,190,.22),transparent 70%);pointer-events:none}
+.pd-dark>.wrap{position:relative;z-index:1}
+.pd-hero{text-align:center;padding:calc(84px + clamp(50px,8vh,100px)) 0 40px}body.noir header.top .ghost{color:#fff}
+.pd-chip{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--dl);background:rgba(255,255,255,.05);padding:8px 14px 8px 8px;border-radius:30px;margin-bottom:26px}
+.pd-chip i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#f0c36a,#3a6b54);display:grid;place-items:center;font-style:normal;font-size:.8rem}
+.pd-chip span{display:inline-block;min-width:13ch;text-align:left}
+.pd-hero h1{font-size:clamp(2.3rem,5.6vw,4.4rem);line-height:1.04;letter-spacing:-.03em;font-weight:500;max-width:17ch;margin:0 auto}
+.pd-hero h1 em{font-family:"Instrument Serif",serif;font-weight:400}
+.pd-hero p{max-width:56ch;margin:22px auto 0;color:rgba(255,255,255,.78);font-size:clamp(1rem,1.5vw,1.16rem);line-height:1.5}
+.pd-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.pd-btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#111;border-radius:40px;padding:15px 26px;font-weight:600;font-size:.95rem;box-shadow:0 0 0 0 rgba(255,255,255,.5),0 14px 40px -10px rgba(240,195,106,.55);transition:transform .3s var(--ease),box-shadow .3s}
+.pd-btn:hover{transform:translateY(-2px);box-shadow:0 0 0 6px rgba(255,255,255,.12),0 18px 50px -10px rgba(240,195,106,.7)}
+.pd-btn.dk{background:#16161b;color:#fff;box-shadow:0 14px 40px -14px rgba(0,0,0,.6)}
+.pd-btn.gh{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:none}
+.pd-proof{margin-top:70px;border-top:1px solid var(--dl);display:grid;grid-template-columns:repeat(3,1fr)}
+.pd-proof div{padding:26px 18px;text-align:center;border-left:1px solid var(--dl)}.pd-proof div:first-child{border-left:0}
+.pd-proof b{display:block;font-size:clamp(1.5rem,3vw,2.3rem);font-weight:500;letter-spacing:-.02em}
+.pd-proof span{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.pd-full{padding:clamp(70px,10vh,120px) 0}
+.pd-two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px);align-items:center}
+.pd-two h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.06;letter-spacing:-.03em;font-weight:500;margin-bottom:34px}
+.pd-acc{border-bottom:1px solid var(--dl);padding:18px 0;cursor:pointer;position:relative}
+.pd-acc h3{font-size:1.16rem;font-weight:500;color:rgba(255,255,255,.5);transition:color .4s}
+.pd-acc p{max-height:0;overflow:hidden;opacity:0;color:rgba(255,255,255,.78);font-size:.92rem;line-height:1.5;transition:max-height .6s var(--ease),opacity .5s,margin .5s}
+.pd-acc.on h3{color:#fff}.pd-acc.on p{max-height:120px;opacity:1;margin-top:10px}
+.pd-acc::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.pd-acc.on::after{animation:pdbar 6s linear forwards}@keyframes pdbar{to{transform:scaleX(1)}}
+.pd-more{display:inline-flex;gap:10px;align-items:center;margin-top:28px;font-weight:600;color:#fff}
+.pd-vis{position:relative;aspect-ratio:1.18;min-height:380px}
+.pd-vis::before{content:"";position:absolute;left:50%;top:50%;width:min(78%,440px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(255,255,255,.16);box-shadow:0 0 0 50px rgba(255,255,255,.018);animation:pdspin 60s linear infinite}
+@keyframes pdspin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.pd-sc{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
+.pd-sc.on{opacity:1}
+.pd-g{position:absolute;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:14px;padding:14px 16px;font-size:.88rem;line-height:1.4;color:#fff;opacity:0;transform:translateY(16px) scale(.97)}
+.pd-sc.on .pd-g{animation:pdin .7s var(--ease) forwards;animation-delay:calc(var(--i,0)*.55s + .15s)}
+@keyframes pdin{to{opacity:1;transform:none}}
+.pd-g small{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:#f0c36a;margin-bottom:6px}
+.pd-g.me{background:rgba(240,195,106,.16);border-color:rgba(240,195,106,.4)}
+.pd-g.wh{background:#f3f1ec;color:#151413;border-color:#fff}.pd-g.wh small{color:#8a6a1d}
+.pd-g.ok::after{content:"✓ Booked";display:inline-block;margin-left:10px;font-size:.7rem;color:#8fe3b6}
+.pd-light{background:var(--lt);padding:clamp(70px,10vh,120px) 0}
+.pd-h{text-align:center;max-width:820px;margin:0 auto 44px}
+.pd-h h2{font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.08;letter-spacing:-.03em;font-weight:500}
+.pd-h h2 em{font-family:"Instrument Serif",serif;font-weight:400}
+.pd-h p{color:var(--muted);margin-top:14px;font-size:1.04rem;line-height:1.5}
+.pd-dark .pd-h p{color:rgba(255,255,255,.72)}
+.pd-ind{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pd-ic{display:block;background:var(--d);color:#fff;border-radius:14px;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s}
+.pd-ic:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.pd-ic .t{padding:18px 20px 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:3px solid;border-image:linear-gradient(90deg,#f0c36a,#5b7fe0) 1}
+.pd-ic .t b{font-size:1.2rem;font-weight:500}.pd-ic .t span{font-size:.8rem;font-weight:600;white-space:nowrap}
+.pd-ic .im{height:190px;background:#e9e6df;overflow:hidden}
+.pd-ic .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}.pd-ic:hover .im img{transform:scale(1.06)}
+.pd-ic .im img.cut{object-fit:contain;padding:14px 10px 0;object-position:50% 100%}
+.pd-res{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pd-rt{background:var(--d);color:#fff;border-radius:18px;padding:34px 28px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.pd-rt::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 100% 0%,rgba(91,127,224,.3),transparent 70%)}
+.pd-rt>*{position:relative}
+.pd-rt b{font-size:clamp(2.4rem,4.6vw,3.6rem);font-weight:500;letter-spacing:-.03em;color:#9db4ff;line-height:1}
+.pd-rt p{font-size:1.02rem;line-height:1.4;margin-top:12px}.pd-rt span{font-size:.8rem;color:rgba(255,255,255,.6)}
+.pd-tb{border:1px solid var(--dl);border-radius:18px;overflow:hidden;max-width:1040px;margin:0 auto}
+.pd-tr{display:grid;grid-template-columns:.8fr 1fr 1.1fr;border-top:1px solid var(--dl)}.pd-tr:first-child{border-top:0}
+.pd-tr>*{padding:18px 22px;font-size:.95rem}
+.pd-tr .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);display:flex;align-items:center}
+.pd-tr .b{color:rgba(255,255,255,.55)}.pd-tr .a{background:rgba(240,195,106,.1);color:#fff;font-weight:500}
+.pd-tr.hd>*{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.pd-team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pd-tm{background:#fff;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.pd-tm .who{display:flex;gap:12px;align-items:center}
+.pd-tm .av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:"Instrument Serif",serif;font-style:italic;font-size:1.3rem}
+.pd-tm .who b{font-size:1.1rem;font-weight:500;display:block}.pd-tm .who small{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pd-tm .say{background:var(--lt);border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.86rem;line-height:1.4;flex:1}
+.pd-tm button{align-self:flex-start;background:#16161b;color:#fff;border-radius:30px;padding:11px 18px;font-size:.84rem;font-weight:600}
+.pd-end{text-align:center;padding:clamp(80px,12vh,140px) 0}
+.pd-end h2{font-size:clamp(2rem,4.4vw,3.6rem);letter-spacing:-.03em;font-weight:500;line-height:1.06;max-width:20ch;margin:0 auto}
+.pd-pick{position:fixed;inset:0;z-index:8000;background:rgba(8,8,10,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .4s}
+.pd-pick.on{opacity:1;pointer-events:auto}
+.pd-pk{background:#16161b;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:14px;max-width:940px;width:100%;padding:34px clamp(18px,4vw,40px) 26px;text-align:center;position:relative;max-height:92vh;overflow:auto}
+.pd-pk h2{font-size:clamp(1.5rem,3.2vw,2.3rem);font-weight:500;letter-spacing:-.02em;max-width:22ch;margin:0 auto}
+.pd-pk>p{color:rgba(255,255,255,.75);margin:12px 0 24px;font-size:.95rem}
+.pd-pk .x{position:absolute;right:14px;top:12px;color:#fff;font-size:1.5rem;padding:6px 10px;background:none;border:0;cursor:pointer}
+.pd-pg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pd-pg a{position:relative;height:150px;border-radius:10px;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;padding:14px;text-align:left;color:#fff;background:#222}
+.pd-pg a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .4s,transform 1s var(--ease)}.pd-pg a:hover img{opacity:.8;transform:scale(1.05)}
+.pd-pg a b,.pd-pg a span{position:relative;font-weight:500;font-size:1.02rem}
+.pd-pk .oth{display:inline-block;margin-top:20px;color:#fff;font-weight:600}
+/* funnel */
+.fn{min-height:100vh;background:#16161b;position:relative;display:grid;place-items:center;padding:110px 18px 70px;overflow:hidden}
+.fn-bg{position:absolute;inset:-4%;background:url(media/street-lit.jpg) center/cover;filter:blur(18px) brightness(.5);transform:scale(1.06)}
+.fn-in{position:relative;width:100%;max-width:820px}
+.fn-card{background:rgba(22,22,27,.92);border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:clamp(24px,4vw,44px);box-shadow:0 50px 120px -30px rgba(0,0,0,.8)}
+.fn-card h1{font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.1;letter-spacing:-.02em;font-weight:500}
+.fn-card ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.fn-card li{display:flex;gap:10px;font-size:.92rem;color:rgba(255,255,255,.88)}.fn-card li::before{content:"✓";color:#9db4ff}
+.fn-f{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.fn-f input{width:100%;background:#fff;color:#111;border:0;border-radius:6px;padding:13px 14px;font-size:.92rem}
+.fn-more{display:grid;gap:10px;max-height:0;overflow:hidden;opacity:0;transition:max-height .7s var(--ease),opacity .5s}
+.fn-more.on{max-height:320px;opacity:1}
+.fn-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fn-f button{background:#0b0b0e;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:13px;font-weight:600;font-size:.92rem;box-shadow:0 0 22px -4px rgba(240,195,106,.5)}
+.fn-f small{color:rgba(255,255,255,.55);font-size:.66rem;line-height:1.5;margin-top:8px}
+.fn-f .err{color:#ffb0a6;font-size:.78rem;min-height:1em}
+.fn-pr{display:flex;gap:26px;justify-content:space-between;align-items:center;color:#fff;margin-top:34px;flex-wrap:wrap}
+.fn-pr h3{font-size:1.3rem;font-weight:500;max-width:16ch}
+.fn-pr div{display:flex;gap:26px}.fn-pr b{display:block;font-size:1.7rem;font-weight:500;color:#9db4ff}.fn-pr span{font-size:.74rem;color:rgba(255,255,255,.7)}
+.dv{background:#16161b;color:#fff;padding:130px 0 90px}
+.dv h1{font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:500;letter-spacing:-.02em;text-align:center}
+.dv>.wrap>p{text-align:center;color:rgba(255,255,255,.72);margin:12px auto 30px;max-width:56ch}
+.dv-film{max-width:980px;margin:0 auto;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0c0c10;border:1px solid rgba(255,255,255,.14);position:relative;display:grid;place-items:center}
+.dv-film video{width:100%;height:100%;object-fit:cover}
+.dv-film .ph{text-align:center;padding:20px;color:rgba(255,255,255,.75);font-size:.9rem}
+.dv-book{max-width:980px;margin:44px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.dv-book h2{font-size:1.7rem;font-weight:500;letter-spacing:-.02em}
+.dv-book ol{margin:16px 0 0;padding-left:18px;display:grid;gap:10px;color:rgba(255,255,255,.82);font-size:.94rem}
+.dv-cal{background:#fff;color:#111;border-radius:14px;min-height:300px;overflow:hidden;display:grid;place-items:center;text-align:center;padding:26px}
+.dv-cal iframe{width:100%;height:640px;border:0}
+@media (max-width:820px){header.top .ghost.sm{display:none}.pd-bar span{display:none}.pd-bar{font-size:.76rem;padding:9px 12px}}
+@media (max-width:900px){.pd-two,.fn-card,.dv-book{grid-template-columns:1fr}.pd-ind,.pd-res,.pd-team{grid-template-columns:1fr}.pd-pg{grid-template-columns:1fr 1fr}.pd-pg a{height:110px}.pd-proof{grid-template-columns:1fr}.pd-proof div{border-left:0;border-top:1px solid var(--dl)}.pd-proof div:first-child{border-top:0}.pd-tr{grid-template-columns:1fr 1fr}.pd-tr .k{grid-column:1/-1;padding-bottom:0}.pd-vis{min-height:420px;aspect-ratio:auto}}
 /* ============ service stages ============ */
 .rw.svc .rw-stage{background:radial-gradient(58% 46% at 50% 104%,color-mix(in srgb,var(--tint) 70%,transparent),transparent 72%)}
 .tstat{display:inline-flex;gap:8px;align-items:center;font-size:.72rem;font-weight:500;padding:7px 13px;border-radius:30px;background:color-mix(in srgb,var(--go) 13%,transparent);color:#126a3f;margin:2px 0 16px}
@@ -658,10 +781,10 @@ body.noir header.top .pill{background:#fff;color:#151413}
 <header class="top"><div class="wrap">
   <a class="brand" href="#home">WearLab <em>AI</em></a>
   <nav class="links" id="links" aria-label="Industries"></nav>
-  <button class="pill sm" data-call="">Talk to one live</button>
+  <span style="display:flex;gap:10px;align-items:center"><button class="ghost sm" data-call="" style="font-size:.84rem">Talk to one live</button><a class="pill sm" href="#watch-demo">Watch a demo</a></span>
 </div></header>
 <main id="app"></main>
-<footer><div class="wrap"><span>WearLab AI · preview build</span><span>Demo AI employees answer for made-up businesses. Calculator results are estimates from the numbers you enter.</span></div></footer>
+<footer><div class="wrap"><span>WearLab AI</span><span>Demo AI employees answer for made-up businesses. Calculator results are estimates from the numbers you enter.</span></div></footer>
 
 <div class="callwrap" id="callwrap" role="dialog" aria-modal="true" aria-label="Live call">
   <button class="scrim" data-endcall aria-label="End call"></button>
@@ -844,7 +967,7 @@ function journeyHTML(key,tabs){return `${tabs?`<div class="tabs" role="group" ar
 function calcHTML(key,tabs){const c=I[key].calc;
   return `${tabs?`<div class="tabs" role="group" aria-label="Industry">${ORDER.map(k=>`<button data-c="${k}" aria-pressed="${k===key}">${I[k].nav}</button>`).join("")}</div>`:""}
   <div class="calc"><div class="calc-in"><h3>${c.title}</h3>${c.f.map(f=>`<div class="field"><label for="f_${f[0]}"><span>${f[1]}</span><output id="o_${f[0]}"></output></label><input type="range" id="f_${f[0]}" min="${f[2]}" max="${f[3]}" value="${f[4]}" step="${f[5]}"></div>`).join("")}</div>
-  <div class="calc-out"><span class="eyebrow">Revenue brought back each month</span><div class="big" id="r_month"></div><div class="r"><span>Per year</span><b id="r_year"></b></div><div class="r"><span>Lost each month today</span><b id="r_lost"></b></div><div class="r"><span>Customers recovered a month</span><b id="r_cust"></b></div><a class="pill" href="#demo">Get this for my business</a></div></div>
+  <div class="calc-out"><span class="eyebrow">Revenue brought back each month</span><div class="big" id="r_month"></div><div class="r"><span>Per year</span><b id="r_year"></b></div><div class="r"><span>Lost each month today</span><b id="r_lost"></b></div><div class="r"><span>Customers recovered a month</span><b id="r_cust"></b></div><a class="pill" href="#watch-demo">Get this for my business</a></div></div>
   <p class="note">Starting figures are placeholders, not benchmarks. Set the sliders to your own numbers. The maths: volume × share that are real × share you would win × value × share recovered.</p>`}
 function bindCalc(key,tabs){const c=I[key].calc,g=id=>+$("#f_"+id).value;
   const run=()=>{c.f.forEach(f=>{const v=g(f[0]);$("#o_"+f[0]).textContent=f[6]==="$"?money(v):v.toLocaleString("en-US")+f[6]});
@@ -859,14 +982,7 @@ const faq=`<section id="faq-sec"><div class="wrap"><div class="sec-head"><span c
   <details><summary>Does it work with the booking system I already use?</summary><p>It is built to work inside your existing calendar, CRM or job system so nothing is re-entered. On the demo call we check your exact tools and tell you plainly what connects and what does not.</p></details>
   <details><summary>What happens when it doesn't know something?</summary><p>It says so, takes the details and hands the conversation to your team with a summary. You choose the topics it must always pass to a person, such as medical questions, price negotiations or complaints.</p></details>
   <details><summary>Will customers know they are talking to AI?</summary><p>Yes. It says so whenever it is asked.</p></details></div></div></section>`;
-const demo=`<section id="demo-sec"><div class="wrap"><div class="cta">
-  <div style="display:flex;flex-direction:column;gap:16px"><h2>Put one to work in <em>your</em> business.</h2><p class="lede">A 20-minute call. We set up an AI employee with your services and prices beforehand, so you hear it handle your own customers.</p></div>
-  <form id="demoF" novalidate>
-    <label for="d_ind">Your industry<select id="d_ind">${ORDER.map(k=>`<option value="${k}">${I[k].nav}</option>`).join("")}</select></label>
-    <label for="d_size">How many locations do you run?<select id="d_size"><option>1</option><option>2 to 5</option><option>6 or more</option><option>Not open yet</option></select></label>
-    <label for="d_name">Your name<input id="d_name" autocomplete="name"></label>
-    <label for="d_phone">Phone or email<input id="d_phone"></label>
-    <button class="pill" type="submit">Book my demo</button><div id="formMsg" role="status"></div></form></div></div></section>`;
+const demo=`<section class="pd pd-dark" id="demo-sec"><div class="wrap pd-end"><h2>See it book appointments for a business like yours.</h2><div class="pd-cta"><a class="pd-btn" href="#watch-demo">Watch a demo</a><button class="pd-btn gh" data-call="">Talk to one live</button></div></div></section>`;
 function bindForm(key){const f=$("#demoF");if(!f)return;if(I[key])$("#d_ind").value=key;
   f.addEventListener("submit",e=>{e.preventDefault();const ok=["d_name","d_phone"].every(id=>$("#"+id).value.trim());
     $("#formMsg").textContent=ok?"This preview is not connected to a booking system yet, so nothing was sent.":"Add your name and a way to reach you."})}
@@ -893,7 +1009,7 @@ function home(){return `
   <div class="hero" id="heroCopy">
     <h1 class="headline"><span>Never miss</span><span>a customer <em>again.</em></span></h1>
     <p class="sub"><span>AI employees that answer every call, text and DM in seconds, </span><span>book the job, follow up and get you paid. Day and night.</span></p>
-    <div class="actions"><button class="pill" data-call="">Talk to one now</button><a class="ghost" href="#demo">Book a demo</a></div>
+    <div class="actions"><button class="pill" data-call="">Talk to one now</button><a class="ghost" href="#watch-demo">Book a demo</a></div>
   </div>
   <span class="scrollcue" id="heroCue">Scroll</span>
   <nav class="strip" id="heroStrip" aria-label="Industries">${ORDER.map(k=>`<a href="#${k}"><i></i>${I[k].nav}</a>`).join("")}</nav>
@@ -916,7 +1032,7 @@ function home(){return `
 <section id="live-sec" class="band-img" data-sec><img class="bgimg" src="media/day-sky.jpg" alt="" data-par="-0.13"><div class="wrap"><div class="sec-head"><span class="eyebrow"><i class="dot"></i>On shift now</span><h2>Don't take our word for it. <em>Call one.</em></h2><p class="lede">Pick one, play the customer and try to trip it up. It's a real voice call, right here on the page.</p></div>
   <div class="grid cast">${ORDER.map((k,i)=>{const d=I[k];return `<button class="member" data-call="${k}" data-par="${[.07,-.05,.11][i%3]}"><span class="who"><span class="av" style="background:${d.tint}">${d.agent[0]}</span><span><b>${d.agent}</b><small>${d.nav} · ${d.ch}</small></span></span><q>“${d.tryq[0]}”</q><span class="cta"><i>${PHONE}</i>Talk to ${d.agent}</span></button>`}).join("")}</div></div></section>
 <section id="journey-sec" data-sec><div class="ghostword" data-parx="0.22" style="top:auto;bottom:4%;left:-30vw">LEARN → BUILD → ON SHIFT</div><div class="wrap"><div class="jgrid">
-  <div class="jstick"><span class="eyebrow">How it works</span><h2>We set it up. You <em>approve</em> it. It goes to work.</h2><p class="lede">No software for your team to learn. You keep your number, your calendar and the system you already run on.</p><div><a class="pill" href="#demo">Book a demo</a></div></div>
+  <div class="jstick"><span class="eyebrow">How it works</span><h2>We set it up. You <em>approve</em> it. It goes to work.</h2><p class="lede">No software for your team to learn. You keep your number, your calendar and the system you already run on.</p><div><a class="pill" href="#watch-demo">Book a demo</a></div></div>
   <div>${[["We learn your business","One call about your services, prices, hours and the rules for what always goes to a person.","Your price list · your rules"],["We build and connect it","Your AI employee is set up on your phone number, calendar and job system. You test it before a single customer does.","Phone · calendar · CRM or job system"],["It goes on shift","You see every conversation in one inbox and get a brief each morning. We keep tuning it as you grow.","One inbox · daily brief"]].map((x,i)=>`<div class="jstep"><div class="num" data-par="${(.03+i*.012).toFixed(3)}">0${i+1}</div><div><h3>${x[0]}</h3><p>${x[1]}</p><div class="sys">${x[2]}</div></div></div>`).join("")}</div></div></div></section>
 <section id="calc-sec" data-sec style="padding-top:20px"><div class="wrap"><div class="sec-head"><span class="eyebrow">Calculator</span><h2>What are missed leads costing <em>you?</em></h2></div><div id="calcWrap">${calcHTML(sel.calc,true)}</div></div></section>
 ${faq}
@@ -1081,7 +1197,7 @@ function stageHTML(key){const S=STG[key],d=I[key];return `
     <ul class="items" id="rwItems"></ul>
     <button class="asknoor" data-call="${key}"><span class="av" style="background:${d.tint}">${d.agent[0]}</span><span><b>${S.ask}</b><br><span style="color:var(--muted)">${S.ask2}</span></span></button>
     ${S.shop?`<div class="bundle"><p id="rwmsg" role="status"></p><div class="row"><div><b style="font-size:.84rem;font-weight:500">Complete the look</b><small>All three pieces, one tap</small></div><div><span id="rwDeal"></span></div></div>
-      <button class="bigbtn" id="rwAll">Add full look to bag →</button></div>`:`<div class="bundle"><button class="bigbtn" data-call="${key}">Talk to ${d.agent} live →</button><a class="ghost" href="#demo">Book a demo</a></div>`}</aside>
+      <button class="bigbtn" id="rwAll">Add full look to bag →</button></div>`:`<div class="bundle"><button class="bigbtn" data-call="${key}">Talk to ${d.agent} live →</button><a class="ghost" href="#watch-demo">Book a demo</a></div>`}</aside>
 </div>`}
 const playbook=(cells)=>`<div class="pbook">${cells.map((c,i)=>`<div class="pcell"><span class="n">0${i+1}</span><h3>${c[0]}</h3><p>${c[1]}</p><div class="chips">${c[2].map(x=>`<i>${x}</i>`).join("")}</div></div>`).join("")}</div>`;
 function fashion(){const d=I.fashion;return `${stageHTML("fashion")}
@@ -1092,7 +1208,7 @@ function fashion(){const d=I.fashion;return `${stageHTML("fashion")}
    <li><b>Then we design</b><span>A storefront idea built around your brand, not a theme a thousand other stores are using.</span></li>
    <li><b>Then we automate</b><span>${d.agent} runs the plays behind it, inside Shopify, every hour of the day.</span></li>
    <li><b>Then we measure</b><span>Every idea is judged on conversion and revenue. If it doesn't earn its place, we change it.</span></li></ul>
-   <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="pill" href="#demo">Get ideas for my store</a><button class="ghost" data-call="fashion">Talk to ${d.agent} live</button></div></div></div></div></section>
+   <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="pill" href="#watch-demo">Get ideas for my store</a><button class="ghost" data-call="fashion">Talk to ${d.agent} live</button></div></div></div></div></section>
 <section data-sec style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow"><i class="dot"></i>AI employees for fashion brands on Shopify</span><h2>The look gets the click. ${d.agent} handles <em>everything after.</em></h2><p class="lede">${d.agent} is the AI employee we put inside your store. She talks to shoppers in chat, text, WhatsApp, Instagram and on the phone, and she can act on what they say: carts, orders, exchanges, restocks, campaigns.</p></div>
   ${playbook(PBOOK)}
   <p class="muted-s" style="margin-top:16px">The tags are the parts of Shopify each play reads or writes.</p></div></section>
@@ -1102,7 +1218,7 @@ function fashion(){const d=I.fashion;return `${stageHTML("fashion")}
 ${faq}${demo}`}
 function page(key){const d=I[key],S=STG[key];return `${stageHTML(key)}
 <section data-sec><div class="wrap"><div class="sec-head"><span class="eyebrow"><i class="dot"></i>AI employees for ${d.low}</span><h2>${S.h2}</h2><p class="lede">${d.lede}</p>
-  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#demo">Book a demo</a></div></div>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#watch-demo">Book a demo</a></div></div>
   ${playbook(S.book)}
   <p class="muted-s" style="margin-top:16px">The tags are the systems each job reads or writes. We connect to the ones you already use.</p></div></section>
 <section id="journey-sec" style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow">From hello to booked</span><h2>One customer, <em>five</em> moments ${d.agent} owns.</h2></div>
@@ -1139,11 +1255,11 @@ function cinePage(key){const d=I[key],S=STG[key],C=CINE[key],A=C.arrive;return `
 ${A.img?`<section class="arrive${A.collection?" coll":""}" data-sec><img class="bgimg" src="${A.img}" alt="" data-par="-0.08"><div class="wrap" style="position:relative;z-index:2;width:100%"><span class="eyebrow">${A.eyebrow}</span><h2 style="margin-top:14px">${A.h2}</h2>
   <div class="handoff">${A.hand.map(h=>`<span><small>${h[0]}</small>${h[1]}</span>`).join("")}</div>
   <p class="lede">${A.lede}</p>
-  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:22px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#demo">Book a demo</a></div></div></section>`
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:22px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#watch-demo">Book a demo</a></div></div></section>`
  :`<section class="arrive plain" data-sec><div class="wrap" style="width:100%"><span class="eyebrow">${A.eyebrow}</span><h2 style="margin-top:14px">${A.h2}</h2>
   <div class="handoff">${A.hand.map(h=>`<span><small>${h[0]}</small>${h[1]}</span>`).join("")}</div>
   <p class="lede">${A.lede}</p>
-  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:22px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#demo">Book a demo</a></div></div></section>`}
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:22px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#watch-demo">Book a demo</a></div></div></section>`}
 <section data-sec><div class="wrap"><div class="sec-head"><span class="eyebrow"><i class="dot"></i>AI employees for ${d.low}</span><h2>${S.h2}</h2><p class="lede">${d.lede}</p></div>
   ${playbook(S.book)}
   <p class="muted-s" style="margin-top:16px">The tags are the systems each job reads or writes. We connect to the ones you already use.</p></div></section>
@@ -1210,12 +1326,12 @@ function medspaPage(){const d=I["med-spa"],S=STG["med-spa"],C=CINE["med-spa"],A=
     <div class="ms-stats"><div><b id="msD">0</b><span>Deposits</span></div><div><b id="msR">0</b><span>Reviews asked</span></div><div><b id="msM">No</b><span>Member</span></div></div>
     <ul class="items" id="msRows">${MSP.slice(0,5).map((L,i)=>`<li class="drow" data-r="${i}"><span class="dch">0${i+1}</span><div><b>${L.play}</b><small>${L.chip}</small></div><span class="dst">Waiting</span></li>`).join("")}</ul>
     <button class="asknoor" data-call="${key}"><span class="av" style="background:${d.tint}">${d.agent[0]}</span><span><b>Hear ${d.agent} take a call.</b><br><span style="color:var(--muted)">Play the client. She books your consult on a real voice call.</span></span></button>
-    <div class="bundle"><button class="bigbtn" data-call="${key}">Talk to ${d.agent} live →</button><a class="ghost" href="#demo">Book a demo</a></div></aside>
+    <div class="bundle"><button class="bigbtn" data-call="${key}">Talk to ${d.agent} live →</button><a class="ghost" href="#watch-demo">Book a demo</a></div></aside>
 </div>
 <section class="arrive coll" data-sec><img class="bgimg" src="${A.img}" alt="" data-par="-0.08"><div class="wrap" style="position:relative;z-index:2;width:100%"><span class="eyebrow">${A.eyebrow}</span><h2 style="margin-top:14px">${A.h2}</h2>
   <div class="handoff">${A.hand.map(h=>`<span><small>${h[0]}</small>${h[1]}</span>`).join("")}</div>
   <p class="lede">${A.lede}</p>
-  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:22px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#demo">Book a demo</a></div></div></section>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:22px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#watch-demo">Book a demo</a></div></div></section>
 <section data-sec><div class="wrap"><div class="sec-head"><span class="eyebrow"><i class="dot"></i>AI employees for ${d.low}</span><h2>${S.h2}</h2><p class="lede">${d.lede}</p></div>
   ${playbook(S.book)}
   <p class="muted-s" style="margin-top:16px">The tags are the systems each job reads or writes. We connect to the ones you already use.</p></div></section>
@@ -1294,10 +1410,10 @@ function hvacPage(){const key="hvac",d=I.hvac,S=STG.hvac,IT=S.items;return `
     <div class="dn-meter"><b id="hvN">0</b><span>of 4 jobs handled</span><i><u id="hvBar"></u></i></div>
     <ul class="items" id="hvRows">${IT.map((L,i)=>`<li class="drow" data-r="${i}"><span class="dch">0${i+1}</span><div><b>${L.play}</b><small>${L.name.split(" · ")[0]} · ${L.stat}</small></div><span class="dst">Open</span></li>`).join("")}</ul>
     <button class="asknoor" data-call="${key}"><span class="av" style="background:${d.tint}">${d.agent[0]}</span><span><b>${S.ask}</b><br><span style="color:var(--muted)">${S.ask2}</span></span></button>
-    <div class="bundle"><button class="bigbtn" data-call="${key}">Talk to ${d.agent} live →</button><a class="ghost" href="#demo">Book a demo</a></div></aside>
+    <div class="bundle"><button class="bigbtn" data-call="${key}">Talk to ${d.agent} live →</button><a class="ghost" href="#watch-demo">Book a demo</a></div></aside>
 </div>
 <section data-sec><div class="wrap"><div class="sec-head"><span class="eyebrow"><i class="dot"></i>AI employees for ${d.low}</span><h2>${S.h2}</h2><p class="lede">${d.lede}</p>
-  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#demo">Book a demo</a></div></div>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#watch-demo">Book a demo</a></div></div>
   ${playbook(S.book)}
   <p class="muted-s" style="margin-top:16px">The tags are the systems each job reads or writes. We connect to the ones you already use.</p></div></section>
 <section id="journey-sec" style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow">From hello to booked</span><h2>One customer, <em>five</em> moments ${d.agent} owns.</h2></div>
@@ -1365,10 +1481,10 @@ function smbPage(){const key="small-business",d=I[key],S=STG[key],IT=S.items;ret
     <div class="dn-meter"><b id="sbN">0</b><span>of 4 shops lit</span><i><u id="sbBar"></u></i></div>
     <ul class="items" id="sbRows">${IT.map((L,i)=>`<li class="drow" data-r="${i}"><span class="dch">0${i+1}</span><div><b>${L.name} · ${L.play}</b><small>${L.stat}</small></div><span class="dst">Waiting</span></li>`).join("")}</ul>
     <button class="asknoor" data-call="${key}"><span class="av" style="background:${d.tint}">${d.agent[0]}</span><span><b>${S.ask}</b><br><span style="color:var(--muted)">${S.ask2}</span></span></button>
-    <div class="bundle"><button class="bigbtn" data-call="${key}">Talk to ${d.agent} live →</button><a class="ghost" href="#demo">Book a demo</a></div></aside>
+    <div class="bundle"><button class="bigbtn" data-call="${key}">Talk to ${d.agent} live →</button><a class="ghost" href="#watch-demo">Book a demo</a></div></aside>
 </div>
 <section data-sec><div class="wrap"><div class="sec-head"><span class="eyebrow"><i class="dot"></i>AI employees for ${d.low}</span><h2>${S.h2}</h2><p class="lede">${d.lede}</p>
-  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#demo">Book a demo</a></div></div>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#watch-demo">Book a demo</a></div></div>
   ${playbook(S.book)}
   <p class="muted-s" style="margin-top:16px">The tags are the systems each job reads or writes. We connect to the ones you already use.</p></div></section>
 <section id="journey-sec" style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow">From hello to booked</span><h2>One customer, <em>five</em> moments ${d.agent} owns.</h2></div>
@@ -1441,12 +1557,12 @@ function autoPage(){const key="auto",d=I.auto,S=STG.auto,C=CINE.auto,A=C.arrive,
     <div class="ms-stats"><div><b id="auL">0</b><span>Leads tonight</span></div><div><b id="auA">0</b><span>Answered</span></div><div><b>0</b><span>Staff on the floor</span></div></div>
     <ul class="items" id="auRows">${L.map((l,i)=>`<li class="drow" data-r="${i}"><span class="dch">0${i+1}</span><div><b>${AUP[i].play}</b><small>${l.chip}</small></div><span class="dst">Open</span></li>`).join("")}</ul>
     <button class="asknoor" data-call="${key}"><span class="av" style="background:${d.tint}">${d.agent[0]}</span><span><b>${S.ask}</b><br><span style="color:var(--muted)">${S.ask2}</span></span></button>
-    <div class="bundle"><button class="bigbtn" data-call="${key}">Talk to ${d.agent} live →</button><a class="ghost" href="#demo">Book a demo</a></div></aside>
+    <div class="bundle"><button class="bigbtn" data-call="${key}">Talk to ${d.agent} live →</button><a class="ghost" href="#watch-demo">Book a demo</a></div></aside>
 </div>
 <section class="arrive" data-sec><img class="bgimg" src="${A.img}" alt="" data-par="-0.08"><div class="wrap" style="position:relative;z-index:2;width:100%"><span class="eyebrow">${A.eyebrow}</span><h2 style="margin-top:14px">${A.h2}</h2>
   <div class="handoff">${A.hand.map(h=>`<span><small>${h[0]}</small>${h[1]}</span>`).join("")}</div>
   <p class="lede">${A.lede}</p>
-  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:22px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#demo">Book a demo</a></div></div></section>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:22px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#watch-demo">Book a demo</a></div></div></section>
 <section data-sec><div class="wrap"><div class="sec-head"><span class="eyebrow"><i class="dot"></i>AI employees for ${d.low}</span><h2>${S.h2}</h2><p class="lede">${d.lede}</p></div>
   ${playbook(S.book)}
   <p class="muted-s" style="margin-top:16px">The tags are the systems each job reads or writes. We connect to the ones you already use.</p></div></section>
@@ -1510,10 +1626,10 @@ function dentalPage(){const d=I.dental,S=STG.dental;return `
     <div class="dn-meter"><b id="dnN">0</b><span>of 6 chairs filled</span><i><u id="dnBar"></u></i></div>
     <ul class="items" id="dnRows">${DCH.map((L,i)=>`<li class="drow" data-r="${i}"><span class="dch">0${i+1}</span><div><b>${L.who} · ${L.visit}</b><small>${L.slot}</small></div><span class="dst">Open</span></li>`).join("")}</ul>
     <button class="asknoor" data-call="dental"><span class="av" style="background:${d.tint}">${d.agent[0]}</span><span><b>Hear ${d.agent} take a call.</b><br><span style="color:var(--muted)">Play the patient. She books you on a real voice call.</span></span></button>
-    <div class="bundle"><button class="bigbtn" data-call="dental">Talk to ${d.agent} live →</button><a class="ghost" href="#demo">Book a demo</a></div></aside>
+    <div class="bundle"><button class="bigbtn" data-call="dental">Talk to ${d.agent} live →</button><a class="ghost" href="#watch-demo">Book a demo</a></div></aside>
 </div>
 <section data-sec><div class="wrap"><div class="sec-head"><span class="eyebrow"><i class="dot"></i>AI employees for ${d.low}</span><h2>${S.h2}</h2><p class="lede">${d.lede}</p>
-  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><button class="pill" data-call="dental">Talk to ${d.agent} live</button><a class="ghost" href="#demo">Book a demo</a></div></div>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><button class="pill" data-call="dental">Talk to ${d.agent} live</button><a class="ghost" href="#watch-demo">Book a demo</a></div></div>
   ${playbook(S.book)}
   <p class="muted-s" style="margin-top:16px">The tags are the systems each job reads or writes. We connect to the ones you already use.</p></div></section>
 <section id="journey-sec" style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow">From hello to booked</span><h2>One patient, <em>five</em> moments ${d.agent} owns.</h2></div>${journeyHTML("dental",false)}</div></section>
@@ -1630,18 +1746,97 @@ function onScroll(){parTick=0;driveTick();const vh=innerHeight,y=scrollY;$("head
 addEventListener("scroll",()=>{if(!parTick)parTick=requestAnimationFrame(onScroll)},{passive:true});
 addEventListener("resize",()=>{if(!parTick)parTick=requestAnimationFrame(onScroll)});
 
+/* ================= HOME v3 + funnel ================= */
+const FUNNEL={optin:"",calendar:"",film:""}; /* ClickFunnels: opt-in webhook URL, calendar embed URL, film file */
+const INDIMG={auto:["media/showroom.jpg",0],hvac:["media/house-warm.jpg",0],dental:["media/chair-3.webp",1],"med-spa":["media/medspa-loop.jpg",0],"small-business":["media/street-lit.jpg",0],fashion:["media/look-1.webp",1]};
+const PDACC=[["Answers every lead before your competitor does","Calls, texts, web forms and DMs get a reply in seconds, at 11 AM or 11 PM. No voicemail and no “we'll get back to you.”"],
+ ["Turns interest into booked appointments","It asks your questions, offers real times from your calendar, books the slot and confirms it. It follows up the next day if they go quiet."],
+ ["Works the customers you already have","Past customers, open quotes and people overdue for a visit hear from you without anyone on your team making a list."],
+ ["Keeps your team with the customer in front of them","The front desk stops juggling the phone. Anything that needs a person is handed over with the notes."]];
+function home3(){const W=`<a class="pd-btn" href="#watch-demo">Watch a demo</a>`;return `<div class="pd">
+<div class="pd-bar"><b>35 to 92 appointments in 30 days.</b><span>How a fashion brand stopped missing the leads it already paid for.</span><a href="#watch-demo">Watch the demo →</a></div>
+<section class="pd-dark" style="padding:0"><div class="wrap"><div class="pd-hero">
+  <span class="pd-chip"><i>⚡</i><span id="pdChip">Answering…</span></span>
+  <h1>AI employees that answer every lead and <em>book the appointment.</em></h1>
+  <p>A 24/7 AI employee for your business. It picks up every call, text and DM in seconds, books the job into your calendar and follows up until it's a yes or a no.</p>
+  <div class="pd-cta">${W}<button class="pd-btn gh" data-call="">Talk to one live</button></div>
+  <div class="pd-proof"><div><b>35 → 92</b><span>Appointments a month · fashion brand, first 30 days</span></div><div><b>+27%</b><span>Bookings from after-hours · dental practice</span></div><div><b>24/7</b><span>Every call, text and DM answered in seconds</span></div></div>
+</div></div></section>
+<section class="pd-dark pd-full" id="team-sec" style="border-top:1px solid var(--dl)"><div class="wrap pd-two">
+  <div><h2>AI that keeps your calendar full</h2><div id="pdAcc">${PDACC.map((a,i)=>`<div class="pd-acc${i?"":" on"}" data-a="${i}"><h3>${a[0]}</h3><p>${a[1]}</p></div>`).join("")}</div><a class="pd-more" href="#watch-demo">Watch a demo →</a></div>
+  <div class="pd-vis" id="pdVis" aria-hidden="true">
+   <div class="pd-sc on" data-s="0"><div class="pd-g" style="left:4%;top:8%;width:44%;--i:0"><small>☀ 11:17 AM · Phone call</small>“Do you have anything this week?”</div><div class="pd-g" style="right:2%;top:2%;width:42%;--i:1"><small>☾ 6:43 PM · Text</small>“How much for a tune-up?”</div><div class="pd-g" style="right:0;bottom:8%;width:46%;--i:2"><small>☾ 9:10 PM · Website</small>“Is the silver SUV still available?”</div><div class="pd-g me" style="left:22%;top:44%;width:50%;font-size:1.05rem;--i:3">Hi, how can I help you today? ⚡</div></div>
+   <div class="pd-sc" data-s="1"><div class="pd-g me" style="left:16%;top:2%;width:48%;--i:0">Thanks for reaching out. What day this week works best?</div><div class="pd-g" style="left:0;top:26%;width:40%;--i:1">Friday after 3 is best</div><div class="pd-g me" style="left:16%;top:44%;width:48%;--i:2">I have 3:30 or 4:00 on Friday. Which one?</div><div class="pd-g" style="left:0;top:68%;width:40%;--i:3">Let's do 4:00</div><div class="pd-g wh" style="right:0;top:30%;width:32%;--i:4"><small>Friday</small><b>4:00 PM</b><br>Booked by your AI employee</div></div>
+   <div class="pd-sc" data-s="2"><div class="pd-g" style="left:2%;top:10%;width:46%;--i:0"><small>Last visit: 3 months ago</small><b style="font-size:1.1rem">Sarah G.</b><br><span style="opacity:.6">Customer since last year</span></div><div class="pd-g me" style="right:0;top:22%;width:48%;--i:1">Hi Sarah, it's been a while. We have openings this week if you'd like to come in.</div><div class="pd-g" style="right:16%;top:52%;width:32%;--i:2">Yes, Thursday?</div><div class="pd-g wh" style="right:0;top:70%;width:48%;--i:3"><small>Appointment booked</small><b>Thursday at 10:00 AM</b></div></div>
+   <div class="pd-sc" data-s="3"><div class="pd-g wh" style="left:4%;top:8%;width:44%;--i:0"><small>Front desk</small><b>With the customer in front of them</b></div><div class="pd-g ok" style="right:0;top:6%;width:46%;--i:1"><small>Missed call · 2:14 PM</small>Texted back, picked a time</div><div class="pd-g ok" style="right:4%;top:36%;width:46%;--i:2"><small>Instagram DM · 2:20 PM</small>Answered pricing</div><div class="pd-g" style="right:0;top:66%;width:50%;--i:3"><small>Handed to your team</small>“Wants to talk about a warranty claim.” Notes attached.</div></div>
+  </div></div></section>
+<section class="pd-light" id="industries-sec"><div class="wrap"><div class="pd-h"><h2>AI built for your industry. Designed to <em>convert.</em></h2><p>Every industry has its own customer journey. Pick yours and watch an AI employee work a real day in a business like it.</p></div>
+  <div class="pd-ind">${ORDER.map(k=>`<a class="pd-ic" href="#${k}"><div class="t"><b>${I[k].nav}</b><span>See it work →</span></div><div class="im"><img ${INDIMG[k][1]?'class="cut" ':""}src="${INDIMG[k][0]}" alt="" loading="lazy"></div></a>`).join("")}</div></div></section>
+<section class="pd-light" style="padding-top:0"><div class="wrap"><div class="pd-h"><h2>What our clients are seeing</h2><p>Real results from businesses running a WearLab AI employee. Clients are not named at their request.</p></div>
+  <div class="pd-res"><div class="pd-rt"><div><b>35 → 92</b><p>appointments a month in the first 30 days, on the same ad spend</p></div><span>Fashion ecommerce brand</span></div>
+   <div class="pd-rt"><div><b>27%</b><p>more bookings, all of them taken after the practice had closed</p></div><span>Dental practice</span></div>
+   <div class="pd-rt"><div><b>Seconds</b><p>to answer a new lead, any hour, on calls, texts and DMs</p></div><span>Every AI employee we run</span></div></div>
+  <div style="text-align:center;margin-top:40px"><a class="pd-btn dk" href="#watch-demo">Watch a demo</a></div></div></section>
+<section class="pd-dark pd-full"><div class="wrap"><div class="pd-h"><span class="eyebrow" style="color:rgba(255,255,255,.6)">The WearLab AI difference</span><h2 style="margin-top:14px">From missed leads to a calendar that fills <em>itself.</em></h2><p>Slow replies and follow-up nobody has time for cost you customers you already paid to reach.</p></div>
+  <div class="pd-tb"><div class="pd-tr hd"><span></span><span>Before</span><span>With your AI employee</span></div>
+   ${[["After-hours coverage","Leads wait until morning","Every lead answered, day or night"],["Response time","Hours, sometimes days","Seconds"],["Tools","Phone, inbox, DMs and a spreadsheet","One AI employee across calls, texts and DMs"],["Your team","Pulled off customers to answer the phone","Focused on the customer in front of them"],["Past customers","A list nobody has time to work","Follow-ups and rebookings go out on their own"],["Revenue","Paid-for leads slip away","More of the leads you already pay for get booked"]].map(r=>`<div class="pd-tr"><span class="k">${r[0]}</span><span class="b">${r[1]}</span><span class="a">${r[2]}</span></div>`).join("")}</div></div></section>
+<section class="pd-light" id="live-sec"><div class="wrap"><div class="pd-h"><h2>Meet your AI <em>employees.</em></h2><p>Don't take our word for it. Call one right now and play the customer. Each one is set up for a demo business in that industry.</p></div>
+  <div class="pd-team">${ORDER.map(k=>{const d=I[k];return `<div class="pd-tm"><div class="who"><span class="av" style="background:${d.tint}">${d.agent[0]}</span><span><b>${d.agent}</b><small>${d.nav} · ${d.biz}</small></span></div><div class="say">“${d.hello}”</div><button data-call="${k}">Talk to ${d.agent} live →</button></div>`}).join("")}</div></div></section>
+<section id="calc-sec" class="pd-light" style="padding-top:0"><div class="wrap"><div class="pd-h"><h2>What is it worth to <em>you?</em></h2></div><div id="calcWrap">${calcHTML(sel.calc,true)}</div></div></section>
+${faq}
+<section class="pd-dark"><div class="wrap pd-end"><h2>Ready to stop losing the leads you already paid for?</h2><div class="pd-cta">${W}<button class="pd-btn gh" data-call="">Talk to one live</button></div></div></section>
+<div class="pd-pick" id="pdPick" role="dialog" aria-modal="true" aria-label="Select your industry"><div class="pd-pk"><button class="x" id="pdPickX" aria-label="Close">×</button>
+  <h2>We built WearLab AI for businesses like yours</h2><p>Select your industry to see an AI employee working in it.</p>
+  <div class="pd-pg">${ORDER.map(k=>`<a href="#${k}"><img src="${INDIMG[k][0]}" alt=""><b>${I[k].nav}</b><span>›</span></a>`).join("")}</div>
+  <a class="oth" href="#watch-demo">I'm in a different industry →</a></div></div>
+</div>`}
+let pdT=0,pdC=0;
+function bindHome3(){clearInterval(pdT);clearInterval(pdC);const fitBar=()=>{const b=$(".pd-bar");if(b&&current==="home")$("header.top").style.top=b.offsetHeight+"px"};fitBar();if(!bindHome3.rs){bindHome3.rs=1;addEventListener("resize",fitBar)}const acc=$$("#pdAcc .pd-acc"),sc=$$("#pdVis .pd-sc");let i=0;
+  const go=k=>{i=k;acc.forEach((a,j)=>{a.classList.remove("on");if(j===k){void a.offsetWidth;a.classList.add("on")}});sc.forEach((x,j)=>{x.classList.remove("on");if(j===k){void x.offsetWidth;x.classList.add("on")}})};
+  const run=()=>{clearInterval(pdT);pdT=setInterval(()=>{if(!$("#pdAcc")){clearInterval(pdT);return}go((i+1)%4)},6000)};
+  acc.forEach(a=>a.onclick=()=>{go(+a.dataset.a);run()});run();
+  const words=["Answering…","Booking…","Following up…","Confirming…"];let w=0;pdC=setInterval(()=>{const e=$("#pdChip");if(!e){clearInterval(pdC);return}w=(w+1)%words.length;e.textContent=words[w]},1900);
+  const pk=$("#pdPick");let seen=false;try{seen=!!sessionStorage.getItem("wl_pick")}catch(e){}
+  const close=()=>{pk.classList.remove("on");try{sessionStorage.setItem("wl_pick","1")}catch(e){}};
+  if(!seen&&!REDUCED)setTimeout(()=>{if($("#pdPick")&&current==="home")pk.classList.add("on")},1400);
+  $("#pdPickX").onclick=close;pk.onclick=e=>{if(e.target===pk||e.target.closest("a"))close()}}
+function watchDemo(){return `<div class="fn"><div class="fn-bg"></div><div class="fn-in">
+  <div class="fn-card"><div><h1>See how local businesses book more with WearLab AI</h1><ul><li>Turn more leads into booked appointments, 24/7</li><li>Answer calls, texts and DMs in seconds</li><li>Follow up with past customers without lifting a finger</li><li>Keep your team with the customer in front of them</li></ul></div>
+   <form class="fn-f" id="fnF" novalidate><input id="fn_email" type="email" placeholder="Business email" autocomplete="email" aria-label="Business email">
+    <div class="fn-more" id="fnMore"><div class="fn-2"><input id="fn_first" placeholder="First name" autocomplete="given-name" aria-label="First name"><input id="fn_last" placeholder="Last name" autocomplete="family-name" aria-label="Last name"></div><input id="fn_phone" type="tel" placeholder="Phone" autocomplete="tel" aria-label="Phone"><input id="fn_co" placeholder="Company" autocomplete="organization" aria-label="Company"></div>
+    <button type="submit">Watch the demo</button><div class="err" id="fnErr" role="status"></div>
+    <small>By submitting, you agree that WearLab AI may call, text or email you about your demo, including with automated or AI-generated messages. Message and data rates may apply. Consent is not a condition of purchase. Reply STOP to unsubscribe.</small></form></div>
+  <div class="fn-pr"><h3>Results our clients are seeing</h3><div><span><b>35 → 92</b>appointments a month<br>fashion brand, first 30 days</span><span><b>+27%</b>bookings from after-hours<br>dental practice</span></div></div>
+</div></div>`}
+function bindWatch(){const f=$("#fnF"),em=$("#fn_email"),more=$("#fnMore");const ok=()=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim());
+  em.addEventListener("input",()=>{if(ok())more.classList.add("on")});
+  f.addEventListener("submit",async e=>{e.preventDefault();const err=$("#fnErr");if(!ok()){err.textContent="Enter your business email.";return}
+    if(!more.classList.contains("on")){more.classList.add("on");$("#fn_first").focus();return}
+    const v={email:em.value.trim(),first_name:$("#fn_first").value.trim(),last_name:$("#fn_last").value.trim(),phone:$("#fn_phone").value.trim(),company:$("#fn_co").value.trim()};
+    if(!v.first_name||!v.phone){err.textContent="Add your first name and phone number.";return}err.textContent="";
+    if(FUNNEL.optin){try{await fetch(FUNNEL.optin,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(v)})}catch(_){}}
+    try{sessionStorage.setItem("wl_lead",v.first_name)}catch(_){}
+    location.hash="demo-video"})}
+function demoVideo(){let n="";try{n=sessionStorage.getItem("wl_lead")||""}catch(e){}return `<div class="dv"><div class="wrap">
+  <h1>${n?n.replace(/[<>&"]/g,"")+", here":"Here"}'s your demo</h1><p>Two and a half minutes on how an AI employee answers, books and follows up for a local business. Then pick a time and we'll set one up with your services and prices.</p>
+  <div class="dv-film">${FUNNEL.film?`<video controls playsinline preload="metadata" src="${FUNNEL.film}"></video>`:`<div class="ph"><b style="font-size:1.1rem;color:#fff">The demo film goes here</b><br><br>It is in production. Until it's in, you can talk to an AI employee live.<br><br><button class="pd-btn" data-call="">Talk to one live</button></div>`}</div>
+  <div class="dv-book"><div><h2>Book your 20-minute call</h2><ol><li>Tell us your industry and what you sell.</li><li>We set up an AI employee with your services and prices before the call.</li><li>You hear it handle your own customers, live.</li></ol></div>
+   <div class="dv-cal">${FUNNEL.calendar?`<iframe src="${FUNNEL.calendar}" title="Book a call" loading="lazy"></iframe>`:`<div><b>Your booking calendar goes here</b><p style="color:#666;font-size:.88rem;margin-top:8px">It connects to the ClickFunnels calendar step once the link is added.</p></div>`}</div></div>
+</div></div>`}
 /* ================= routing ================= */
-const ANCH={team:"#team-sec",live:"#live-sec",demo:"#demo-sec",calculator:"#calc-sec",journey:"#journey-sec",faq:"#faq-sec",industries:"#industries-sec"};
+const ANCH={team:"#team-sec",live:"#live-sec",calculator:"#calc-sec",journey:"#journey-sec",faq:"#faq-sec",industries:"#industries-sec"};
 function draw(key){clearTimeout(au.timer);clearTimeout(au.t2);cancelAnimationFrame(au.raf);au.raf=0;clearTimeout(sb.timer);clearTimeout(sb.t2);cancelAnimationFrame(sb.raf);sb.raf=0;clearTimeout(hv.timer);clearTimeout(hv.t2);cancelAnimationFrame(hv.raf);hv.raf=0;cancelAnimationFrame(hv.traf);hv.traf=0;clearTimeout(ms.timer);clearTimeout(ms.t2);cancelAnimationFrame(ms.raf);ms.raf=0;clearTimeout(dn.timer);clearTimeout(dn.t2);cancelAnimationFrame(dn.raf);dn.raf=0;clearTimeout(rw.timer);cancelAnimationFrame(rw.raf);rw.raf=0;current=key;
-  document.body.dataset.theme=key==="home"?"dark":"white";
-  document.body.classList.toggle("noir",false);$("#links").innerHTML=ORDER.map(k=>`<a href="#${k}" ${k===key?'aria-current="page"':""}>${I[k].nav}</a>`).join("");
-  $("#app").innerHTML=key==="home"?home():key==="fashion"?fashion():key==="dental"?dentalPage():key==="med-spa"?medspaPage():key==="hvac"?hvacPage():key==="small-business"?smbPage():key==="auto"?autoPage():CINE[key]?cinePage(key):page(key);
-  if(key==="home"){$$("[data-j]").forEach(b=>b.onclick=()=>{sel.journey=b.dataset.j;$$("[data-j]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#journeyBig").innerHTML=bigStages(sel.journey);initPar()});bindCalc(sel.calc,true)}
+  clearInterval(pdT);clearInterval(pdC);document.body.dataset.theme="white";
+  document.body.classList.toggle("noir",key==="home"||key==="watch-demo"||key==="demo-video");$("header.top").style.top="";$("#links").innerHTML=ORDER.map(k=>`<a href="#${k}" ${k===key?'aria-current="page"':""}>${I[k].nav}</a>`).join("");
+  $("#app").innerHTML=key==="home"?home3():key==="watch-demo"?watchDemo():key==="demo-video"?demoVideo():key==="fashion"?fashion():key==="dental"?dentalPage():key==="med-spa"?medspaPage():key==="hvac"?hvacPage():key==="small-business"?smbPage():key==="auto"?autoPage():CINE[key]?cinePage(key):page(key);
+  if(key==="watch-demo"){bindWatch();return}if(key==="demo-video"){return}
+  if(key==="home"){bindHome3();$$("[data-j]").forEach(b=>b.onclick=()=>{sel.journey=b.dataset.j;$$("[data-j]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#journeyBig").innerHTML=bigStages(sel.journey);initPar()});bindCalc(sel.calc,true)}
   else{if(key==="dental")bindDental();else if(key==="med-spa")bindMedspa();else if(key==="hvac")bindHvac();else if(key==="small-business")bindSmb();else if(key==="auto")bindAuto();else if(!CINE[key])bindStage(key);bindCalc(key,false)}
   bindForm(key);initPar()}
 function render(){const h=(location.hash||"").replace("#","");
   if(ANCH[h]){if(!current)draw("home");const el=$(ANCH[h])||$("#demo-sec");el&&el.scrollIntoView();return}
-  draw(I[h]?h:"home");scrollTo(0,0)}
+  if(h==="demo")h="watch-demo";
+  draw(I[h]||h==="watch-demo"||h==="demo-video"?h:"home");scrollTo(0,0)}
 document.addEventListener("click",e=>{
   const c=e.target.closest("[data-call]");if(c){e.preventDefault();openCall(c.dataset.call);return}
   if(e.target.closest("[data-endcall]")){endCall();return}
