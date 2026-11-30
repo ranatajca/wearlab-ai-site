@@ -575,6 +575,36 @@ body.noir header.top .pill{background:#fff;color:#151413}
 .sb .rw-ghost{color:rgba(255,255,255,.12);z-index:5;top:1%}
 .sb .drow small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:700px){.sb .rw-stage{min-height:400px}.sb .tick[aria-current="true"]{flex:0 0 70px}.sb .tick span{display:none}.sb .ticks{gap:4px}.sb-shade{background:linear-gradient(to top,rgba(6,10,20,.5),transparent 30%)}}
+/* ============ AUTO: the night shift ============ */
+.au .rw-stage{background:#07080b;touch-action:pan-y;margin-top:16px;cursor:grab}
+.au .rw-stage.drag{cursor:grabbing}
+.au.playing .tick[aria-current="true"] .bar::after{animation-duration:6.5s}
+.au-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 60%;pointer-events:none}
+.au-vig{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,5,8,.78),rgba(4,5,8,.1) 46%,rgba(4,5,8,.35)),linear-gradient(to top,rgba(4,5,8,.75),transparent 34%);pointer-events:none}
+.au-dawn{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,226,186,.5),rgba(255,214,170,.2) 55%,rgba(255,255,255,.06));mix-blend-mode:screen;opacity:0;pointer-events:none}
+.au-clock{position:absolute;right:4%;top:6%;z-index:3;text-align:right;color:#fff;pointer-events:none}
+.au-clock small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
+.au-clock b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.au-leads{position:absolute;right:4%;top:25%;z-index:3;display:flex;flex-direction:column;gap:8px;width:min(300px,44%);pointer-events:none}
+.au-lead{background:rgba(18,20,26,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:9px 13px;color:#fff;opacity:0;transform:translateY(-26px) scale(.94);transition:opacity .6s var(--ease),transform .9s cubic-bezier(.2,1.5,.3,1),border-color .8s}
+.au-lead.in{opacity:1;transform:none}
+.au-lead .lh{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-bottom:5px}
+.au-lead p{margin:0;font-size:.78rem;line-height:1.3}
+.au-lead .st{display:block;margin-top:5px;font-size:.68rem;color:#ffb0a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.au-lead .st::before{content:"";display:inline-block;margin-right:7px;width:7px;height:7px;border-radius:50%;background:#ff6b5e;animation:sbring 1.4s ease-out infinite}
+.au-lead.ok{border-color:color-mix(in srgb,var(--go) 60%,transparent)}
+.au-lead.ok .st{color:#8fe3b6}.au-lead.ok .st::before{background:var(--go);animation:none}
+.au-track{position:absolute;left:400px;right:4%;bottom:6%;height:44px;z-index:4;touch-action:none}
+.au-track::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,.25),rgba(255,255,255,.25) 66%,#ffd9a8)}
+.au-track .mk{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--mono);font-size:.56rem;letter-spacing:.1em;color:rgba(255,255,255,.6);white-space:nowrap}
+.au-track .mk::after{content:"";order:-1;margin-top:17px;width:10px;height:10px;border-radius:50%;background:#0b0c10;border:2px solid rgba(255,255,255,.5);transition:all .6s var(--ease)}
+.au-track .mk.on::after{background:var(--go);border-color:#fff}
+.au-needle{position:absolute;top:8px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.16),0 8px 20px rgba(0,0,0,.6);will-change:left}
+.au-needle::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid #fff;opacity:0;animation:mspulse 2.2s ease-out infinite}
+.au .ms-chip{display:none}
+.au .drow small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.au+.arrive{margin-top:0;border-radius:0}
+@media (max-width:700px){.au .rw-stage{min-height:470px}.au .tick[aria-current="true"]{flex:0 0 70px}.au .tick span{display:none}.au .ticks{gap:4px}.au-leads{width:76%;top:24%}.au-track{left:7%;right:7%}.au-lead p{font-size:.74rem}.au-track .mk{font-size:.5rem}.au-vig{background:linear-gradient(to top,rgba(4,5,8,.8),rgba(4,5,8,.25) 50%,rgba(4,5,8,.4))}}
 /* ============ service stages ============ */
 .rw.svc .rw-stage{background:radial-gradient(58% 46% at 50% 104%,color-mix(in srgb,var(--tint) 70%,transparent),transparent 72%)}
 .tstat{display:inline-flex;gap:8px;align-items:center;font-size:.72rem;font-weight:500;padding:7px 13px;border-radius:30px;background:color-mix(in srgb,var(--go) 13%,transparent);color:#126a3f;margin:2px 0 16px}
@@ -1383,6 +1413,88 @@ function bindSmb(){const st=$("#sbStage");sb.i=0;sb.cur=REDUCED?0:-.6;sb.target=
   const up=()=>{const d=sb.drag;if(!d)return;sb.drag=null;st.classList.remove("drag");if(d.moved)sbGo(Math.round(sb.cur),true);else if(d.el)jump(+d.el.dataset.a)};
   st.onpointerup=up;st.onpointercancel=up;st.onpointerleave=()=>{if(sb.drag&&!sb.drag.moved)sb.drag=null};
   if(!bindSmb.rs){bindSmb.rs=1;addEventListener("resize",()=>{sbLayout()})}}
+const AUP=[
+ {m:1388,lbl:"11:08 PM",play:"The Night Lead",em:"Night",why:"The same lead goes to three dealers. Cole answers first, confirms the car is on the floor and books the test drive.",chat:[["s","Is the graphite coupe still available?"],["n","It is, and it's on the floor. I can have it ready Saturday at 10 or at 11:30."],["s","10 works."]],log:["Checked live inventory","Booked the test drive","Sent the notes to your salesperson"]},
+ {m:1421,lbl:"11:41 PM",play:"The Trade-In",em:"Trade-In",why:"The trade is the real question behind most deals. Cole collects the details so the appraisal is ready when they walk in.",chat:[["s","What would you give me for a 2018 sedan with 62k miles?"],["n","Any accidents, and how's the condition? I'll have the used car desk ready for you Saturday at 11:30."],["s","Clean. See you then."]],log:["Collected year, miles and condition","Flagged the appraisal for the used car desk","Booked Saturday 11:30 AM"]},
+ {m:1515,lbl:"1:15 AM",play:"The Pre-Approval",em:"Pre-Approval",why:"Finance questions come in when the desk is closed. Cole sends your secure application and books the visit.",chat:[["s","Can I get pre-approved before I come in?"],["n","Yes. Here's our secure finance application. Want me to book your visit for Saturday at 1?"],["s","Yes."]],log:["Sent the secure finance application","Took no financial details in chat","Booked the Saturday 1:00 PM visit"]},
+ {m:1890,lbl:"7:30 AM",play:"Saturday, 7:30 AM",em:"7:30 AM",why:"Lights on. Three appointments are already on the board. Your team does what they're best at: the handshake, the drive and the close.",chat:[],log:["10:00 AM · Test drive, graphite coupe","11:30 AM · Trade appraisal, 2018 sedan","1:00 PM · Finance application in, visit booked"]}];
+const au={i:0,cur:0,target:0,vel:0,raf:0,done:[0,0,0,0],timer:0,t2:0,playing:true,drag:null};
+function autoPage(){const key="auto",d=I.auto,S=STG.auto,C=CINE.auto,A=C.arrive,L=C.leads;return `
+<div class="rw svc au playing" id="au" style="--tint:${d.tint}">
+  <div class="rw-left">
+    <div class="rw-head"><span class="eyebrow">${C.eyebrow}</span><h1>${C.h1}</h1><p>Watch one night on the floor. Leads land while the showroom is dark, and ${d.agent} answers each one. Drag the night forward, or tap a lead.</p></div>
+    <div class="rw-stage" id="auStage" tabindex="0" role="region" aria-label="One night in the showroom. Use arrow keys or drag the timeline">
+      <video class="au-vid" autoplay muted loop playsinline preload="auto" poster="media/showroom.jpg" aria-hidden="true"><source src="media/showroom-loop.mp4" type="video/mp4"></video>
+      <div class="au-dawn" id="auDawn"></div><div class="au-vig"></div>
+      <div class="au-clock"><small id="auDay">Friday night</small><b id="auClock">11:00 PM</b></div>
+      <div class="au-leads">${L.map((l,i)=>`<div class="au-lead" data-l="${i}"><div class="lh"><span>${l.src}</span><span>${l.t}</span></div><p>“${l.q}”</p><div class="st">Waiting on a reply</div></div>`).join("")}</div>
+      <div class="ms-chip" id="auChip"></div>
+      <div class="au-track" id="auTrack">${AUP.map((P,i)=>`<span class="mk" data-m="${i}" style="left:${(i/3*100).toFixed(2)}%">${P.lbl}</span>`).join("")}<span class="au-needle" id="auNeedle"></span></div></div>
+    <div class="play" id="auPlay" aria-live="polite"></div>
+    <div class="rw-ctl"><button class="icn" id="auPrev" aria-label="Previous moment">${ARWL}</button>
+      <div class="ticks" id="auTicks">${AUP.map((P,i)=>`<button class="tick" data-t="${i}" aria-label="${P.play}"><span class="bar"></span><span>0${i+1}<span class="nm">&nbsp;&nbsp;${P.lbl}</span></span></button>`).join("")}</div>
+      <button class="icn" id="auAuto" aria-label="Autoplay" aria-pressed="true" style="font-size:.8rem">❚❚</button>
+      <button class="icn" id="auNext" aria-label="Next moment">${ARW}</button></div>
+  </div>
+  <aside class="rw-panel"><div class="rw-ph"><h3>Saturday's board</h3><span class="muted-s">Demo night</span></div>
+    <div class="dn-meter"><b id="auN">0</b><span>of 3 appointments set</span><i><u id="auBar"></u></i></div>
+    <div class="ms-stats"><div><b id="auL">0</b><span>Leads tonight</span></div><div><b id="auA">0</b><span>Answered</span></div><div><b>0</b><span>Staff on the floor</span></div></div>
+    <ul class="items" id="auRows">${L.map((l,i)=>`<li class="drow" data-r="${i}"><span class="dch">0${i+1}</span><div><b>${AUP[i].play}</b><small>${l.chip}</small></div><span class="dst">Open</span></li>`).join("")}</ul>
+    <button class="asknoor" data-call="${key}"><span class="av" style="background:${d.tint}">${d.agent[0]}</span><span><b>${S.ask}</b><br><span style="color:var(--muted)">${S.ask2}</span></span></button>
+    <div class="bundle"><button class="bigbtn" data-call="${key}">Talk to ${d.agent} live →</button><a class="ghost" href="#demo">Book a demo</a></div></aside>
+</div>
+<section class="arrive" data-sec><img class="bgimg" src="${A.img}" alt="" data-par="-0.08"><div class="wrap" style="position:relative;z-index:2;width:100%"><span class="eyebrow">${A.eyebrow}</span><h2 style="margin-top:14px">${A.h2}</h2>
+  <div class="handoff">${A.hand.map(h=>`<span><small>${h[0]}</small>${h[1]}</span>`).join("")}</div>
+  <p class="lede">${A.lede}</p>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:22px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#demo">Book a demo</a></div></div></section>
+<section data-sec><div class="wrap"><div class="sec-head"><span class="eyebrow"><i class="dot"></i>AI employees for ${d.low}</span><h2>${S.h2}</h2><p class="lede">${d.lede}</p></div>
+  ${playbook(S.book)}
+  <p class="muted-s" style="margin-top:16px">The tags are the systems each job reads or writes. We connect to the ones you already use.</p></div></section>
+<section id="calc-sec" style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow">Calculator</span><h2>What is it worth to <em>you?</em></h2></div><div id="calcWrap">${calcHTML(key,false)}</div></div></section>
+${faq}${demo}`}
+function auDraw(){const nd=$("#auNeedle");if(!nd)return;const c=Math.max(-.12,Math.min(3,au.cur));nd.style.left=(Math.max(0,c)/3*100).toFixed(2)+"%";
+  const k=Math.max(0,Math.min(2,Math.floor(c))),f=Math.max(0,Math.min(1,c-k)),m=c<0?1388+c*66:AUP[k].m+(AUP[k+1].m-AUP[k].m)*f,mm=Math.round(m)%1440,h=Math.floor(mm/60),mi=mm%60;
+  $("#auClock").textContent=((h%12)||12)+":"+String(mi).padStart(2,"0")+(h<12?" AM":" PM");$("#auDay").textContent=m<1440?"Friday night":(m<1740?"Saturday, overnight":"Saturday morning");
+  $("#auDawn").style.opacity=Math.max(0,Math.min(1,(c-2.25)/.75)).toFixed(3);
+  $$("#auStage .au-lead").forEach((e,i)=>e.classList.toggle("in",c>=i-.12))}
+function auLoop(){if(!$("#auStage")){au.raf=0;return}const K=30,C=2*Math.sqrt(K),h=1/180;
+  if(!au.drag){for(let s=0;s<3;s++){const acc=-K*(au.cur-au.target)-C*au.vel;au.vel+=acc*h;au.cur+=au.vel*h}
+    if(Math.abs(au.cur-au.target)<.0008&&Math.abs(au.vel)<.0008){au.cur=au.target;au.vel=0;auDraw();au.raf=0;return}}
+  auDraw();au.raf=requestAnimationFrame(auLoop)}
+const auKick=()=>{if(!au.raf)au.raf=requestAnimationFrame(auLoop)};
+function auPaint(){const n=au.done.slice(0,3).reduce((a,b)=>a+b,0),seen=Math.min(3,au.i+1);$("#auN").textContent=n;$("#auBar").style.transform="scaleX("+n/3+")";$("#auL").textContent=Math.max(n,seen);$("#auA").textContent=n;
+  $$("#auStage .au-lead").forEach((e,i)=>{e.classList.toggle("ok",!!au.done[i]);$(".st",e).textContent=au.done[i]?"Answered · "+CINE.auto.leads[i].chip:"Waiting on a reply"});
+  $$("#auTrack .mk").forEach((e,i)=>e.classList.toggle("on",!!au.done[i]));
+  $$("#auRows .drow").forEach((r,a)=>{r.classList.toggle("on",!!au.done[a]);r.classList.toggle("cur",a===au.i);$(".dst",r).textContent=au.done[a]?"Set":"Open"});
+  $$("#auTicks .tick").forEach((t,j)=>{t.setAttribute("aria-current",j===au.i);t.classList.toggle("past",!!au.done[j]&&j!==au.i)})}
+function auCard(){const P=AUP[au.i],d=I.auto,n=P.chat.length,l=CINE.auto.leads[au.i];
+  $("#auPlay").innerHTML=`<div class="ph"><span style="white-space:nowrap">${l?l.src:"Sales floor"}</span><span>${l?l.t:"Saturday"}</span></div><h4>${P.play.replace(P.em,"<em>"+P.em+"</em>")}</h4><p class="why">${P.why}</p>
+   ${n?`<div class="pchat">${P.chat.map((c,j)=>`<div class="pb ${c[0]}" style="animation-delay:${250+j*600}ms">${c[1]}</div>`).join("")}</div>`:""}
+   <div class="plog"><b>${au.i===3?"On the board":"What "+d.agent+" did"}</b>${P.log.map((t,j)=>`<span style="animation-delay:${250+(n+j)*600}ms">${t}</span>`).join("")}</div>`}
+function auGo(i,manual){i=((i%4)+4)%4;const ch=$("#auChip");ch.classList.remove("on");
+  if(!manual&&i===0){au.done=[0,0,0,0];au.cur=-.12;au.vel=0}
+  if(manual)au.done=au.done.map((v,a)=>a<i?1:0);
+  au.i=i;au.target=i;auCard();auPaint();auKick();clearTimeout(au.t2);
+  au.t2=setTimeout(()=>{if(!$("#au"))return;au.done[i]=1;auPaint();ch.textContent=i<3?CINE.auto.leads[i].chip:"3 appointments on the board";ch.classList.add("on")},i===3?1600:2500);auTimer()}
+function auTimer(){clearTimeout(au.timer);const el=$("#au");if(!el)return;el.classList.remove("playing");void el.offsetWidth;if(au.playing)el.classList.add("playing");
+  if(au.playing)au.timer=setTimeout(()=>{if($("#au")&&!au.drag&&!$("#callwrap").classList.contains("on"))auGo(au.i+1);else auTimer()},au.i===3?10500:6500)}
+function bindAuto(){const st=$("#auStage");au.i=0;au.cur=REDUCED?0:-.12;au.target=0;au.vel=0;au.done=[0,0,0,0];au.drag=null;auDraw();
+  const v=$("video",st);if(v){const pl=()=>{const p=v.play();p&&p.catch&&p.catch(()=>{})};pl();v.addEventListener("canplay",pl,{once:true})}
+  au.playing=!REDUCED;$("#auAuto").textContent=au.playing?"❚❚":"▶";auGo(0,true);
+  $("#auPrev").onclick=()=>auGo(au.i-1,true);$("#auNext").onclick=()=>auGo(au.i+1,true);
+  $("#auAuto").onclick=e=>{au.playing=!au.playing;e.currentTarget.textContent=au.playing?"❚❚":"▶";e.currentTarget.setAttribute("aria-pressed",au.playing);auTimer()};
+  $("#auTicks").onclick=e=>{const t=e.target.closest(".tick");if(t)auGo(+t.dataset.t,true)};
+  $("#auRows").onclick=e=>{const r=e.target.closest(".drow");if(r)auGo(+r.dataset.r,true)};
+  st.onkeydown=e=>{if(e.key==="ArrowRight"){e.preventDefault();auGo(Math.min(3,au.i+1),true)}if(e.key==="ArrowLeft"){e.preventDefault();auGo(Math.max(0,au.i-1),true)}};
+  const tw=()=>$("#auTrack").getBoundingClientRect();
+  st.onpointerdown=e=>{const r=tw(),onTrack=e.clientY>r.top-14;au.drag={x:e.clientX,c0:au.cur,moved:false,abs:onTrack,mk:e.target.closest(".mk")};
+    if(onTrack){au.drag.moved=true;st.classList.add("drag");clearTimeout(au.t2);$("#auChip").classList.remove("on");au.cur=Math.max(0,Math.min(3,(e.clientX-r.left)/r.width*3));au.vel=0;auKick();try{st.setPointerCapture(e.pointerId)}catch(_){}}};
+  st.onpointermove=e=>{const d=au.drag;if(!d)return;const r=tw();
+    if(d.abs){au.cur=Math.max(0,Math.min(3,(e.clientX-r.left)/r.width*3))}
+    else{const dx=e.clientX-d.x;if(!d.moved&&Math.abs(dx)<8)return;if(!d.moved){d.moved=true;st.classList.add("drag");clearTimeout(au.t2);$("#auChip").classList.remove("on");try{st.setPointerCapture(e.pointerId)}catch(_){}}au.cur=Math.max(0,Math.min(3,d.c0+dx/r.width*3))}
+    au.vel=0;auKick()};
+  const up=()=>{const d=au.drag;if(!d)return;au.drag=null;st.classList.remove("drag");if(d.moved)auGo(Math.round(au.cur),true);else auGo(au.i+1,true)};
+  st.onpointerup=up;st.onpointercancel=up}
 function dentalPage(){const d=I.dental,S=STG.dental;return `
 <div class="rw svc dn playing" id="dn" style="--tint:${d.tint}">
   <div class="rw-left">
@@ -1520,12 +1632,12 @@ addEventListener("resize",()=>{if(!parTick)parTick=requestAnimationFrame(onScrol
 
 /* ================= routing ================= */
 const ANCH={team:"#team-sec",live:"#live-sec",demo:"#demo-sec",calculator:"#calc-sec",journey:"#journey-sec",faq:"#faq-sec",industries:"#industries-sec"};
-function draw(key){clearTimeout(sb.timer);clearTimeout(sb.t2);cancelAnimationFrame(sb.raf);sb.raf=0;clearTimeout(hv.timer);clearTimeout(hv.t2);cancelAnimationFrame(hv.raf);hv.raf=0;cancelAnimationFrame(hv.traf);hv.traf=0;clearTimeout(ms.timer);clearTimeout(ms.t2);cancelAnimationFrame(ms.raf);ms.raf=0;clearTimeout(dn.timer);clearTimeout(dn.t2);cancelAnimationFrame(dn.raf);dn.raf=0;clearTimeout(rw.timer);cancelAnimationFrame(rw.raf);rw.raf=0;current=key;
+function draw(key){clearTimeout(au.timer);clearTimeout(au.t2);cancelAnimationFrame(au.raf);au.raf=0;clearTimeout(sb.timer);clearTimeout(sb.t2);cancelAnimationFrame(sb.raf);sb.raf=0;clearTimeout(hv.timer);clearTimeout(hv.t2);cancelAnimationFrame(hv.raf);hv.raf=0;cancelAnimationFrame(hv.traf);hv.traf=0;clearTimeout(ms.timer);clearTimeout(ms.t2);cancelAnimationFrame(ms.raf);ms.raf=0;clearTimeout(dn.timer);clearTimeout(dn.t2);cancelAnimationFrame(dn.raf);dn.raf=0;clearTimeout(rw.timer);cancelAnimationFrame(rw.raf);rw.raf=0;current=key;
   document.body.dataset.theme=key==="home"?"dark":"white";
-  document.body.classList.toggle("noir",!!CINE[key]&&!CINE[key].light);$("#links").innerHTML=ORDER.map(k=>`<a href="#${k}" ${k===key?'aria-current="page"':""}>${I[k].nav}</a>`).join("");
-  $("#app").innerHTML=key==="home"?home():key==="fashion"?fashion():key==="dental"?dentalPage():key==="med-spa"?medspaPage():key==="hvac"?hvacPage():key==="small-business"?smbPage():CINE[key]?cinePage(key):page(key);
+  document.body.classList.toggle("noir",false);$("#links").innerHTML=ORDER.map(k=>`<a href="#${k}" ${k===key?'aria-current="page"':""}>${I[k].nav}</a>`).join("");
+  $("#app").innerHTML=key==="home"?home():key==="fashion"?fashion():key==="dental"?dentalPage():key==="med-spa"?medspaPage():key==="hvac"?hvacPage():key==="small-business"?smbPage():key==="auto"?autoPage():CINE[key]?cinePage(key):page(key);
   if(key==="home"){$$("[data-j]").forEach(b=>b.onclick=()=>{sel.journey=b.dataset.j;$$("[data-j]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#journeyBig").innerHTML=bigStages(sel.journey);initPar()});bindCalc(sel.calc,true)}
-  else{if(key==="dental")bindDental();else if(key==="med-spa")bindMedspa();else if(key==="hvac")bindHvac();else if(key==="small-business")bindSmb();else if(!CINE[key])bindStage(key);bindCalc(key,false)}
+  else{if(key==="dental")bindDental();else if(key==="med-spa")bindMedspa();else if(key==="hvac")bindHvac();else if(key==="small-business")bindSmb();else if(key==="auto")bindAuto();else if(!CINE[key])bindStage(key);bindCalc(key,false)}
   bindForm(key);initPar()}
 function render(){const h=(location.hash||"").replace("#","");
   if(ANCH[h]){if(!current)draw("home");const el=$(ANCH[h])||$("#demo-sec");el&&el.scrollIntoView();return}
