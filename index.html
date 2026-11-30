@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WearLab AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Three looks, one brand. Home: black cinematic stage. Fashion: white runway. Service industries: cream page with a rounded scene card and bento grid.
+   Constant across all: Manrope, one serif-italic word per headline, white pill buttons on dark / ink pills on light, and the in-page call panel. */
+:root{
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --butter:#F4DF7C; --mint:#BDE5CD; --sky:#C6D9FA; --blush:#F5C6B8; --accent:#2A3FE5; --go:#1FA463;
+}
+body[data-theme="dark"]{--bg:#050505;--ink:#fafafa;--muted:#a7a6a6;--line:rgba(255,255,255,.13);--card:#0e0e0e;--soft:#161616;--pill:#fff;--pill-ink:#050505;color-scheme:dark}
+body[data-theme="light"]{--bg:#F5F0E6;--ink:#16130E;--muted:#6A6356;--line:#E0D6C4;--card:#FFFDF8;--soft:#ECE5D6;--pill:#16130E;--pill-ink:#F5F0E6;color-scheme:light}
+body[data-theme="white"]{--bg:#ffffff;--ink:#151413;--muted:#66625c;--line:#d9d9d9;--card:#ffffff;--soft:#f3f3f1;--pill:#151413;--pill-ink:#ffffff;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-0.03em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(2rem,4.4vw,3.4rem)}
+h3{font-size:1.25rem;letter-spacing:-0.02em;line-height:1.2;font-weight:600}
+em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-0.01em}
+p{margin:0}
+.lede{font-size:1.15rem;color:var(--muted);max-width:56ch}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--go);display:inline-block;animation:ring 1.8s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(31,164,99,.55)}70%{box-shadow:0 0 0 9px rgba(31,164,99,0)}100%{box-shadow:0 0 0 0 rgba(31,164,99,0)}}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--pill);color:var(--pill-ink);border:0;border-radius:999px;padding:14px 26px;font-weight:600;white-space:nowrap;transition:transform .5s var(--ease)}
+.pill:hover{transform:translateY(-2px)}
+.pill.sm{padding:10px 18px;font-size:.92rem}
+.ghost{font-weight:600;display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:14px 6px}
+.ghost::after{content:"→";transition:transform .5s var(--ease)}
+.ghost:hover::after{transform:translateX(5px)}
+section{padding:84px 0}
+.sec-head{display:flex;flex-direction:column;gap:14px;margin-bottom:38px;max-width:780px}
+.grid{display:grid;gap:16px}
+
+/* header */
+header.top{position:absolute;top:0;left:0;right:0;z-index:40}
+header.top .wrap{display:flex;align-items:center;gap:20px;height:84px;max-width:1340px}
+.brand{font-weight:700;font-size:1.3rem;letter-spacing:-0.04em;white-space:nowrap}
+.brand em{font-size:1.45rem}
+.links{display:flex;gap:26px;margin:0 auto;font-size:.98rem;color:var(--muted);overflow-x:auto;scrollbar-width:none;min-width:0}
+.links::-webkit-scrollbar{display:none}
+.links a{white-space:nowrap;padding:8px 0}
+.links a:hover,.links a[aria-current="page"]{color:var(--ink)}
+@media (max-width:820px){.links{display:none}header.top .wrap{justify-content:space-between}}
+
+/* ============ HOME: cinematic stage, pinned, with scroll parallax ============ */
+body[data-theme="dark"] header.top{position:fixed;transition:background .4s,backdrop-filter .4s}
+body[data-theme="dark"] header.top.scrolled{background:rgba(5,5,5,.72);backdrop-filter:blur(14px)}
+.pin{height:190vh;position:relative}
+.stage{--u:calc(100vh/1058);position:sticky;top:0;height:100vh;min-height:560px;background:#050505;overflow:hidden}
+.plate{position:absolute;inset:0}
+.plate video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 96%;transform-origin:50% 68%;will-change:transform;filter:brightness(1.18) contrast(1.04)}
+.plate::after{content:"";position:absolute;inset:0;z-index:3;background:
+  linear-gradient(to bottom,rgba(5,5,5,0) 90%,rgba(5,5,5,.55) 96%,#050505 100%),
+  linear-gradient(to right,rgba(5,5,5,.5) 0%,rgba(5,5,5,.15) 30%,rgba(5,5,5,0) 46%)}
+.hero{position:absolute;z-index:5;left:calc(75.5*var(--u));top:calc(230.5*var(--u));right:24px;will-change:transform,opacity}
+.headline{font-size:calc(71.6*var(--u));line-height:calc(80.5*var(--u));font-weight:400;letter-spacing:calc(.3*var(--u));color:#fafafa}
+.headline span{display:block;white-space:nowrap}
+.headline em{font-size:1.08em}
+.sub{margin-top:calc(28*var(--u));font-size:calc(20.7*var(--u));line-height:calc(27*var(--u));color:#a7a6a6}
+.sub span{display:block}
+.actions{margin-top:calc(32*var(--u));display:flex;align-items:center;gap:calc(28*var(--u));flex-wrap:wrap}
+.actions .pill{height:calc(50*var(--u));min-height:44px;padding:0 calc(30*var(--u));font-size:max(15px,calc(20.6*var(--u)));font-weight:500}
+.actions .ghost{font-size:max(15px,calc(20.6*var(--u)));font-weight:500;color:#fff}
+.strip{position:absolute;z-index:5;left:0;right:0;bottom:calc(26*var(--u));text-shadow:0 1px 12px #000;display:flex;justify-content:center;gap:clamp(18px,4vw,56px);flex-wrap:wrap;color:#b9b8b8;font-weight:700;font-size:max(13px,calc(17*var(--u)));letter-spacing:-0.01em;padding:0 20px}
+.strip a{display:flex;align-items:center;gap:9px;transition:color .3s}
+.strip a:hover{color:#fafafa}
+.strip i{width:9px;height:9px;border:2px solid currentColor;border-radius:50%;display:block}
+.scrollcue{position:absolute;z-index:5;right:calc(75*var(--u));bottom:calc(120*var(--u));font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#8b8a8a;writing-mode:vertical-rl;display:flex;align-items:center;gap:12px}
+.scrollcue::after{content:"";width:1px;height:54px;background:linear-gradient(#8b8a8a,transparent);animation:cue 2s ease-in-out infinite}
+@keyframes cue{50%{transform:translateY(10px);opacity:.3}}
+@media (prefers-reduced-motion:no-preference){
+  .headline{animation:rise .9s var(--ease) .06s backwards}.sub{animation:rise .9s var(--ease) .14s backwards}.actions{animation:rise .9s var(--ease) .22s backwards}.strip{animation:fade 1.1s ease .34s backwards}
+  @keyframes rise{from{opacity:.01;transform:translateY(14px)}}@keyframes fade{from{opacity:.01}}
+}
+@media (max-aspect-ratio:11/10){
+  .stage{--u:min(100vw/430,1.34px);display:flex;flex-direction:column;padding:120px 22px 34px}
+  .hero{position:static}.headline{font-size:clamp(2.3rem,10.5vw,3.6rem);line-height:1.06}.headline span{white-space:normal}
+  .sub{font-size:1.05rem;line-height:1.5;margin-top:18px}.sub span{display:inline}.actions{margin-top:26px}
+  .strip{position:static;margin-top:auto;justify-content:flex-start;gap:14px 22px;z-index:5}.scrollcue{display:none}
+  .plate video{object-position:50% 50%}
+  .plate::after{background:linear-gradient(to right,rgba(5,5,5,.86),rgba(5,5,5,.66) 42%,rgba(5,5,5,.2) 78%,rgba(5,5,5,.1)),linear-gradient(to bottom,rgba(5,5,5,.72),rgba(5,5,5,.34) 24%,rgba(5,5,5,.34) 56%,rgba(5,5,5,.8) 82%,#050505)}
+}
+/* sections that slide over the pinned stage */
+.cover{position:relative;z-index:6;background:#050505;border-radius:44px 44px 0 0;margin-top:-44px;box-shadow:0 -50px 90px rgba(0,0,0,.7)}
+[data-sec]{position:relative;overflow:hidden}
+[data-sec]>.wrap{position:relative;z-index:2}
+.ghostword{position:absolute;left:-4vw;top:6%;font-size:21vw;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.075);pointer-events:none;user-select:none;z-index:0;will-change:transform}
+.rows{border-top:1px solid var(--line)}
+.rowlink{display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1.5fr) auto;gap:20px;align-items:center;padding:30px 6px;border-bottom:1px solid var(--line);transition:padding .6s var(--ease),background .4s}
+.rowlink:hover{padding-left:22px;background:rgba(255,255,255,.04)}
+.rowlink .n{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.rowlink .nm{font-size:clamp(1.6rem,3.6vw,2.9rem);letter-spacing:-0.035em;font-weight:400;color:#fff}
+.rowlink p{color:var(--muted);font-size:.98rem}
+.rowlink .go{font-size:1.4rem;transition:transform .6s var(--ease)}
+.rowlink:hover .go{transform:translateX(8px)}
+.role{grid-template-columns:70px minmax(0,1fr) minmax(0,1.5fr);cursor:default}
+.role p{color:#cfcfcf;font-size:1.02rem}
+.role small{display:block;margin-top:8px}
+.plat{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:34px}
+.plat .eyebrow{margin-right:8px}
+.plat span:not(.eyebrow){border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.88rem;color:#e6e6e6}
+@media (max-width:760px){.rowlink{grid-template-columns:36px minmax(0,1fr) auto}.rowlink p{display:none}.role{grid-template-columns:36px minmax(0,1fr)}.role p{display:block;grid-column:2}}
+.band-img{position:relative;min-height:128vh;display:flex;align-items:center;padding:150px 0}
+.band-img img.bgimg{position:absolute;left:0;top:-16%;width:100%;height:132%;object-fit:cover;object-position:50% 78%;will-change:transform}
+.band-img::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#050505 0%,rgba(5,5,5,.55) 22%,rgba(5,5,5,.62) 70%,#050505 100%)}
+.cast{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+@media (max-width:900px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cast{grid-template-columns:minmax(0,1fr)}}
+.member{border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:16px;text-align:left;background:transparent;transition:border-color .4s;will-change:transform}
+body[data-theme="dark"] .member{background:rgba(12,12,12,.55);backdrop-filter:blur(16px);border-color:rgba(255,255,255,.16)}
+.member:hover{border-color:currentColor}
+.member .who{display:flex;gap:14px;align-items:center}
+.av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1.25rem;color:#16130E;flex:none}
+.member b{display:block;font-size:1.25rem;letter-spacing:-0.02em;font-weight:600}
+body[data-theme="dark"] .member b{color:#fff}
+.member small,.muted-s{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.member q{quotes:none;font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.25}
+.member .cta{margin-top:auto;display:flex;align-items:center;gap:10px;font-weight:600}
+.member .cta i{width:38px;height:38px;border-radius:50%;background:var(--go);display:grid;place-items:center}
+.member .cta svg,.callbtn svg{width:18px;height:18px;fill:#fff}
+.jgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:70px;align-items:start}
+.jstick{position:sticky;top:120px;display:flex;flex-direction:column;gap:20px}
+.jstep{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;padding:46px 0;border-top:1px solid var(--line)}
+.jstep .num{font-size:5.6rem;font-weight:300;letter-spacing:-.06em;line-height:.85;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.5)}
+.jstep h3{font-size:2rem;color:#fff;font-weight:400}
+.jstep p{color:var(--muted);margin-top:8px;max-width:40ch}
+.jstep .sys{font-family:var(--mono);font-size:.72rem;margin-top:14px;color:#fafafa}
+@media (max-width:900px){.jgrid{grid-template-columns:minmax(0,1fr);gap:30px}.jstick{position:static}.jstep{grid-template-columns:80px minmax(0,1fr);padding:30px 0}.jstep .num{font-size:3.4rem}}
+.finale{min-height:112vh;display:flex;align-items:center;padding:150px 0 110px}
+.finale img.bgimg{position:absolute;left:0;top:-16%;width:100%;height:132%;object-fit:cover;object-position:50% 60%;will-change:transform}
+.finale::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#050505 0%,rgba(5,5,5,.15) 22%,rgba(5,5,5,.25) 70%,#050505 100%),linear-gradient(to right,rgba(5,5,5,.7),rgba(5,5,5,0) 60%)}
+.finale .fgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr);gap:50px;align-items:end}
+@media (max-width:860px){.finale .fgrid{grid-template-columns:minmax(0,1fr)}}
+.finale h2{font-size:clamp(2.6rem,6.4vw,5.2rem);color:#fff;font-weight:400}
+.glass{background:rgba(12,12,12,.6);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:26px}
+
+/* journey */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:.92rem;color:var(--muted)}
+.tabs button[aria-pressed="true"]{background:var(--pill);color:var(--pill-ink);border-color:var(--pill)}
+.journey{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--line);counter-reset:j}
+@media (max-width:980px){.journey{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.journey{grid-template-columns:minmax(0,1fr)}}
+.stagebox{padding:22px 20px 22px 0;display:flex;flex-direction:column;gap:10px;min-height:210px}
+.stagebox::before{counter-increment:j;content:"0" counter(j);font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+.stagebox p{color:var(--muted);font-size:.95rem}
+.stagebox .sys{margin-top:auto;font-family:var(--mono);font-size:.7rem;letter-spacing:.03em;padding-top:10px}
+
+/* calculator */
+.calc{border:1px solid var(--line);border-radius:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden;background:var(--card)}
+@media (max-width:840px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc-in{padding:30px;display:flex;flex-direction:column;gap:22px;min-width:0}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:.97rem}
+.field output{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:500}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.calc-out{background:var(--butter);color:#16130E;padding:30px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.calc-out .big{font-weight:600;letter-spacing:-0.04em;font-size:clamp(2.6rem,6vw,4.2rem);line-height:1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.calc-out .r{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(22,19,14,.18);padding-top:12px}
+.calc-out .r b{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums}
+.calc-out .eyebrow{color:#16130E}
+.calc-out .pill{background:#16130E;color:#F5F0E6;align-self:flex-start}
+.note{font-size:.85rem;color:var(--muted);margin-top:14px;max-width:72ch}
+
+/* faq + form */
+.faq{max-width:840px}
+.faq details{border-top:1px solid var(--line);padding:20px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:600;font-size:1.15rem;letter-spacing:-0.02em;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-weight:300;font-size:1.5rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{color:var(--muted);margin-top:12px;max-width:66ch}
+.cta{border:1px solid var(--line);border-radius:32px;padding:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:36px;align-items:center;background:var(--card)}
+@media (max-width:800px){.cta{grid-template-columns:minmax(0,1fr);padding:26px}}
+form{display:flex;flex-direction:column;gap:12px}
+form label{font-size:.84rem;font-weight:600;display:flex;flex-direction:column;gap:5px}
+form input,form select{font:inherit;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+#formMsg{font-size:.9rem;color:var(--muted);min-height:1.4em}
+footer{padding:34px 0 60px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+
+/* ============ SERVICE PAGES: scene card + bento ============ */
+.pad{padding-top:96px}
+.scenecard{position:relative;border-radius:34px;overflow:hidden;min-height:clamp(440px,62vh,620px);display:flex;flex-direction:column;align-items:center;text-align:center;padding:64px 24px 30px;color:#16130E;isolation:isolate}
+.scenecard svg.bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,253,248,.7);backdrop-filter:blur(10px);border:1px solid rgba(22,19,14,.1);padding:7px 14px;border-radius:999px;font-size:.82rem;font-weight:600}
+.scenecard h1{font-size:clamp(2.3rem,5.6vw,4.4rem);font-weight:500;max-width:15ch;margin-top:18px}
+.scenecard .lede{color:#3d382f;margin-top:16px;max-width:52ch;font-size:1.08rem}
+.scene-foot{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-top:34px}
+.callbtn{display:inline-flex;align-items:center;gap:12px;background:#16130E;color:#fff;border:0;border-radius:999px;padding:8px 22px 8px 8px;font-weight:600}
+.callbtn i{width:42px;height:42px;border-radius:50%;background:var(--go);display:grid;place-items:center}
+.notch{background:var(--bg);border-radius:22px 0 0 0;margin:0 -24px -30px 0;padding:18px 26px 20px;display:flex;align-items:center;gap:14px;font-weight:600;text-align:left}
+.notch small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+.notch i{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));padding:38px 6px 0}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat b{display:block;font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:500;letter-spacing:-0.04em;line-height:1.1}
+.bento{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);grid-auto-rows:minmax(190px,auto)}
+@media (max-width:900px){.bento{grid-template-columns:minmax(0,1fr)}}
+.tile{background:var(--card);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tile p{color:var(--muted);font-size:.97rem}
+.tile.tall{grid-row:span 2;justify-content:flex-end;min-height:300px}
+.tile.wide{grid-column:span 2}
+@media (max-width:900px){.tile.tall,.tile.wide{grid-row:auto;grid-column:auto}}
+.tile .k{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:auto}
+.msgs{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.bub{max-width:86%;padding:10px 14px;border-radius:16px;font-size:.93rem;line-height:1.4}
+.bub.c{background:var(--soft);align-self:flex-start;border-bottom-left-radius:5px}
+.bub.a{background:var(--ink);color:var(--bg);align-self:flex-end;border-bottom-right-radius:5px}
+.band{border-radius:34px;padding:54px 44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.band svg.bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.band h2{max-width:14ch;color:#fff}
+.band .pill{background:#fff;color:#16130E}
+
+/* ============ FASHION: runway ============ */
+.rw{display:grid;grid-template-columns:minmax(0,1fr) 380px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:84px}
+@media (max-width:1000px){.rw{grid-template-columns:minmax(0,1fr)}}
+.rw-left{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.rw-head{padding:40px 48px 0;display:flex;flex-direction:column;gap:10px;z-index:5;position:relative}
+.rw-head h1{font-size:clamp(2rem,4vw,2.9rem);font-weight:400;letter-spacing:-0.02em}
+.rw-head p{font-size:.8rem;color:var(--muted)}
+.rw-stage{position:relative;flex:1;min-height:clamp(400px,62vh,600px);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;outline:none}
+.rw-stage.drag{cursor:grabbing}
+.body{position:absolute;left:0;bottom:0;transform-origin:50% 100%;will-change:transform,opacity}
+.body img{display:block;height:100%;width:auto;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.body::after{content:"";position:absolute;left:50%;bottom:-6px;width:150%;height:26px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(20,16,12,.3),rgba(20,16,12,.12) 50%,transparent);filter:blur(2px);z-index:-1}
+.rw-ctl{display:flex;align-items:center;gap:18px;padding:8px 40px 26px;z-index:5;position:relative}
+.icn{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:50%;transition:background .3s}
+.icn:hover{background:var(--soft)}
+.icn svg{width:24px;height:14px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.ticks{display:flex;gap:6px;flex:1;min-width:0}
+.tick{flex:0 1 44px;min-width:14px;height:44px;background:none;border:0;padding:0;display:flex;flex-direction:column;justify-content:center;gap:9px;color:var(--muted);text-align:left;transition:flex-basis .8s cubic-bezier(.2,1.25,.3,1),color .3s}
+.tick[aria-current="true"]{flex:0 0 190px;color:var(--ink)}
+.tick .bar{height:2px;background:rgba(21,20,19,.14);position:relative;overflow:hidden}
+.tick .bar::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.tick.past .bar::after{transform:scaleX(1);opacity:.35}
+.tick[aria-current="true"] .bar::after{transform:scaleX(1)}
+.rw.playing .tick[aria-current="true"] .bar::after{animation:fill 8s linear forwards}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.tick span{font-size:.62rem;letter-spacing:.12em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.tick .nm{display:none}.tick[aria-current="true"] .nm{display:inline}
+.rw-panel{border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+@media (max-width:1000px){.rw-panel{border-left:0;border-top:1px solid var(--line)}}
+.rw-ph{display:flex;justify-content:space-between;align-items:baseline;padding:40px 32px 16px}
+.rw-ph h3{font-weight:400;font-size:1.12rem}
+.items{list-style:none;margin:0;padding:4px 32px 16px;flex:1}
+.item{display:grid;grid-template-columns:86px minmax(0,1fr) 44px;column-gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line);animation:itemin 1s var(--ease) backwards}
+.item:last-child{border-bottom:1px solid var(--line)}
+@keyframes itemin{from{opacity:.01;transform:translateY(22px);filter:blur(6px)}}
+.thumb{aspect-ratio:4/5;background:var(--soft);display:grid;place-items:center;position:relative}
+.thumb{overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb b{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.9);font-size:.62rem;display:grid;place-items:center}
+.item .t{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.item .n2{font-size:.82rem;font-weight:500;display:block;margin:4px 0}
+.item .p{font-size:.76rem}
+.plus{width:44px;height:44px;border:0;background:none;border-radius:50%;font-size:1.4rem;font-weight:300;transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+.item.open .plus{transform:rotate(45deg)}
+.item.added .plus{color:var(--go)}
+.picker{grid-column:1/-1;padding-top:14px;display:flex;flex-direction:column;gap:12px}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.sizes button{min-width:44px;min-height:40px;border-radius:30px;border:1px solid var(--line);background:none;font-size:.72rem;padding:0 14px}
+.sizes button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.confirm{min-height:46px;border:0;background:var(--ink);color:#fff;font-size:.72rem;font-weight:500;letter-spacing:.02em}
+.bundle{border-top:1px solid var(--line);padding:20px 32px 28px;display:flex;flex-direction:column;gap:14px}
+.bundle .row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.bundle small{display:block;color:var(--muted);font-size:.72rem}
+.bundle s{color:var(--muted);font-size:.72rem;margin-right:8px}
+.bigbtn{min-height:56px;border:0;background:var(--ink);color:#fff;font-size:.84rem;font-weight:500;display:flex;align-items:center;justify-content:center;gap:12px;transition:transform .6s var(--ease)}
+.bigbtn:hover{transform:translateY(-2px)}
+
+.picker[hidden]{display:none}
+@media (min-width:1001px){.rw{height:calc(100vh - 84px);min-height:660px;max-height:980px}.rw-panel{overflow:hidden}.rw-panel .items{overflow:auto;min-height:0}.rw-stage{min-height:0}}
+.rw-head p{font-size:.95rem}
+.rw-ghost{position:absolute;left:0;right:0;top:3%;text-align:center;font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(4.5rem,12.5vw,11.5rem);line-height:1;letter-spacing:-.02em;color:rgba(21,20,19,.055);white-space:nowrap;pointer-events:none;z-index:0;transition:opacity .5s var(--ease),transform .9s var(--ease)}
+.rw-ghost.out{opacity:0;transform:translateY(18px)}
+.play{position:absolute;left:44px;bottom:104px;width:318px;z-index:3000;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(21,20,19,.1);border-radius:22px;padding:20px 20px 18px;box-shadow:0 30px 70px -30px rgba(21,20,19,.35),0 2px 0 rgba(255,255,255,.9) inset;display:flex;flex-direction:column;gap:12px}
+.play .ph{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.play .ph span:last-child{text-align:right}.play .ph span{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.play h4{font-size:1.5rem;font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:0}
+.play h4 em{font-family:"Instrument Serif",serif;font-style:italic;font-size:1.12em}
+.play .why{font-size:.76rem;color:var(--muted);line-height:1.45;margin:0}
+.pchat{display:flex;flex-direction:column;gap:6px}
+.pb{max-width:88%;font-size:.76rem;line-height:1.4;padding:8px 12px;border-radius:15px;animation:pbin .7s var(--ease) backwards}
+.pb.s{align-self:flex-start;background:#F1EFEA;border-bottom-left-radius:5px}
+.pb.n{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:5px}
+@keyframes pbin{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.plog{border-top:1px solid var(--line);padding-top:11px;display:flex;flex-direction:column;gap:6px}
+.plog b{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+.plog span{font-size:.72rem;display:flex;gap:8px;align-items:flex-start;line-height:1.35;animation:pbin .7s var(--ease) backwards}
+.plog span::before{content:"";flex:0 0 14px;height:14px;margin-top:1px;border-radius:50%;background:var(--go) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px}
+@media (max-width:1000px){.play{position:relative;left:auto;bottom:auto;width:auto;margin:0 20px 18px;box-shadow:none}}
+.pbook{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+@media (max-width:900px){.pbook{grid-template-columns:minmax(0,1fr)}}
+.pcell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 28px 28px;display:flex;flex-direction:column;gap:10px;min-height:230px;transition:background .5s var(--ease)}
+.pcell:hover{background:var(--soft)}
+.pcell .n{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;color:var(--muted)}
+.pcell h3{font-size:1.32rem;font-weight:400;letter-spacing:-.015em;margin:0}
+.pcell p{font-size:.9rem;color:var(--muted);line-height:1.5;margin:0;flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips i{font-style:normal;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:30px;padding:5px 10px}
+.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+@media (max-width:900px){.build{grid-template-columns:minmax(0,1fr);gap:28px}}
+.build .shot{position:relative;aspect-ratio:5/4;background:var(--soft);border-radius:28px;overflow:hidden}
+.build .shot img{position:absolute;bottom:-4%;height:92%;width:auto}
+.build ul{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.build li{padding:15px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;font-size:.92rem}
+.build li b{font-weight:500}.build li span{color:var(--muted)}
+@media (max-width:560px){.build li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.asknoor{display:flex;align-items:center;gap:12px;padding:14px 32px;border-top:1px solid var(--line);font-size:.82rem;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;width:100%}
+.asknoor .av{width:36px;height:36px;font-size:.95rem}
+#rwmsg{font-size:.74rem;min-height:1.2em}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#151413;color:#fff;padding:12px 20px;font-size:.78rem;z-index:90;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+
+/* ============ CALL PANEL (all pages) ============ */
+.callwrap{position:fixed;inset:0;z-index:9000;display:none}
+.callwrap.on{display:block}
+.scrim{position:absolute;inset:0;background:rgba(5,5,5,.6);backdrop-filter:blur(6px);border:0;width:100%}
+.callp{position:absolute;right:0;top:0;bottom:0;width:min(520px,100%);background:#0b0b0b;color:#fafafa;display:flex;flex-direction:column;animation:slide .6s var(--ease)}
+@keyframes slide{from{transform:translateX(100%)}}
+.cp-top{display:flex;align-items:center;gap:14px;padding:22px 22px 18px;border-bottom:1px solid rgba(255,255,255,.12)}
+.cp-top b{display:block;font-size:1.2rem;color:#fff;letter-spacing:-0.02em}
+.cp-top small{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:#a7a6a6}
+.cp-x{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;font-size:1.2rem}
+.wave{display:flex;align-items:center;gap:3px;height:34px;padding:0 22px;margin:14px 0 4px}
+.wave span{flex:1;background:rgba(255,255,255,.55);border-radius:3px;height:12%}
+.callp.speaking .wave span{animation:wv 1s ease-in-out infinite}
+.callp.listening .wave span{background:var(--go);animation:wv .7s ease-in-out infinite}
+@keyframes wv{50%{height:100%}}
+.cp-talk{flex:1;overflow-y:auto;padding:14px 22px;display:flex;flex-direction:column;gap:10px}
+.cp-talk .bub{font-size:1rem}
+.cp-talk .bub.c{background:#1b1b1b;color:#fafafa}
+.cp-talk .bub.a{background:#fff;color:#0b0b0b}
+.cp-talk .sysl{align-self:center;font-family:var(--mono);font-size:.7rem;color:#8b8a8a;text-align:center}
+.cp-acts{border-top:1px solid rgba(255,255,255,.12);padding:12px 22px;max-height:128px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.cp-acts h4{margin:0;font-family:var(--mono);font-weight:400;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#8b8a8a}
+.cp-acts div{font-size:.86rem;display:flex;gap:8px;animation:itemin .5s var(--ease)}
+.cp-acts div::before{content:"✓";color:var(--go);font-weight:800}
+.cp-bar{padding:14px 22px 22px;display:flex;gap:10px;align-items:center;border-top:1px solid rgba(255,255,255,.12)}
+.mic{width:58px;height:58px;border-radius:50%;border:0;background:var(--go);display:grid;place-items:center;flex:none;transition:transform .3s}
+.mic svg{width:24px;height:24px;fill:#fff}
+.mic.live{background:#E5484D;animation:ring2 1.2s infinite}
+@keyframes ring2{0%{box-shadow:0 0 0 0 rgba(229,72,77,.6)}100%{box-shadow:0 0 0 16px rgba(229,72,77,0)}}
+.cp-bar input{flex:1;min-width:0;font:inherit;background:#161616;border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:15px 18px}
+.cp-bar .send{background:#fff;color:#0b0b0b;border:0;border-radius:999px;padding:15px 18px;font-weight:600}
+.cp-hint{padding:0 22px 14px;font-size:.78rem;color:#8b8a8a}
+
+/* ============ DAY: home turned from night to day ============ */
+body[data-theme="dark"]{--bg:#F4F2EE;--ink:#151413;--muted:#6b675f;--line:rgba(21,20,19,.13);--card:#fff;--soft:#EAE7E0;--pill:#151413;--pill-ink:#fff;color-scheme:light}
+body[data-theme="dark"] header.top.scrolled{background:rgba(244,242,238,.8)}
+.stage{background:#F4F2EE}
+.plate video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;transform-origin:62% 62%;will-change:transform;filter:none}
+.mist{position:absolute;left:-30%;right:-30%;height:34%;bottom:6%;z-index:2;pointer-events:none;background:radial-gradient(40% 60% at 30% 60%,rgba(255,250,240,.55),transparent 70%),radial-gradient(34% 50% at 68% 50%,rgba(255,248,236,.45),transparent 70%);filter:blur(18px);animation:drift 38s ease-in-out infinite alternate}
+.mist.m2{bottom:0;height:26%;opacity:.8;animation-duration:54s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-7%)}to{transform:translateX(7%)}}
+.sun{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(34% 44% at 64% 46%,rgba(255,226,170,.34),transparent 70%);animation:glow 7s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+.plate::after{background:linear-gradient(to bottom,rgba(244,242,238,0) 86%,rgba(244,242,238,.7) 96%,#F4F2EE 100%),linear-gradient(to right,rgba(246,243,236,.82) 0%,rgba(246,243,236,.5) 26%,rgba(246,243,236,0) 50%)}
+.headline{color:#151413}.sub{color:#55514a}.actions .ghost{color:#151413}
+.strip{color:#3f3b35;text-shadow:0 1px 14px rgba(255,255,255,.9)}.strip a:hover{color:#151413}
+.scrollcue{color:#77736b}.scrollcue::after{background:linear-gradient(#77736b,transparent)}
+.cover{background:#F4F2EE;box-shadow:0 -50px 90px rgba(21,20,19,.14)}
+.ghostword{-webkit-text-stroke:1px rgba(21,20,19,.09)}
+.rowlink:hover{background:rgba(21,20,19,.035)}.rowlink .nm{color:#151413}.role p{color:#3b3833}.plat span:not(.eyebrow){color:#2b2925}
+
+.band-img::after{background:linear-gradient(#F4F2EE 0%,rgba(244,242,238,.5) 22%,rgba(244,242,238,.55) 70%,#F4F2EE 100%)}
+body[data-theme="dark"] .member{background:rgba(255,255,255,.66);border-color:rgba(21,20,19,.12);box-shadow:0 30px 60px -40px rgba(21,20,19,.35)}
+body[data-theme="dark"] .member b{color:#151413}
+.jstep .num{-webkit-text-stroke:1px rgba(21,20,19,.5)}.jstep h3{color:#151413}.jstep .sys{color:#151413}
+.finale::after{background:linear-gradient(#F4F2EE 0%,rgba(244,242,238,.2) 22%,rgba(244,242,238,.3) 70%,#F4F2EE 100%),linear-gradient(to right,rgba(244,242,238,.85),rgba(244,242,238,0) 60%)}
+.finale h2{color:#151413}
+.glass{background:rgba(255,255,255,.72);border:1px solid rgba(21,20,19,.12)}
+@media (max-aspect-ratio:11/10){.plate::after{background:linear-gradient(to right,rgba(244,242,238,.9),rgba(244,242,238,.7) 42%,rgba(244,242,238,.25) 78%,rgba(244,242,238,.1)),linear-gradient(to bottom,rgba(244,242,238,.75),rgba(244,242,238,.35) 24%,rgba(244,242,238,.35) 56%,rgba(244,242,238,.85) 82%,#F4F2EE)}}
+.out3 .pcell{min-height:260px;padding:34px 30px}.out3 .pcell h3{font-size:1.7rem;line-height:1.1}.out3 .pcell p{font-size:1rem}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:820px){.ba{grid-template-columns:minmax(0,1fr)}}
+.ba>div{border-radius:30px;padding:38px 36px}
+.ba h3{font-size:1.5rem;font-weight:400;margin-bottom:14px}
+.ba ul{list-style:none;margin:0;padding:0}
+.ba li{padding:15px 0 15px 34px;border-top:1px solid var(--line);position:relative;font-size:1.02rem}
+.ba li::before{position:absolute;left:0;top:14px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700}
+.ba .b{background:var(--soft);color:#55514a}.ba .b li::before{content:"✕";background:rgba(21,20,19,.1)}
+.ba .a{background:#151413;color:#fff;--line:rgba(255,255,255,.16)}.ba .a li::before{content:"✓";background:var(--go);color:#fff}
+
+/* ============ AUTO: the showroom at night ============ */
+.show{height:520vh;position:relative;background:#050607}
+.sh-stage{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;background:#050607;color:#fff}
+.sh-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:filter}
+.sh-vig{position:absolute;inset:0;background:linear-gradient(to right,rgba(5,6,7,.78),rgba(5,6,7,.2) 42%,rgba(5,6,7,0) 60%,rgba(5,6,7,.45)),linear-gradient(to top,rgba(5,6,7,.8),rgba(5,6,7,0) 30%,rgba(5,6,7,0) 78%,rgba(5,6,7,.55));pointer-events:none}
+.sh-dawn{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,236,205,.5),rgba(255,222,180,.22) 55%,rgba(255,255,255,.08));opacity:0;pointer-events:none}
+.sh-copy{position:absolute;left:clamp(20px,5vw,72px);top:21vh;max-width:min(620px,86vw);z-index:4;will-change:opacity,transform}
+.sh-copy .eyebrow{color:rgba(255,255,255,.7)}
+.sh-copy h1{font-size:clamp(2.2rem,4.7vw,4.3rem);font-weight:400;letter-spacing:-.028em;line-height:1.03;margin:16px 0 16px;color:#fff}
+.sh-copy p{color:rgba(255,255,255,.72);font-size:1.05rem}
+.sh-am{opacity:0;pointer-events:none;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.sh-clock{position:absolute;right:clamp(20px,5vw,72px);top:108px;z-index:5;font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;padding:10px 16px;border:1px solid rgba(255,255,255,.4);border-radius:999px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);background:rgba(10,12,16,.35)}
+.sh-leads{position:absolute;right:clamp(20px,5vw,72px);top:170px;width:min(380px,calc(100vw - 40px));z-index:5;display:flex;flex-direction:column;gap:12px}
+.lead{background:rgba(18,21,27,.5);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:16px 18px;opacity:0;transform:translateX(40px) scale(.97);transition:opacity .7s var(--ease),transform .9s var(--ease),border-color .6s;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.lead.on{opacity:1;transform:none}
+.lead .lh{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.lead .lq{font-size:1rem;line-height:1.35;margin-top:8px;color:#fff}
+.lead .lr{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--ease),margin .8s var(--ease);margin-top:0}
+.lead .lr>*{min-height:0;overflow:hidden}
+.lead .lr p{font-size:.8rem;line-height:1.45;color:rgba(255,255,255,.7)}
+.lead.done{border-color:rgba(31,164,99,.55)}
+.lead.done .lr{grid-template-rows:1fr;margin-top:10px}
+.lchip{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:.76rem;font-weight:600;color:#7fe0ad;padding-top:0}
+.lchip::before{content:"";width:16px;height:16px;border-radius:50%;flex:none;background:var(--go) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px}
+.sh-count{position:absolute;left:clamp(20px,5vw,72px);bottom:44px;z-index:5;display:flex;gap:clamp(22px,4vw,56px)}
+.sh-count b{display:block;font-size:clamp(2rem,3.6vw,3.2rem);font-weight:300;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.sh-count span{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+@media (max-width:820px){.sh-leads{top:auto;bottom:130px;right:20px}.sh-copy{top:14vh}.sh-count{bottom:24px;gap:18px}.sh-count div:last-child{display:none}.sh-clock{top:92px}}
+
+.lead .lr>div{min-height:0;overflow:hidden}
+.lead.old .lq,.lead.old .lr p{display:none}.lead.old .lr{margin-top:4px}.lead.old{padding:12px 18px}
+.show.lite,.show.lite .sh-stage{background:#EEE9E1;color:#151413}
+.show.lite .sh-vig{background:linear-gradient(to right,rgba(244,240,233,.86),rgba(244,240,233,.35) 40%,rgba(244,240,233,0) 58%),linear-gradient(to top,rgba(244,240,233,.85),rgba(244,240,233,0) 28%)}
+.show.lite .sh-dawn{background:rgba(255,252,246,.35)}
+.show.lite .sh-copy h1{color:#151413}.show.lite .sh-copy p{color:#55514a}.show.lite .sh-copy .eyebrow{color:#6b675f}
+.show.lite .sh-am{text-shadow:none}
+.show.lite .sh-clock{border-color:rgba(21,20,19,.3);background:rgba(255,255,255,.55);color:#151413}
+.show.lite .lead{background:rgba(255,255,255,.72);border-color:rgba(21,20,19,.1);box-shadow:0 30px 60px -34px rgba(21,20,19,.4)}
+.show.lite .lead .lh{color:#6b675f}.show.lite .lead .lq{color:#151413}.show.lite .lead .lr p{color:#55514a}
+.show.lite .lchip{color:#126a3f}
+.show.lite .sh-count span{color:#6b675f}
+.show.lefty .sh-leads{right:auto;left:clamp(20px,5vw,72px)}.show.lefty .sh-clock{right:auto;left:clamp(20px,5vw,72px)}.show.lefty .lead{transform:translateX(-40px) scale(.97)}.show.lefty .lead.on{transform:none}
+@media (min-width:821px){.show.lefty .sh-count{left:auto;right:clamp(20px,5vw,72px);text-shadow:0 1px 14px rgba(255,255,255,.7)}}
+.show.lite+.arrive,.arrive.plain{color:#151413}
+.arrive.plain{background:#fff;min-height:0;padding:110px 0 80px;border-top:1px solid var(--line)}
+.arrive.plain::after{display:none}
+.arrive.plain h2{color:#151413}.arrive.plain .eyebrow{color:var(--muted)}.arrive.plain .lede{color:var(--muted)}
+.arrive.plain .pill{background:#151413;color:#fff}.arrive.plain .ghost{color:#151413}
+.arrive.plain .handoff span{border-color:var(--line);background:var(--soft)}
+.arrive.coll{color:#151413;background:#EFE8DE;align-items:flex-end}
+.arrive.coll::after{background:linear-gradient(to top,rgba(239,232,222,.96),rgba(239,232,222,.72) 38%,rgba(239,232,222,0) 66%)}
+.arrive.coll h2{color:#151413}.arrive.coll .eyebrow{color:#6b675f}.arrive.coll .lede{color:#55514a}
+.arrive.coll .pill{background:#151413;color:#fff}.arrive.coll .ghost{color:#151413}
+.arrive.coll .handoff span{border-color:rgba(21,20,19,.16);background:rgba(255,255,255,.6);font-family:var(--serif);font-style:italic;font-size:1.2rem;padding:12px 18px}
+.arrive.coll .handoff small{font-family:var(--mono);font-style:normal;font-size:.6rem}
+body.noir header.top{color:#fff}body.noir header.top .links{color:rgba(255,255,255,.62)}body.noir header.top .links a:hover,body.noir header.top .links a[aria-current="page"]{color:#fff}
+body.noir header.top .pill{background:#fff;color:#151413}
+.arrive{position:relative;z-index:3;margin-top:-44px;border-radius:44px 44px 0 0;overflow:hidden;min-height:104vh;display:flex;align-items:flex-end;padding:0 0 70px;color:#fff;background:#111}
+.arrive img.bgimg{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;will-change:transform}
+.arrive::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(8,10,16,.88),rgba(8,10,16,.35) 46%,rgba(8,10,16,0) 70%)}
+.arrive h2{font-size:clamp(2.2rem,5vw,4.2rem);font-weight:400;max-width:17ch;color:#fff}
+.arrive .eyebrow{color:rgba(255,255,255,.8)}
+.arrive .lede{color:rgba(255,255,255,.82)}
+.arrive .pill{background:#fff;color:#151413}.arrive .ghost{color:#fff}
+.handoff{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 26px}
+.handoff span{border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:10px 14px;font-size:.84rem;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.handoff small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.lot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:860px){.lot{grid-template-columns:minmax(0,1fr)}}
+.lotc{background:var(--soft);border-radius:30px;padding:30px 30px 26px;display:flex;flex-direction:column;gap:8px;overflow:hidden;transition:transform .7s var(--ease)}
+.lotc:hover{transform:translateY(-4px)}
+.lotc img{width:78%;align-self:center;margin:6px 0 10px;filter:drop-shadow(0 22px 16px rgba(21,20,19,.18));transition:transform .9s var(--ease)}
+.lotc:hover img{transform:translateX(14px)}
+.lotc h3{font-size:1.5rem;font-weight:400}.lotc h3 em{font-size:1.12em}
+.lotc p{color:var(--muted);font-size:.95rem}
+
+/* ============ DENTAL: six chairs ============ */
+.dn .rw-stage{background:radial-gradient(60% 40% at 56% 96%,color-mix(in srgb,var(--tint) 80%,transparent),transparent 72%)}
+.dn.playing .tick[aria-current="true"] .bar::after{animation-duration:6.5s}
+.chair{position:absolute}
+.chair img{display:block;height:100%;width:auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.chair .cf{position:absolute;left:0;top:0;opacity:0;transform:translateY(-22px) scale(1.02);transition:opacity .9s var(--ease),transform 1.1s cubic-bezier(.2,1.3,.3,1)}
+.chair .ce{transition:opacity .9s var(--ease)}
+.chair.full .cf{opacity:1;transform:none}.chair.full .ce{opacity:0}
+.chair::after{content:"";position:absolute;left:50%;bottom:-8px;width:86%;height:30px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(20,16,12,.3),rgba(20,16,12,.1) 55%,transparent);filter:blur(3px);z-index:-1}
+.dn-meter{padding:0 32px 12px;display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:12px;row-gap:12px}
+.dn-meter b{font-size:3.6rem;font-weight:300;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.dn-meter span{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dn-meter i{grid-column:1/-1;height:3px;background:var(--line);display:block;overflow:hidden}
+.dn-meter u{display:block;height:100%;background:var(--go);transform-origin:left;transform:scaleX(0);transition:transform 1s var(--ease)}
+.drow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;transition:opacity .5s,padding .5s var(--ease)}
+.drow:last-child{border-bottom:1px solid var(--line)}
+.drow .dch{font-family:var(--mono);font-size:.66rem;color:var(--muted)}
+.drow b{display:block;font-weight:500;font-size:.82rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drow small{font-size:.74rem;color:var(--muted)}
+.drow .dst{font-size:.66rem;font-weight:600;padding:5px 10px;border-radius:30px;border:1px solid var(--line);color:var(--muted);transition:all .6s var(--ease)}
+.drow:not(.on) b,.drow:not(.on) small{opacity:.38}
+.drow.on .dst{background:color-mix(in srgb,var(--go) 14%,transparent);border-color:transparent;color:#126a3f}
+.drow.cur{padding-left:8px}
+@media (max-width:700px){.dn .rw-stage{min-height:330px}.dn .tick[aria-current="true"]{flex:0 0 70px}.dn .tick span{display:none}.dn .ticks{gap:4px}}
+/* ============ MED SPA: the year dial ============ */
+.ms .rw-stage{background:radial-gradient(46% 52% at 66% 54%,color-mix(in srgb,var(--tint) 62%,transparent),transparent 74%);touch-action:pan-y}
+.ms.playing .tick[aria-current="true"] .bar::after{animation-duration:6.5s}
+.ms-dial{position:absolute;left:0;top:0;border-radius:50%;z-index:2}
+.ms-face{position:absolute;inset:11%;border-radius:50%;overflow:hidden;box-shadow:0 40px 90px -40px rgba(60,30,20,.55),0 0 0 1px rgba(21,20,19,.08);animation:msbreathe 7s ease-in-out infinite}
+.ms-face video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ms-face::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 60px rgba(255,240,230,.35);pointer-events:none}
+@keyframes msbreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.022)}}
+.ms-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ms-ring .trk{fill:none;stroke:rgba(21,20,19,.13);stroke-width:2}
+.ms-ring .arc{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.ms-ring .tk{stroke:rgba(21,20,19,.3);stroke-width:2}
+.ms-ring text{font-family:var(--mono);font-size:21px;fill:var(--muted);text-anchor:middle;dominant-baseline:middle;letter-spacing:.06em}
+.ms-ring .sd{fill:#fff;stroke:rgba(21,20,19,.35);stroke-width:2.5;transition:fill .6s var(--ease),stroke .6s var(--ease),r .6s cubic-bezier(.2,1.6,.3,1)}
+.ms-ring .sd.on{fill:var(--go);stroke:#fff;r:11px}
+.ms-hand{position:absolute;inset:0;pointer-events:none;will-change:transform}
+.ms-hand i{position:absolute;left:50%;top:6%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-shadow:0 6px 18px -6px rgba(21,20,19,.5)}
+.ms-hand i::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid var(--ink);opacity:0;animation:mspulse 2.4s ease-out infinite}
+@keyframes mspulse{0%{transform:scale(.5);opacity:.5}100%{transform:scale(1.5);opacity:0}}
+.ms-chip{position:absolute;left:50%;bottom:9%;transform:translate(-50%,14px) scale(.92);opacity:0;white-space:nowrap;display:inline-flex;align-items:center;gap:9px;padding:11px 18px 11px 13px;border-radius:40px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:.82rem;font-weight:500;box-shadow:0 18px 40px -18px rgba(21,20,19,.45);transition:opacity .5s var(--ease),transform .8s cubic-bezier(.2,1.5,.3,1);z-index:3}
+.ms-chip::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--go) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.6L13 6.5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain}
+.ms-chip.on{opacity:1;transform:translate(-50%,0)}
+.ms-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 32px 8px}.ms .dn-meter{padding-bottom:8px}.ms .drow small{white-space:nowrap}.ms+.arrive{margin-top:0;border-radius:0}
+.ms-stats div{border-top:1px solid var(--line);padding-top:9px}
+.ms-stats b{display:block;font-size:1.25rem;font-weight:400;font-variant-numeric:tabular-nums;transition:color .5s}
+.ms-stats span{font-family:var(--mono);font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:700px){.ms .rw-stage{min-height:400px;background:radial-gradient(60% 50% at 50% 56%,color-mix(in srgb,var(--tint) 62%,transparent),transparent 74%)}.ms .tick[aria-current="true"]{flex:0 0 70px}.ms .tick span{display:none}.ms .ticks{gap:4px}.ms-chip{font-size:.74rem;padding:9px 14px 9px 10px}}
+/* ============ service stages ============ */
+.rw.svc .rw-stage{background:radial-gradient(58% 46% at 50% 104%,color-mix(in srgb,var(--tint) 70%,transparent),transparent 72%)}
+.tstat{display:inline-flex;gap:8px;align-items:center;font-size:.72rem;font-weight:500;padding:7px 13px;border-radius:30px;background:color-mix(in srgb,var(--go) 13%,transparent);color:#126a3f;margin:2px 0 16px}
+.tstat::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--go)}
+.trow{display:flex;justify-content:space-between;gap:18px;padding:16px 0;border-top:1px solid var(--line);font-size:.86rem;animation:itemin 1s var(--ease) backwards}
+.trow:last-child{border-bottom:1px solid var(--line)}
+.trow span{color:var(--muted);white-space:nowrap}.trow b{font-weight:500;text-align:right}
+.bundle .ghost{justify-content:center;font-size:.84rem;padding:6px}
+/* ============ CALL: voice only, light ============ */
+.scrim{background:rgba(244,242,238,.72);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
+.callp{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(560px,calc(100% - 28px));max-height:calc(100vh - 28px);background:#fff;color:#151413;border-radius:34px;border:1px solid rgba(21,20,19,.1);box-shadow:0 60px 120px -40px rgba(21,20,19,.45);animation:callin .7s var(--ease);overflow:hidden}
+@keyframes callin{from{opacity:0;transform:translate(-50%,-46%) scale(.97)}}
+.cp-top{border-bottom:0;padding:22px 24px 0;justify-content:space-between}
+.cp-top .eyebrow{color:#151413}
+.cp-x{margin-left:auto;border:1px solid rgba(21,20,19,.14);color:#151413;font-size:1rem}
+.cp-mid{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 34px 20px;gap:6px;overflow:auto}
+.orb{--t:var(--blush);width:150px;height:150px;border-radius:50%;border:0;padding:0;position:relative;margin:8px 0 16px;background:radial-gradient(circle at 32% 28%,#fff 0%,var(--t) 42%,color-mix(in srgb,var(--t) 62%,#151413) 100%);box-shadow:0 26px 50px -22px color-mix(in srgb,var(--t) 60%,#151413);display:grid;place-items:center;transition:transform .6s var(--ease)}
+.orb::before,.orb::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid color-mix(in srgb,var(--t) 70%,#151413);opacity:0}
+.orb span{font-family:var(--serif);font-style:italic;font-size:3.6rem;color:#151413;line-height:1}
+.callp.speaking .orb{animation:breathe 1.5s ease-in-out infinite}
+.callp.speaking .orb::before{animation:ripple 1.8s ease-out infinite}.callp.speaking .orb::after{animation:ripple 1.8s ease-out .9s infinite}
+.callp.listening .orb{box-shadow:0 0 0 5px #fff,0 0 0 8px var(--go)}
+.callp.listening .orb::before{border-color:var(--go);animation:ripple 1.3s ease-out infinite}
+@keyframes breathe{50%{transform:scale(1.06)}}@keyframes ripple{0%{opacity:.7;transform:scale(.94)}100%{opacity:0;transform:scale(1.35)}}
+.cp-mid>b{font-size:1.5rem;font-weight:500;letter-spacing:-.02em}
+.cp-mid>small{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:#6b675f}
+.cp-say{font-family:var(--serif);font-style:italic;font-size:clamp(1.35rem,3.4vw,1.75rem);line-height:1.22;margin-top:16px;min-height:2.5em;max-width:24ch;text-wrap:balance}
+.cp-you{font-size:.9rem;color:#6b675f;min-height:1.4em;max-width:40ch}
+.cp-you:not(:empty)::before{content:"You  ";font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase}
+.cp-hint{padding:6px 0 0;font-size:.8rem;color:#8a857c;max-width:44ch}
+.cp-acts{border-top:1px solid rgba(21,20,19,.1);padding:14px 26px;max-height:132px}
+.cp-acts h4{color:#6b675f}.cp-acts:has(#cpActs:empty){display:none}
+.cp-bar{border-top:1px solid rgba(21,20,19,.1);padding:16px 22px 20px;justify-content:center;gap:14px}
+.cp-bar .pill{background:#151413;color:#fff;min-width:210px;min-height:54px}
+
+.cp-bar .pill:disabled{opacity:.35;cursor:not-allowed}
+.cp-type{display:flex;flex-direction:row;gap:10px;padding:0 22px 14px}.cp-type[hidden],.cp-bar .pill[hidden]{display:none}.cp-type input{flex:1;min-width:0;font:inherit;border:1px solid rgba(21,20,19,.16);border-radius:999px;padding:14px 18px;background:#fff;color:#151413}.cp-type .pill{background:#151413;color:#fff}
+.cp-rnd[hidden],#cpReal[hidden]{display:none}
+#cpReal{background:var(--go);color:#fff;min-width:210px;min-height:56px;font-size:1.02rem}
+.cp-rnd{width:74px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:.72rem;font-weight:600;color:#151413;padding:0}
+.cp-rnd svg{width:58px;height:58px;padding:17px;border-radius:50%;background:#EFEDE8;fill:#151413;transition:background .3s,transform .4s var(--ease)}
+.cp-rnd:hover svg{transform:scale(1.05)}
+.cp-rnd[aria-pressed="true"] svg{background:#151413;fill:#fff}
+.cp-rnd.hang svg{background:#E5484D;fill:#fff}
+.cp-bar{gap:34px}
+.cp-end{background:none;border:1px solid rgba(21,20,19,.16);border-radius:999px;min-height:54px;padding:0 22px;font-weight:600;color:#151413}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-theme="dark">
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home">WearLab <em>AI</em></a>
+  <nav class="links" id="links" aria-label="Industries"></nav>
+  <button class="pill sm" data-call="">Talk to one live</button>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap"><span>WearLab AI · preview build</span><span>Demo AI employees answer for made-up businesses. Calculator results are estimates from the numbers you enter.</span></div></footer>
+
+<div class="callwrap" id="callwrap" role="dialog" aria-modal="true" aria-label="Live call">
+  <button class="scrim" data-endcall aria-label="End call"></button>
+  <div class="callp" id="callp">
+    <div class="cp-top"><span class="eyebrow"><i class="dot"></i><span id="cpStatus">Live call</span><span id="cpTime" style="opacity:.6">00:00</span></span><button class="cp-x" data-endcall aria-label="End call">✕</button></div>
+    <div class="cp-mid">
+      <button type="button" class="orb" id="micBtn" aria-label="Tap to talk"><span id="cpAv"></span></button>
+      <b id="cpName"></b><small id="cpBiz"></small>
+      <p class="cp-say" id="cpSay" aria-live="polite"></p>
+      <p class="cp-you" id="cpYou"></p>
+      <div class="cp-hint" id="cpHint"></div>
+    </div>
+    <div class="cp-acts"><h4 id="cpActsH">What happened in your systems</h4><div id="cpActs" style="display:contents"></div></div>
+    <form class="cp-type" id="cpForm" hidden><input id="cpInput" autocomplete="off" placeholder="Type what a customer would say" aria-label="Your message"><button class="pill" type="submit">Send</button></form>
+    <div class="cp-bar"><button type="button" class="cp-rnd" id="muteBtn" aria-pressed="false" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-12 0H4.5a7.5 7.5 0 0 0 6.75 7.46V22h1.5v-3.04A7.5 7.5 0 0 0 19.5 11.5z"/></svg><span>Mute</span></button><a class="pill" id="cpReal" target="_blank" rel="noopener" hidden>Call</a><button type="button" class="pill" id="talkBtn" hidden>Tap to speak</button><button type="button" class="cp-rnd hang" data-endcall aria-label="End call"><svg viewBox="0 0 24 24"><path d="M12 9c-3.3 0-6.4.9-9 2.6-.6.4-.9 1.100-.7 1.800l.7 2.300c.2.700.9 1.100 1.600.9l3-.8c.6-.2 1-.7 1-1.300v-1.700c1.100-.3 2.200-.4 3.400-.4s2.300.1 3.400.4v1.700c0 .6.4 1.100 1 1.300l3 .8c.7.2 1.400-.2 1.600-.9l.7-2.300c.2-.7-.1-1.400-.7-1.800C18.400 9.900 15.300 9 12 9z"/></svg><span>End</span></button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ================= data ================= */
+const RULES=`How you talk: like a warm, quick, real person on the phone. Use contractions. One or two short sentences per turn, then stop. Ask one question at a time. Open turns with small natural acknowledgements now and then (Okay, Got it, Sure thing, Oh no). Never use lists, headings, symbols or stage directions. You speak relaxed, friendly American English. How you close: first acknowledge how they feel in a few words, then solve. Never ask "would you like to book?"; offer two specific options and let them pick ("I have Thursday at 2 or Monday at 9:30, which is better?"). When they hesitate, find the one real question behind it, answer it plainly, then offer the two options again. Take small yeses along the way (name, then time, then confirmation). Be confident and unhurried, never pushy, and never invent urgency, discounts or scarcity. Never say "I understand your concern" or "As an AI". If asked whether you're a real person, say you're an AI assistant. If asked about WearLab AI, say this is a demo and a real one is set up with their own prices, calendar and rules.
+Output format, every turn: first the words you say out loud. Then a new line starting with ACTIONS: followed by up to three short things you just did in the business's systems, separated by semicolons (for example: Checked technician schedule; Job created on dispatch board). If you did nothing, write ACTIONS: none`;
+const I={
+  hvac:{nav:"HVAC",low:"HVAC shops",agent:"Rhett",biz:"Northside Heating & Air",ch:"Phone",tint:"var(--butter)",hue:[42,24],voice:"rounded",
+    hello:"Thanks for calling Northside Heating and Air, this is Rhett. What's going on with your system?",
+    h1:"The 9:42 PM no-heat call gets <em>booked.</em>",
+    lede:"Rhett answers every call to your shop, sorts emergencies from tune-ups, books the visit on your dispatch board and texts the customer a confirmation.",
+    card:"After-hours calls, emergency triage, estimates chased, maintenance renewals.",
+    tryq:["My furnace stopped working and we have a baby at home.","How much is a tune-up?"],
+    stats:[["24/7","On shift"],["1 ring","To answer"],["5 steps","Hello to booked"],["0","Voicemails"]],
+    journey:[["Answers","Picks up on the first ring, day or night, in your shop's name.","Your phone line"],["Triages","Asks what's wrong and who is in the home, then applies your urgency rules.","Your priority rules"],["Books","Offers real technician windows and creates the job.","Dispatch board"],["Confirms","Texts the window and technician name, and pages the on-call tech.","SMS + on-call pager"],["Brings back","Follows up open estimates and reminds customers when maintenance is due.","Customer list"]],
+    sample:[["c","Our furnace stopped and we have a baby at home."],["a","Oh no. Okay, I'm marking this urgent. I can have a tech there between 10:30 and 11:30 tonight. Want me to book it?"]],
+    facts:`You are Rhett, who answers the phone for Northside Heating & Air (a made-up HVAC company for a demo). The person is pretending to be a homeowner. Job: find out what's wrong; treat no heat in cold weather, gas smell, CO alarm or leaking water as urgent (for gas or CO tell them to leave the house and call the gas utility first); ask if anyone vulnerable is home; get name, address, phone; offer two appointment windows; book; confirm and say a text is on its way. Facts: diagnostic visit $89 in hours, $149 after hours, credited toward repair. Tune-up $129. Maintenance plan $19 a month. New system estimates are free. Hours 7 to 6 Monday to Saturday, emergency service every night. Invent realistic windows. Never diagnose or promise a repair price.`,
+    calc:{title:"What missed calls cost an HVAC shop",per:4.33,f:[["v","Calls you miss each week",2,80,18,1,""],["p1","Share that are real jobs",5,90,40,5,"%"],["p2","Share you'd book if answered",10,95,60,5,"%"],["val","Average job value",100,12000,650,50,"$"],["rec","Share your AI employee recovers",10,100,60,5,"%"]]}},
+  dental:{nav:"Dental",low:"dental practices",agent:"Claire",biz:"Maple Street Dental",ch:"Phone",tint:"var(--mint)",hue:[150,190],voice:"buttery",
+    hello:"Thanks for calling Maple Street Dental, this is Claire. How can I help?",
+    h1:"Your front desk is with a patient. <em>Claire</em> has the phone.",
+    lede:"Claire answers new-patient calls, checks the schedule, books the right visit length and texts the intake forms, so nobody gets put on hold.",
+    card:"New-patient booking, recall, cancellations filled from the waitlist.",
+    tryq:["I'm looking for a new dentist. Do you take Delta Dental?","I chipped a tooth this morning."],
+    stats:[["24/7","On shift"],["0","Patients on hold"],["80 min","New-patient visit booked right"],["1","Schedule, yours"]],
+    journey:[["Answers","Takes the call while your team is chairside or at lunch.","Your phone line"],["Understands","New or existing, cleaning or a problem, which insurance.","Insurance list"],["Books","Picks the right visit type and length and writes it to the schedule.","Practice schedule"],["Confirms","Texts intake forms and a reminder the day before.","SMS + forms"],["Brings back","Contacts overdue hygiene patients and fills cancellations from the waitlist.","Recall list"]],
+    sample:[["c","Do you take Delta Dental? I need a cleaning."],["a","We do. For a first visit I've got Thursday at 2 or Monday at 9:30. Which works?"]],
+    facts:`You are Claire, who answers the phone for Maple Street Dental (a made-up practice for a demo). The person is pretending to be a patient. Job: find out new or existing and what they need; book a new-patient visit (80 minutes: exam, X-rays, cleaning); offer two times; get name, date of birth, phone, insurance; offer to text intake forms; confirm and mention a reminder. Facts: open Monday to Thursday 8 to 5, Friday 8 to 1. In network with Delta Dental, Cigna, MetLife, Aetna PPO. No insurance: new-patient visit is $199. Whitening and Invisalign consults are free. Same-day emergency slots exist. Never give clinical advice or suggest medication. For pain, swelling, a knocked-out tooth or bleeding, mark it urgent, offer today's emergency slot and say the team will call right back.`,
+    calc:{title:"What unanswered calls cost a practice",per:4.33,f:[["v","Calls unanswered each week",2,80,15,1,""],["p1","Share from new patients",5,80,30,5,"%"],["p2","Share who would book",10,95,65,5,"%"],["val","First-year value of a new patient",200,5000,1200,50,"$"],["rec","Share your AI employee recovers",10,100,60,5,"%"]]}},
+  fashion:{nav:"Fashion",agent:"Sloane",biz:"Atelier Sol",ch:"Chat · WhatsApp",tint:"var(--blush)",hue:[14,340],voice:"airy",
+    hello:"Hi, I'm Sloane from Atelier Sol. Shopping for something, or checking on an order?",
+    card:"Sizing help, order status, returns turned into exchanges, abandoned carts.",
+    tryq:["I'm 5'6 and usually a 6. What size in the ribbed set?","It doesn't fit. Can I return it?"],
+    journey:[["Answers","Replies on site chat, WhatsApp, Instagram and email in seconds.","Your storefront"],["Advises","Recommends a size from your charts, fabric notes and return reasons.","Size + product data"],["Converts","Adds the item to cart, holds stock and answers the last objection.","Cart + inventory"],["Updates","Sends tracking and answers where-is-my-order without a ticket.","Orders + carrier"],["Brings back","Recovers abandoned carts and offers an exchange before a refund.","Customer list"]],
+    facts:`You are Sloane, the AI stylist and support person for Atelier Sol (a made-up online fashion brand for a demo). The person is pretending to be a shopper. You handle sizing (ask height, usual size, how they like the fit, then recommend one size with a reason), product questions, order status (ask for order number, invent a plausible status), returns (offer an exchange or store credit before a refund) and hesitant shoppers (offer to hold the item). Facts: Charcoal Crew Knit runs true to size. Wide-Leg Denim runs large, size down. Boxy Tee is oversized. Olive Chunky Knit is true to size. Canvas Low Sneaker runs half a size small. Sizes XS to XL, shoes 36 to 46. Shipping free over $120, else $8, 3 to 5 days. Returns 30 days, exchanges free, refunds have a $6 label fee. Never invent discounts.`,
+    calc:{title:"What abandoned carts are worth",per:1,f:[["v","Abandoned carts each month",50,10000,1200,50,""],["p1","Share with a reachable shopper",10,100,55,5,"%"],["p2","Share who buy after a follow-up",1,40,10,1,"%"],["val","Average order value",20,600,95,5,"$"],["rec","Share your AI employee handles",10,100,80,5,"%"]]}},
+  "med-spa":{nav:"Med spas",low:"med spas",agent:"Brooke",biz:"Lumen Aesthetics",ch:"Phone · Instagram",tint:"var(--blush)",hue:[350,22],voice:"airy",
+    hello:"Hi, thanks for calling Lumen Aesthetics, this is Brooke. What treatment are you curious about?",
+    h1:"She messaged at 10:20 PM. <em>Brooke</em> booked the consult.",
+    lede:"Brooke answers enquiries by phone, text and social, explains what a consultation involves and books it with the right provider.",
+    card:"After-hours enquiries, consult booking, rebooking and memberships.",
+    tryq:["How much is lip filler?","Do you have anything this week?"],
+    stats:[["24/7","On shift"],["20 min","Consult booked with the right provider"],["0","Medical advice given"],["1","Calendar, yours"]],
+    journey:[["Answers","Replies at night and weekends, when most enquiries arrive.","Phone + social"],["Guides","Explains the consult and never gives medical advice.","Your rules"],["Books","Matches the treatment to the right provider and time.","Provider calendar"],["Confirms","Sends the booking link, history form and a reminder.","SMS + forms"],["Brings back","Reminds clients when their next treatment is due.","Client list"]],
+    sample:[["c","How much is lip filler? Anything this week?"],["a","Your injector confirms product and price at a free 20-minute consult. I've got Thursday 5:30 or Friday at noon."]],
+    facts:`You are Brooke, who answers enquiries for Lumen Aesthetics (a made-up med spa for a demo). The person is pretending to be a client. Job: find out which treatment and whether they've had it before; explain that a provider confirms suitability, product and price at a free 20 minute consultation; offer two consult times; book; get name and phone; say a booking link and a short medical history form are coming by text. Facts: treatments are wrinkle-relaxing injections, filler, laser hair removal, facials, microneedling, peels. Facials from $150, laser hair removal from $90 a session, microneedling from $300. Injectables are priced at consult. Membership $99 a month with one facial and 10 percent off. Open Tuesday to Saturday 10 to 7. Never give medical advice, never promise results, never quote injectable prices or units. If they mention pregnancy, a condition or a reaction, say you're flagging it for the provider who will call back.`,
+    calc:{title:"What unanswered enquiries cost",per:4.33,f:[["v","Enquiries missed or late each week",2,100,20,1,""],["p1","Share that are serious",5,90,45,5,"%"],["p2","Share who would book",10,95,50,5,"%"],["val","Average first-treatment value",100,3000,550,25,"$"],["rec","Share your AI employee recovers",10,100,60,5,"%"]]}},
+  "small-business":{nav:"Small business",low:"small businesses",agent:"Sam",biz:"Brightline Cleaning",ch:"Phone · Text · Web",tint:"var(--sky)",hue:[215,250],voice:"rounded",
+    hello:"Hi, thanks for calling Brightline Cleaning, this is Sam. Are you after a quote?",
+    h1:"A lead came in mid-job. <em>Sam</em> replied in ten seconds.",
+    lede:"Sam replies to every enquiry from your website, phone, WhatsApp and social pages, asks the questions you would ask and books the meeting.",
+    card:"Instant lead reply, qualification, booking and follow-up.",
+    tryq:["I need a quote for office cleaning.","Can you start next week?"],
+    stats:[["24/7","On shift"],["Seconds","To first reply"],["Your","Qualifying questions"],["0","Leads forgotten"]],
+    journey:[["Answers","Every form, call, text and DM gets a reply in seconds.","Website + phone"],["Qualifies","Asks your questions: size, budget, timing.","Your question list"],["Books","Puts the meeting or site visit on your calendar.","Your calendar"],["Hands over","Sends you a summary so you walk in prepared.","CRM + your phone"],["Brings back","Keeps following up quiet leads and wakes up old ones.","Lead list"]],
+    sample:[["c","I need a quote for office cleaning, about 4,000 square feet."],["a","Got it. How many days a week are you thinking? I can book a 15-minute walkthrough for Thursday at 10."]],
+    facts:`You are Sam, who handles new enquiries for Brightline Cleaning (a made-up cleaning company for a demo). The person is pretending to be a customer. Job: find out what they need (office, home, move-out, deep clean); ask size, how often and start date; give the starting price range; offer two times for a 15 minute walkthrough; book; get name, phone, email, address; say an invite and a text are on the way. Facts: office cleaning from $180 a visit up to 3,000 square feet. Home cleaning from $140 up to three bedrooms. Deep clean from $260. Move-out from $320. Insured, supplies included, same crew each visit. Monday to Saturday, evenings for offices. Give ranges only, never a final price.`,
+    calc:{title:"What slow replies cost",per:1,f:[["v","Enquiries each month",5,1000,80,5,""],["p1","Share not answered within the hour",5,100,50,5,"%"],["p2","Share you'd win with a fast reply",1,60,15,1,"%"],["val","Average sale value",100,20000,1500,100,"$"],["rec","Share your AI employee recovers",10,100,60,5,"%"]]}},
+  auto:{nav:"Auto dealers",low:"dealerships",agent:"Cole",biz:"Ridgeway Motors",ch:"Text · Phone",tint:"var(--butter)",hue:[38,200],voice:"rounded",
+    hello:"Thanks for calling Ridgeway Motors, this is Cole. Calling about a car you saw online, or service?",
+    h1:"Three dealers got the same lead. <em>Cole</em> answered first.",
+    lede:"Cole replies to internet leads the moment they land, answers stock questions from your inventory and books the test drive.",
+    card:"Internet lead response, test-drive booking, service reminders.",
+    tryq:["Is the grey CR-V still available?","Do you take trade-ins?"],
+    stats:[["24/7","On shift"],["Seconds","To first reply"],["Live","Inventory answers"],["0","Leads left waiting"]],
+    journey:[["Answers","Replies to every internet lead in seconds, around the clock.","Lead sources"],["Informs","Confirms availability, mileage and trim from live stock.","Inventory feed"],["Books","Sets the test drive and assigns a salesperson.","Showroom calendar"],["Prepares","Logs the trade-in and sends the salesperson a summary.","CRM"],["Brings back","Follows up unsold leads and books service visits.","Customer list"]],
+    sample:[["c","Is the grey CR-V still available?"],["a","Yep, it's on the lot with 21,400 miles. Want to come see it Saturday at 10:30 or 1?"]],
+    facts:`You are Cole, who answers leads for Ridgeway Motors (a made-up dealership for a demo). The person is pretending to be a shopper. Job: find out which vehicle or what they want; confirm availability and two facts; ask about a trade-in; offer two test-drive times; book; get name and phone; say which salesperson will meet them and that a text is coming. Inventory: 2023 Honda CR-V EX-L grey 21,400 miles $31,900. 2022 Toyota RAV4 XLE white 34,000 miles $29,400. 2021 Ford F-150 XLT blue 46,500 miles $36,800. 2024 Hyundai Tucson SEL black new $32,300. 2020 Honda Civic Sport red 52,000 miles $21,200. Open Monday to Saturday 9 to 8, Sunday 11 to 5. Never negotiate price, quote payments, rates or a trade-in value. The sales manager covers numbers in person.`,
+    calc:{title:"What slow lead response costs",per:1,f:[["v","Internet leads each month",20,3000,300,10,""],["p1","Share not answered within 10 minutes",5,100,50,5,"%"],["p2","Share that would buy if reached",1,30,8,1,"%"],["val","Average gross per vehicle",500,8000,2500,100,"$"],["rec","Share your AI employee recovers",10,100,50,5,"%"]]}}
+};
+const ORDER=["hvac","dental","fashion","med-spa","small-business","auto"];
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const PHONE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>';
+let sel={journey:"hvac",calc:"hvac"},current="";
+
+/* ================= live call (Claude in the page) ================= */
+const cap={sample:null,tts:null,dict:null};
+if(window.claude&&claude.use){
+  claude.use("sample").then(x=>{cap.sample=x;call.key&&hint()}).catch(()=>{});
+  claude.use("tts").then(x=>{cap.tts=x;call.key&&hint()}).catch(()=>{});
+  claude.use("dictation").then(x=>{cap.dict=x;if(x)wireDictation(x);call.key&&hint()}).catch(()=>{});
+}
+const AG={hvac:"agent_5801m8nywvm5fb498jr1f66x9j0j",dental:"agent_6801m8nywxc1emfbdnry6tsqr0cp",fashion:"agent_8901m8nywzgrf3rare38jrzrnhap","med-spa":"agent_5201m8nyx58zegbbt2e288cppxpc","small-business":"agent_4201m8nyx1czfactad4k7v4axy4c",auto:"agent_1501m8nyx329etvt8zmnsk3308wd"};
+const call={key:null,hist:[],busy:false,heard:"",timer:null,n:0,state:""};
+const sayEl=t=>{$("#cpSay").textContent=t},youEl=t=>{$("#cpYou").textContent=t};
+function setState(st){call.state=st;const d=I[call.key]||{agent:""};$("#callp").classList.toggle("speaking",st==="speaking");$("#callp").classList.toggle("listening",st==="listening");
+  $("#cpStatus").textContent=st==="speaking"?d.agent+" is talking":st==="listening"?"Listening":st==="thinking"?d.agent+" is on it":call.muted?"Muted":"On the call"}
+function hint(){return;const d=I[call.key],voice=!!(cap.sample&&cap.dict),type=!!(cap.sample&&!cap.dict);
+  $("#muteBtn").hidden=!voice;$("#micBtn").disabled=!voice;$("#cpForm").hidden=!type;if(!voice)$("#talkBtn").hidden=true;
+  $("#cpHint").textContent=voice?"You're on the call. Just talk, the way you would on the phone. Try: “"+d.tryq[0]+"”":type?"Your mic isn't available in this window, so type instead and "+d.agent+" will answer out loud. For a spoken call, open this page in a Chrome tab. Try: “"+d.tryq[0]+"”":"Connecting the line… if this stays, open the page in a Chrome tab while signed in to Claude."}
+function speak(text){if(!cap.tts)return Promise.resolve();setState("speaking");
+  return cap.tts.speak(text,{voice:I[call.key].voice,rate:1,language:"en-US"}).catch(()=>{}).then(()=>{if(call.state==="speaking")setState("")})}
+function listen(){const d=cap.dict;if(!d||!call.live||call.busy||call.muted||call.state==="listening")return;call.heard="";
+  let pr;try{pr=d.start()}catch(e){pr=Promise.reject(e)}
+  Promise.resolve(pr).then(()=>{$("#talkBtn").hidden=true;call.tries=0}).catch(e=>{if(!call.live)return;setState("");
+    if(e&&e.code==="not_granted"){$("#cpHint").textContent="The microphone was not allowed, so "+I[call.key].agent+" can't hear you. Allow it in your browser, then tap the button.";$("#talkBtn").hidden=false;return}
+    if((call.tries=(call.tries||0)+1)<3)setTimeout(listen,500);else{$("#talkBtn").hidden=false;$("#cpHint").textContent="Your browser needs one tap before each turn here. Tap the button, then talk."}})}
+function openCall(key){key=I[key]?key:(I[current]?current:"hvac");const d=I[key];stopAll();
+  call.key=key;call.hist=[];call.n++;call.busy=false;call.live=true;call.muted=false;call.tries=0;call.t0=Date.now();$("#cpActs").textContent="";youEl("");$("#muteBtn").setAttribute("aria-pressed","false");$("#talkBtn").hidden=true;
+  clearInterval(call.tick);call.tick=setInterval(()=>{const x=Math.floor((Date.now()-call.t0)/1000);$("#cpTime").textContent=String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")},1000);$("#cpTime").textContent="00:00";
+  $("#cpAv").textContent=d.agent[0];$("#micBtn").style.setProperty("--t",d.tint);$("#cpName").textContent=d.agent;$("#cpBiz").textContent="AI employee · "+d.biz+" · demo business";
+  $("#cpActsH").textContent="What "+d.agent+" did in the business's systems";
+  $("#callwrap").classList.add("on");setState("");hint();sayEl(d.hello);call.hist.push({role:"assistant",content:d.hello});
+  call.live=false;clearInterval(call.tick);$("#cpTime").textContent="";$("#cpStatus").textContent="Line ready";$("#muteBtn").hidden=true;$("#cpForm").hidden=true;$("#micBtn").disabled=true;
+  $("#cpReal").href="https://elevenlabs.io/app/talk-to?agent_id="+AG[key];$("#cpReal").textContent="Call "+d.agent;$("#cpReal").hidden=false;
+  $("#cpHint").textContent="Opens "+d.agent+"'s live line in a new tab. Play the customer. Try: “"+d.tryq[0]+"”"}
+function stopAll(){clearTimeout(call.timer);try{cap.tts&&cap.tts.stop()}catch(e){}try{cap.dict&&cap.dict.stop()}catch(e){}if(call.key)setState("")}
+function endCall(){call.live=false;clearInterval(call.tick);stopAll();call.n++;$("#callwrap").classList.remove("on")}
+async function turn(text){text=(text||"").trim();if(!text||call.busy||!cap.sample)return;const d=I[call.key],id=call.n;
+  youEl(text);call.busy=true;setState("thinking");sayEl("…");
+  const msgs=[{role:"user",content:d.facts+"\n\n"+RULES+"\n\nThe call has started. You already said: \""+d.hello+"\"\n\nCaller: "+(call.hist.length>1?"":text)}];
+  if(call.hist.length>1){msgs[0].content+=call.hist[1].content;for(let i=2;i<call.hist.length;i++)msgs.push(call.hist[i]);msgs.push({role:"user",content:"Caller: "+text})}
+  call.hist.push({role:"user",content:(call.hist.length>1?"Caller: ":"")+text});
+  const clean=t=>t.split(/\n?\s*ACTIONS:/i)[0].replace(/^[A-Z][a-z]+:\s/,"").trim();
+  try{
+    const r=await cap.sample(msgs,{modelTier:"quick",cache:false,onText:({text})=>{if(id===call.n&&text)sayEl(clean(text)||"…")}});
+    if(id!==call.n)return;
+    const full=r.text||"",say=clean(full)||"Sorry, could you say that again?";sayEl(say);
+    call.hist.push({role:"assistant",content:full});
+    const m=full.match(/ACTIONS:\s*(.+)/i);
+    if(m&&!/^none/i.test(m[1].trim()))m[1].split(";").map(x=>x.trim()).filter(Boolean).slice(0,3).forEach(a=>{const e=document.createElement("div");e.textContent=a;$("#cpActs").append(e);e.scrollIntoView({block:"nearest"})});
+    call.busy=false;await speak(say);if(id===call.n)listen();
+  }catch(e){call.busy=false;if(id!==call.n)return;setState("");
+    sayEl(e&&e.code==="rate_limited"?"One moment, the line is busy.":e&&e.code==="not_granted"?"Live replies were not allowed for this page.":"Sorry, the line dropped for a second. Go ahead.");setTimeout(listen,e&&e.code==="rate_limited"?4000:600)}
+}
+function wireDictation(d){
+  d.onPartial(({text})=>{if(call.live)youEl((call.heard+" "+text).trim())});
+  d.onFinal(({text})=>{if(!call.live)return;call.heard=(call.heard+" "+text).trim();youEl(call.heard);clearTimeout(call.timer);
+    call.timer=setTimeout(async()=>{try{await d.stop()}catch(e){}const t=call.heard;call.heard="";if(t)turn(t)},1000)});
+  d.onState(({state})=>{if(!call.live)return;if(state==="listening")setState("listening");
+    else if(call.state==="listening"){setState("");if(!call.busy&&!call.muted&&!call.heard)setTimeout(listen,350)}});
+}
+function talk(){const d=cap.dict;if(!d||call.busy)return;try{cap.tts&&cap.tts.stop()}catch(e){}call.tries=0;if(call.state==="listening")return;call.state="";listen()}
+$("#micBtn").addEventListener("click",talk);$("#talkBtn").addEventListener("click",talk);
+$("#muteBtn").addEventListener("click",()=>{call.muted=!call.muted;$("#muteBtn").setAttribute("aria-pressed",call.muted);$("#muteBtn").lastElementChild.textContent=call.muted?"Unmute":"Mute";
+  if(call.muted){clearTimeout(call.timer);try{cap.dict&&cap.dict.stop()}catch(e){}setState("")}else{setState("");listen()}});
+$("#cpForm").addEventListener("submit",e=>{e.preventDefault();const t=$("#cpInput").value;$("#cpInput").value="";turn(t)});
+
+/* ================= shared sections ================= */
+const stages=key=>I[key].journey.map(s=>`<div class="stagebox"><h3>${s[0]}</h3><p>${s[1]}</p><div class="sys">Works inside → ${s[2]}</div></div>`).join("");
+function journeyHTML(key,tabs){return `${tabs?`<div class="tabs" role="group" aria-label="Industry">${ORDER.map(k=>`<button data-j="${k}" aria-pressed="${k===key}">${I[k].nav}</button>`).join("")}</div>`:""}<div class="grid journey" id="journey">${stages(key)}</div>`}
+function calcHTML(key,tabs){const c=I[key].calc;
+  return `${tabs?`<div class="tabs" role="group" aria-label="Industry">${ORDER.map(k=>`<button data-c="${k}" aria-pressed="${k===key}">${I[k].nav}</button>`).join("")}</div>`:""}
+  <div class="calc"><div class="calc-in"><h3>${c.title}</h3>${c.f.map(f=>`<div class="field"><label for="f_${f[0]}"><span>${f[1]}</span><output id="o_${f[0]}"></output></label><input type="range" id="f_${f[0]}" min="${f[2]}" max="${f[3]}" value="${f[4]}" step="${f[5]}"></div>`).join("")}</div>
+  <div class="calc-out"><span class="eyebrow">Revenue brought back each month</span><div class="big" id="r_month"></div><div class="r"><span>Per year</span><b id="r_year"></b></div><div class="r"><span>Lost each month today</span><b id="r_lost"></b></div><div class="r"><span>Customers recovered a month</span><b id="r_cust"></b></div><a class="pill" href="#demo">Get this for my business</a></div></div>
+  <p class="note">Starting figures are placeholders, not benchmarks. Set the sliders to your own numbers. The maths: volume × share that are real × share you would win × value × share recovered.</p>`}
+function bindCalc(key,tabs){const c=I[key].calc,g=id=>+$("#f_"+id).value;
+  const run=()=>{c.f.forEach(f=>{const v=g(f[0]);$("#o_"+f[0]).textContent=f[6]==="$"?money(v):v.toLocaleString("en-US")+f[6]});
+    const base=g("v")*c.per*g("p1")/100*g("p2")/100,lost=base*g("val"),rec=g("rec")/100;
+    $("#r_month").textContent=money(lost*rec);$("#r_year").textContent=money(lost*rec*12);$("#r_lost").textContent=money(lost);$("#r_cust").textContent=(base*rec).toFixed(1)};
+  c.f.forEach(f=>$("#f_"+f[0]).addEventListener("input",run));run();
+  if(tabs)$$("[data-c]").forEach(b=>b.onclick=()=>{sel.calc=b.dataset.c;$("#calcWrap").innerHTML=calcHTML(sel.calc,true);bindCalc(sel.calc,true)})}
+const faq=`<section id="faq-sec"><div class="wrap"><div class="sec-head"><span class="eyebrow">Questions</span><h2>Asked before every <em>hire.</em></h2></div><div class="faq">
+  <details open><summary>What is an AI employee?</summary><p>Software that does a whole job, not one step of it. The receptionist answers and books. The salesperson follows up leads and quotes. The marketer brings past customers back. The reputation manager collects reviews. The collector chases payments. The operator reports on all of it. You brief each one with your prices, hours and rules, the way you would a new hire.</p></details>
+  <details><summary>Do I have to take all seven?</summary><p>No. Most businesses start with the receptionist or the salesperson, because that is where money leaks first, and add roles once they trust the first one.</p></details>
+  <details><summary>How is it different from a chatbot or an answering service?</summary><p>A chatbot answers questions. An answering service takes a message. An AI employee finishes the task: the appointment is in your calendar and the customer has a confirmation before the conversation ends.</p></details>
+  <details><summary>Does it work with the booking system I already use?</summary><p>It is built to work inside your existing calendar, CRM or job system so nothing is re-entered. On the demo call we check your exact tools and tell you plainly what connects and what does not.</p></details>
+  <details><summary>What happens when it doesn't know something?</summary><p>It says so, takes the details and hands the conversation to your team with a summary. You choose the topics it must always pass to a person, such as medical questions, price negotiations or complaints.</p></details>
+  <details><summary>Will customers know they are talking to AI?</summary><p>Yes. It says so whenever it is asked.</p></details></div></div></section>`;
+const demo=`<section id="demo-sec"><div class="wrap"><div class="cta">
+  <div style="display:flex;flex-direction:column;gap:16px"><h2>Put one to work in <em>your</em> business.</h2><p class="lede">A 20-minute call. We set up an AI employee with your services and prices beforehand, so you hear it handle your own customers.</p></div>
+  <form id="demoF" novalidate>
+    <label for="d_ind">Your industry<select id="d_ind">${ORDER.map(k=>`<option value="${k}">${I[k].nav}</option>`).join("")}</select></label>
+    <label for="d_size">How many locations do you run?<select id="d_size"><option>1</option><option>2 to 5</option><option>6 or more</option><option>Not open yet</option></select></label>
+    <label for="d_name">Your name<input id="d_name" autocomplete="name"></label>
+    <label for="d_phone">Phone or email<input id="d_phone"></label>
+    <button class="pill" type="submit">Book my demo</button><div id="formMsg" role="status"></div></form></div></div></section>`;
+function bindForm(key){const f=$("#demoF");if(!f)return;if(I[key])$("#d_ind").value=key;
+  f.addEventListener("submit",e=>{e.preventDefault();const ok=["d_name","d_phone"].every(id=>$("#"+id).value.trim());
+    $("#formMsg").textContent=ok?"This preview is not connected to a booking system yet, so nothing was sent.":"Add your name and a way to reach you."})}
+
+/* ================= HOME ================= */
+const ROLES=[
+ ["Receptionist","Answers every call, text, chat and DM on the first ring and gets the customer what they came for.","Phone · Text · Web chat · Social"],
+ ["Salesperson","Replies to every new lead in seconds, asks your qualifying questions and chases quotes until there's a yes or a no.","Web forms · Ad leads · Open quotes"],
+ ["Scheduler","Books, moves and confirms appointments in your calendar, sends reminders and fills cancellations from the waitlist.","Your calendar · Reminders · Waitlist"],
+ ["Marketer","Writes and sends text and email campaigns, wakes up past customers and fills the slow weeks.","Campaigns · Reactivation · Offers"],
+ ["Reputation manager","Asks for a review after every job, replies to new ones and flags an unhappy customer before they post.","Google reviews · Facebook reviews · Surveys"],
+ ["Collector","Sends deposit and payment links by text and follows up on unpaid invoices, politely, until they're settled.","Payment links · Deposits · Invoices"],
+ ["Operator","Reads every conversation and your numbers, then tells you each morning where revenue is slipping and what to do about it.","Daily brief · Reports · Ask it anything"]];
+const FORM=`<form id="demoF" novalidate>
+    <label for="d_ind">Your industry<select id="d_ind">${ORDER.map(k=>`<option value="${k}">${I[k].nav}</option>`).join("")}</select></label>
+    <label for="d_size">How many locations do you run?<select id="d_size"><option>1</option><option>2 to 5</option><option>6 or more</option><option>Not open yet</option></select></label>
+    <label for="d_name">Your name<input id="d_name" autocomplete="name"></label>
+    <label for="d_phone">Phone or email<input id="d_phone"></label>
+    <button class="pill" type="submit">Book my demo</button><div id="formMsg" role="status"></div></form>`;
+const bigStages=key=>I[key].journey.map((s,i)=>`<div class="jstep"><div class="num" data-par="${(.03+i*.012).toFixed(3)}">0${i+1}</div><div><h3>${s[0]}</h3><p>${s[1]}</p><div class="sys">Works inside → ${s[2]}</div></div></div>`).join("");
+function home(){return `
+<div class="pin"><div class="stage">
+  <div class="plate"><video id="heroVid" autoplay muted loop playsinline preload="auto" poster="media/day.jpg" aria-hidden="true"><source src="media/hero-day.mp4" type="video/mp4"></video><i class="mist m1"></i><i class="mist m2"></i><i class="sun"></i></div>
+  <div class="hero" id="heroCopy">
+    <h1 class="headline"><span>Never miss</span><span>a customer <em>again.</em></span></h1>
+    <p class="sub"><span>AI employees that answer every call, text and DM in seconds, </span><span>book the job, follow up and get you paid. Day and night.</span></p>
+    <div class="actions"><button class="pill" data-call="">Talk to one now</button><a class="ghost" href="#demo">Book a demo</a></div>
+  </div>
+  <span class="scrollcue" id="heroCue">Scroll</span>
+  <nav class="strip" id="heroStrip" aria-label="Industries">${ORDER.map(k=>`<a href="#${k}"><i></i>${I[k].nav}</a>`).join("")}</nav>
+</div></div>
+<div class="cover">
+<section id="what-sec" data-sec><div class="wrap"><div class="sec-head"><span class="eyebrow">What you get</span><h2>More customers from the leads you <em>already</em> pay for.</h2><p class="lede">You spend money to make the phone ring. Then it rings after hours, during a job or while the front desk is busy, and the customer calls someone else. WearLab AI fixes that part.</p></div>
+  <div class="pbook out3">
+   <div class="pcell"><span class="n">01</span><h3>Every lead answered in seconds</h3><p>Calls, texts, web forms, Instagram and Facebook messages. Nights and weekends included. No voicemail, no “we'll get back to you.”</p></div>
+   <div class="pcell"><span class="n">02</span><h3>Booked, not just answered</h3><p>It asks your questions, quotes from your price list, puts the appointment in your calendar and texts the confirmation before the conversation ends.</p></div>
+   <div class="pcell"><span class="n">03</span><h3>Followed up until it's a yes or a no</h3><p>Open quotes, no-shows, unpaid invoices, past customers and review requests. The follow-up your team never has time for, done every day.</p></div>
+  </div></div></section>
+<section id="ba-sec" data-sec style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow">The difference</span><h2>Same business. Nothing <em>slips.</em></h2></div>
+  <div class="ba"><div class="b" data-par=".02"><h3>Today</h3><ul><li>Calls after 5 PM go to voicemail</li><li>Web leads wait hours for a reply</li><li>Quotes go out and nobody chases them</li><li>Reviews happen when someone remembers to ask</li><li>You find out what went wrong at month end</li></ul></div>
+  <div class="a" data-par="-.02"><h3>With WearLab AI</h3><ul><li>Every call is answered on the first ring</li><li>Every lead gets a reply in seconds</li><li>Every quote is followed up until there's an answer</li><li>Every finished job gets a review request</li><li>A brief each morning tells you what needs you today</li></ul></div></div></div></section>
+<section id="team-sec" data-sec><div class="ghostword" data-parx="-0.26">THE TEAM · THE TEAM · THE TEAM</div><div class="wrap"><div class="sec-head"><span class="eyebrow">The team</span><h2>Meet your new <em>team.</em></h2><p class="lede">Each AI employee does one job from start to finish. Start with the one that fixes your biggest leak and add the rest when you trust it.</p></div>
+  <div class="rows">${ROLES.map((r,i)=>`<div class="rowlink role"><span class="n">0${i+1}</span><span class="nm">${r[0]}</span><p>${r[1]}<small class="muted-s">${r[2]}</small></p></div>`).join("")}</div>
+  <div class="plat"><span class="eyebrow">All working from</span>${["One inbox","Your phone number","Text","Web chat","Instagram + Messenger","Email","Your calendar","Your CRM or job system"].map(x=>`<span>${x}</span>`).join("")}</div></div></section>
+<section id="industries-sec" data-sec style="padding-top:20px"><div class="ghostword" data-parx="-0.28">YOUR INDUSTRY · YOUR INDUSTRY</div><div class="wrap"><div class="sec-head"><span class="eyebrow">Built for your industry</span><h2>See it working in a business like <em>yours.</em></h2><p class="lede">Pick your industry. Each page shows the exact conversations it handles and what lands in your systems afterward.</p></div>
+  <div class="rows">${ORDER.map((k,i)=>`<a class="rowlink" href="#${k}"><span class="n">0${i+1}</span><span class="nm">${I[k].nav}</span><p>${I[k].agent} · ${I[k].card}</p><span class="go">→</span></a>`).join("")}</div></div></section>
+<section id="live-sec" class="band-img" data-sec><img class="bgimg" src="media/day-sky.jpg" alt="" data-par="-0.13"><div class="wrap"><div class="sec-head"><span class="eyebrow"><i class="dot"></i>On shift now</span><h2>Don't take our word for it. <em>Call one.</em></h2><p class="lede">Pick one, play the customer and try to trip it up. It's a real voice call, right here on the page.</p></div>
+  <div class="grid cast">${ORDER.map((k,i)=>{const d=I[k];return `<button class="member" data-call="${k}" data-par="${[.07,-.05,.11][i%3]}"><span class="who"><span class="av" style="background:${d.tint}">${d.agent[0]}</span><span><b>${d.agent}</b><small>${d.nav} · ${d.ch}</small></span></span><q>“${d.tryq[0]}”</q><span class="cta"><i>${PHONE}</i>Talk to ${d.agent}</span></button>`}).join("")}</div></div></section>
+<section id="journey-sec" data-sec><div class="ghostword" data-parx="0.22" style="top:auto;bottom:4%;left:-30vw">LEARN → BUILD → ON SHIFT</div><div class="wrap"><div class="jgrid">
+  <div class="jstick"><span class="eyebrow">How it works</span><h2>We set it up. You <em>approve</em> it. It goes to work.</h2><p class="lede">No software for your team to learn. You keep your number, your calendar and the system you already run on.</p><div><a class="pill" href="#demo">Book a demo</a></div></div>
+  <div>${[["We learn your business","One call about your services, prices, hours and the rules for what always goes to a person.","Your price list · your rules"],["We build and connect it","Your AI employee is set up on your phone number, calendar and job system. You test it before a single customer does.","Phone · calendar · CRM or job system"],["It goes on shift","You see every conversation in one inbox and get a brief each morning. We keep tuning it as you grow.","One inbox · daily brief"]].map((x,i)=>`<div class="jstep"><div class="num" data-par="${(.03+i*.012).toFixed(3)}">0${i+1}</div><div><h3>${x[0]}</h3><p>${x[1]}</p><div class="sys">${x[2]}</div></div></div>`).join("")}</div></div></div></section>
+<section id="calc-sec" data-sec style="padding-top:20px"><div class="wrap"><div class="sec-head"><span class="eyebrow">Calculator</span><h2>What are missed leads costing <em>you?</em></h2></div><div id="calcWrap">${calcHTML(sel.calc,true)}</div></div></section>
+${faq}
+<section id="demo-sec" class="finale" data-sec><img class="bgimg" src="media/day-wide.jpg" alt="" data-par="-0.14"><div class="wrap"><div class="fgrid">
+  <div style="display:flex;flex-direction:column;gap:20px"><span class="eyebrow">Book a demo</span><h2>Hear it handle <em>your</em> customers.</h2><p class="lede">A 20-minute call. We set up an AI employee with your services and prices beforehand, so you hear it work on your own business, not a script.</p></div>
+  <div class="glass">${FORM}</div></div></div></section>
+</div>`}
+
+/* ================= FASHION: runway ================= */
+const LOOKS=[
+ {name:"The City Edit",play:"The Size Call",em:"Size",ch:"Site chat · 11:04 PM",why:"She is between sizes and about to leave. Sloane reads your size chart and answers like your best floor associate.",
+  chat:[["s","I'm usually an M but I like it roomy. M or L in the crew knit?"],["n","L. It's cut true to size, so L gives you the room. Want the denim it's styled with?"]],
+  log:["Read the size chart and fit notes on the product","Added Charcoal Crew Knit, size L, to her cart","Saved her fit preference on the customer profile"],
+  pieces:[["Charcoal Crew Knit",189,"knit"],["Wide-Leg Denim, Mid Blue",168,"denim"],["Suede Low Sneaker, Grey",120,"shoe"]]},
+ {name:"Gallery Opening",play:"The Cart Rescue",em:"Rescue",ch:"Text · 40 min after he left",why:"Most carts die quietly. Sloane follows up once, answers the question that was actually in the way, and sends him back to checkout.",
+  chat:[["n","You left the Boxy Tee in your cart. Any question I can answer before you decide?"],["s","does it shrink?"],["n","It's pre-washed, so it keeps its shape. Here's your cart, one tap to finish."]],
+  log:["Picked up the abandoned checkout","Read the care and fabric details on the product","Sent his own checkout link, order tracked as recovered"],
+  pieces:[["Boxy Tee, Chalk",78,"tee"],["Wide-Leg Denim, Vintage Wash",168,"denim"],["Leather Low Sneaker, White",120,"shoe"]]},
+ {name:"Sunday Market",play:"The Exchange",em:"Exchange",ch:"WhatsApp · Day 3 after delivery",why:"A refund is revenue walking out. Sloane offers the swap first and handles the label, so the sale stays a sale.",
+  chat:[["s","The trousers are too long. I want to return them."],["n","I can swap them for the Short length today and email your label now. Want that instead of a refund?"],["s","yes please"]],
+  log:["Opened the return on her order","Created the exchange for the Short length","Emailed the prepaid return label"],
+  pieces:[["Olive Chunky Knit",210,"knit"],["Pleated Trouser, Walnut",175,"denim"],["Leather Loafer, Tan",195,"shoe"]]},
+ {name:"Studio Day",play:"The Restock",em:"Restock",ch:"Text · the minute stock lands",why:"Sold out is a waitlist, not a dead end. Sloane takes the name, watches inventory and messages the list in the order they joined.",
+  chat:[["n","The Ink tee is back in L. You asked me to tell you first."],["s","get me one"],["n","Done. It's in your cart with your saved size. Checkout link is below."]],
+  log:["Inventory moved from 0 to in stock","Messaged the waitlist in the order they joined","Built his cart and sent the checkout link"],
+  pieces:[["Boxy Tee, Ink",78,"tee"],["Wide-Leg Denim, Pale",168,"denim"],["Leather Low Sneaker, White",120,"shoe"]]},
+ {name:"After Hours",play:"The Tracking Text",em:"Tracking",ch:"Instagram DM · 8:15 AM",why:"Where is my order is the most common ticket in fashion. Sloane answers it from the order itself, in the channel she asked in.",
+  chat:[["s","where's my order??"],["n","Out for delivery today. Want a text the moment it lands?"],["s","yes"]],
+  log:["Found the order from her Instagram handle","Read the tracking on the fulfillment","Set a delivery text and noted it on the order"],
+  pieces:[["Rust Rib Knit",198,"knit"],["Wide-Leg Denim, Slate",168,"denim"],["Leather Low Shoe, Black",185,"shoe"]]},
+ {name:"Soft Launch",play:"The Second Order",em:"Second",ch:"Email + text · 3 weeks after delivery",why:"The first order pays for the ad. The second one is the profit. Sloane comes back with the piece his look is missing.",
+  chat:[["n","How's the grey crew wearing? The denim it was shot with is in stock in your size."],["s","send it"],["n","Here it is, with your size already picked."]],
+  log:["Found customers who bought the crew without the denim","Checked his size is in stock before writing","Asked for a review once the second order arrived"],
+  pieces:[["Grey Crew Sweat",145,"knit"],["Wide-Leg Denim, Light",168,"denim"],["Leather Low Sneaker, White",120,"shoe"]]}];
+const PBOOK=[
+ ["Size and fit","Answers the sizing question on the product page, in chat or on a call, using your size charts and fit notes. Then adds the right size to the cart.",["Products","Metafields","Cart"]],
+ ["Cart recovery","Follows up on abandoned checkouts by text, WhatsApp or email, answers the objection, and sends the shopper's own checkout link.",["Checkouts","Customers"]],
+ ["Order status","Handles where is my order in any channel, straight from the order and its tracking. No ticket, no agent, no wait.",["Orders","Fulfillments"]],
+ ["Returns and exchanges","Opens the return, offers the exchange before the refund, sends the label, and tells you why pieces come back.",["Returns","Orders","Inventory"]],
+ ["Back in stock","Takes the waitlist when a size sells out and messages it the minute inventory lands, with the cart already built.",["Inventory","Customers"]],
+ ["Second order and reviews","Comes back after delivery with the piece that completes the look, and asks happy customers for the review.",["Segments","Orders","Reviews"]],
+ ["Drops and campaigns","Launches a new collection to the right segment by text and email, then answers every reply it gets.",["Segments","Collections","Discounts"]],
+ ["Phone, DMs and inbox","One inbox for site chat, text, WhatsApp, Instagram and the phone line. Sloane answers first and hands over when a person is needed.",["Customers","Orders"]],
+ ["Weekly report","Every Monday: what Sloane answered, recovered, exchanged and sold, and the questions your product pages are not answering.",["Analytics","Orders"]]];
+const STG={
+ fashion:{shop:true,img:"look",items:LOOKS,eyebrow:"Built by WearLab for a fashion client · shown here with demo products",h1:"Every look has a <em>play</em> behind it.",sub:"We designed this shoppable lookbook for a client's Shopify store. Behind each look is an automation Sloane runs. Drag to watch it work.",ask:"Not sure on size? Ask Sloane.",ask2:"Talk to her live. She answers, then adds it to the bag."},
+ hvac:{img:"hvac",count:"Job ticket · demo",eyebrow:"Northside Heating & Air · a demo shop run by WearLab AI",h1:"Every call has a <em>play</em> behind it.",sub:"Four people your shop deals with every week. Behind each one, a job Rhett runs for you. Drag to watch it work.",
+  h2:"The phone rings at 2 AM. Rhett <em>books it.</em>",ask:"Hear Rhett take a call.",ask2:"Play the homeowner. He books you in a real voice call.",
+  book:[["After-hours calls","Every night and weekend call answered and sorted by your rules. Emergencies get booked and your on-call tech gets paged.",["Phone line","Dispatch board"]],["Booking and dispatch","Real windows from your board, the job created, the customer confirmed and the tech briefed before he rolls.",["Dispatch board","SMS"]],["Estimate follow-up","Open estimates chased until there's a yes or a no, with the customer's questions answered along the way.",["Estimates","Customer list"]],["Maintenance plans","Tune-up reminders before each season and plan renewals before they lapse. Your slow weeks get filled.",["Memberships","Calendar"]],["Reviews","A review request after every finished job, and a heads-up to you when a customer isn't happy.",["Google","SMS"]],["Payments","Invoices and payment links by text, with polite follow-up until they're settled.",["Invoices","Payment links"]]],
+  items:[
+  {name:"Dana · homeowner",play:"The No-Heat Call",em:"No-Heat",ch:"Phone · 2:14 AM",stat:"Booked by Rhett at 2:16 AM",why:"The furnace quits at night and the first shop to pick up gets the job. Rhett picks up, treats it as urgent and books your first slot.",
+   chat:[["s","Our furnace just stopped and it's freezing in here."],["n","I'm sorry, let's get you warm. I have a tech at 7 this morning or at 9. Which do you want?"],["s","7."]],
+   log:["Marked the job urgent by your rules","Booked the 7:00 AM slot on the dispatch board","Texted the confirmation and paged the on-call tech"],
+   ticket:[["Job","No heat, furnace"],["Priority","Urgent"],["Window","7:00 to 9:00 AM"],["Fee quoted","$149 after-hours diagnostic"],["Source","After-hours call"]]},
+  {name:"Marcus · your tech",play:"The Dispatch",em:"Dispatch",ch:"Text · 6:40 AM",stat:"Tech briefed, customer updated",why:"Your techs shouldn't have to call the office to find out where they're going. Rhett sends the job, the notes and the customer's own words.",
+   chat:[["n","Morning Marcus. First stop is a no-heat, furnace won't ignite, 7 to 9 window. Notes and address are in the job."],["s","On my way."],["n","Got it. I've told the customer you're 20 minutes out."]],
+   log:["Sent the job and the call summary to the tech","Texted the customer an on-the-way update","Moved the job to In progress"],
+   ticket:[["Tech","Marcus"],["First stop","7:00 AM"],["Notes","Won't ignite, 58°F inside"],["Customer","Told he's on the way"]]},
+  {name:"Walt · open estimate",play:"The Estimate Chase",em:"Estimate",ch:"Text · 3 days after the quote",stat:"Estimate won, install booked",why:"Big-ticket estimates go quiet and nobody has time to chase them. Rhett follows up until it's a yes or a no.",
+   chat:[["n","Hi Walt, it's Rhett at Northside. Any questions on the new system estimate before you decide?"],["s","Is the install one day or two?"],["n","One day. I can hold Tuesday or Thursday for you. Which is better?"]],
+   log:["Found estimates open more than 3 days","Answered from the notes on the estimate","Booked the install day and told the office"],
+   ticket:[["Estimate","System replacement"],["Status","Won"],["Install","Thursday"],["Follow-ups sent","2"]]},
+  {name:"Renee · tune-up due",play:"The Tune-Up Text",em:"Tune-Up",ch:"Text · first warm week",stat:"Tune-up booked",why:"Maintenance customers forget until something breaks. Rhett reaches them before the season does and fills your slow weeks.",
+   chat:[["n","Hi Renee, your AC tune-up is due before summer. It's $129. Want Wednesday morning or Friday afternoon?"],["s","Friday."],["n","Booked. You'll get a reminder the day before."]],
+   log:["Pulled the customers due for maintenance","Booked Friday afternoon on the board","Set the day-before reminder"],
+   ticket:[["Service","AC tune-up"],["Price","$129"],["Window","Friday 1:00 to 3:00 PM"],["Plan offered","$19 a month"]]}]},
+ dental:{img:"dental",count:"Schedule entry · demo",eyebrow:"Maple Street Dental · a demo practice run by WearLab AI",h1:"Every patient has a <em>play</em> behind them.",sub:"Four patients every practice knows. Behind each one, a job Claire does so your front desk doesn't have to. Drag to watch it work.",
+  h2:"Your front desk is with a patient. Claire has <em>the phone.</em>",ask:"Hear Claire take a call.",ask2:"Play the patient. She books you in a real voice call.",
+  book:[["New patients","Answers the call your team can't get to, checks insurance against your list and books the right visit length.",["Phone line","Schedule"]],["Recall","Works the overdue hygiene list every week by text and phone until the chair is full.",["Recall list","Schedule"]],["Unscheduled treatment","Follows up on treatment plans that left without a date. Clinical questions go to your team.",["Treatment plans","Schedule"]],["Cancellations","Texts the waitlist the minute a slot opens and fills it before the hour is lost.",["Waitlist","SMS"]],["Reminders and forms","Confirms visits, sends intake forms and gets them back before the patient arrives.",["Forms","SMS"]],["Reviews","Asks for a review after a good visit and flags an unhappy patient to you first.",["Google","SMS"]]],
+  items:[
+  {name:"Priya · new patient",play:"The New Patient Call",em:"New Patient",ch:"Phone · 12:40 PM, front desk at lunch",stat:"New patient booked",why:"New patients call two or three practices and book with the one that answers. Claire answers, checks insurance and books the right visit.",
+   chat:[["s","Are you taking new patients? I have Delta Dental."],["n","We are, and we're in network with Delta. I have Thursday at 2 or Monday at 9:30 for your first visit."],["s","Thursday."]],
+   log:["Checked the plan against your in-network list","Booked an 80-minute new-patient visit","Texted the intake forms"],
+   ticket:[["Visit","New patient, 80 min"],["Insurance","Delta Dental, in network"],["Time","Thursday 2:00 PM"],["Forms","Sent"]]},
+  {name:"Arjun · overdue cleaning",play:"The Recall",em:"Recall",ch:"Text · Tuesday 10:00 AM",stat:"Cleaning booked",why:"Overdue hygiene is the biggest pile of unbooked revenue in most practices. Claire works the list every week.",
+   chat:[["n","Hi Arjun, it's Claire at Maple Street Dental. You're due for a cleaning. I have Tuesday at 4 or Friday at 8."],["s","Friday at 8 works."],["n","You're booked. See you Friday."]],
+   log:["Pulled the patients overdue for hygiene","Booked Friday 8:00 with his usual hygienist","Updated the recall list"],
+   ticket:[["Visit","Cleaning and exam"],["Last visit","9 months ago"],["Time","Friday 8:00 AM"],["Reminder","Day before"]]},
+  {name:"Helen · treatment plan",play:"The Plan Follow-Up",em:"Follow-Up",ch:"Phone · 4 days after her exam",stat:"Treatment scheduled",why:"Patients leave with a plan and questions they didn't ask in the chair. Claire calls back, answers what's in the notes and books it. Anything clinical goes to your team.",
+   chat:[["n","Hi Helen, it's Claire from Maple Street Dental. Any questions about the crown the doctor recommended?"],["s","Mostly how long it takes."],["n","It's two visits, about two weeks apart. I can start you Wednesday at 10 or the Monday after."]],
+   log:["Opened the treatment plans with no date","Answered from the plan notes, nothing clinical","Booked both visits"],
+   ticket:[["Plan","Crown, 2 visits"],["Status","Scheduled"],["First visit","Wednesday 10:00 AM"],["Sent to team","Nothing"]]},
+  {name:"Tyler · on the waitlist",play:"The Cancellation Fill",em:"Cancellation",ch:"Text · 8:05 AM",stat:"Slot filled in 3 minutes",why:"A cancelled hour is gone unless someone works the phone that minute. Claire texts the waitlist the moment a slot opens.",
+   chat:[["n","Hi Tyler, a 2:30 just opened up today at Maple Street Dental. Want it?"],["s","Yes!"],["n","It's yours. See you at 2:30."]],
+   log:["Saw the 2:30 cancellation","Texted the waitlist in order","Filled the slot and updated the schedule"],
+   ticket:[["Slot","Today 2:30 PM"],["Opened","8:03 AM"],["Filled","8:06 AM"],["Waitlist left","3"]]}]},
+ "med-spa":{img:"medspa",count:"Booking · demo",eyebrow:"Lumen Aesthetics · a demo med spa run by WearLab AI",h1:"Every client has a <em>play</em> behind them.",sub:"Four clients every med spa knows. Behind each one, a job Brooke runs so the chair stays full. Drag to watch it work.",
+  h2:"She messaged at 10:20 PM. Brooke booked <em>the consult.</em>",ask:"Hear Brooke take a call.",ask2:"Play the client. She books you in a real voice call.",
+  book:[["After-hours enquiries","Answers DMs, texts and calls at night and on weekends, when most enquiries arrive.",["Instagram","Phone"]],["Consult booking","Explains the consult, matches the treatment to the right provider and books it. No medical advice, ever.",["Provider calendar","Forms"]],["Deposits","Takes the deposit by text at booking so a no-show doesn't cost you a provider hour.",["Payment links","Calendar"]],["Rebooking","Knows when each treatment is due again and gets the next visit booked before the client shops around.",["Client list","Calendar"]],["Memberships","Offers the membership at the right moment and follows up on the ones about to lapse.",["Memberships","SMS"]],["Aftercare and reviews","Checks in after treatment, sends anything medical to your provider and asks happy clients for a review.",["SMS","Google"]]],
+  items:[
+  {name:"Maya · first enquiry",play:"The Consult Booking",em:"Consult",ch:"Instagram DM · 10:20 PM",stat:"Consult booked",why:"Most enquiries arrive after you close. Brooke answers in the DM, explains the consult and books it with the right provider.",
+   chat:[["s","How much is lip filler? Anything this week?"],["n","Your injector confirms product and price at a free 20-minute consult. I have Thursday at 5:30 or Friday at noon."],["s","Thursday."]],
+   log:["Replied in the DM in seconds","Booked the consult with the right provider","Sent the booking link and history form"],
+   ticket:[["Booking","Free consult, 20 min"],["Provider","Injector"],["Time","Thursday 5:30 PM"],["History form","Sent"]]},
+  {name:"Karen · due again",play:"The Rebook",em:"Rebook",ch:"Text · 12 weeks after her visit",stat:"Next visit booked",why:"Treatments wear off on a schedule. Brooke knows the schedule and gets the next visit on the books before the client looks elsewhere.",
+   chat:[["n","Hi Karen, it's Brooke at Lumen. It's been about 12 weeks since your last visit. Want your usual Friday morning?"],["s","Yes, Friday."],["n","Booked for Friday at 10 with your same provider."]],
+   log:["Found the clients due for their next treatment","Booked her with the same provider","Set her reminder"],
+   ticket:[["Visit","Repeat treatment"],["Last visit","12 weeks ago"],["Time","Friday 10:00 AM"],["Provider","Same as last time"]]},
+  {name:"Daniel · new booking",play:"The Deposit",em:"Deposit",ch:"Text · right after booking",stat:"Deposit paid",why:"A no-show costs a full provider hour. Brooke takes the deposit by text while the client is still excited about the appointment.",
+   chat:[["n","You're set for Saturday at 1, Daniel. There's a $50 deposit to hold it, and it goes toward your treatment. Here's the link."],["s","Paid."],["n","Got it. See you Saturday."]],
+   log:["Sent the deposit link by text","Marked the deposit paid on the booking","Set the 24-hour reminder"],
+   ticket:[["Booking","Laser session"],["Deposit","$50, paid"],["Time","Saturday 1:00 PM"],["Reminder","24 hours before"]]},
+  {name:"Jenny · day 2",play:"The Aftercare Check-In",em:"Aftercare",ch:"Text · 2 days after treatment",stat:"Review requested",why:"The check-in is where clients feel looked after, and where reviews and memberships come from. Anything medical goes straight to your provider.",
+   chat:[["n","Hi Jenny, it's Brooke from Lumen. How are you feeling after your facial?"],["s","Great, my skin looks amazing."],["n","Love that. Would you share it in a quick review? Here's the link."]],
+   log:["Sent the day-2 check-in","Nothing medical came up, so nothing was flagged","Sent the review link and the membership offer"],
+   ticket:[["Check-in","Day 2"],["Sent to provider","Nothing"],["Review","Requested"],["Membership","$99 a month, offered"]]}]},
+ "small-business":{img:"smb",count:"Lead · demo",eyebrow:"Four demo businesses · one AI employee each, run by WearLab AI",h1:"Whatever you run, there's a <em>play</em> for it.",sub:"Four owners, four businesses. Behind each one, the job Sam does that they never have time for. Drag to watch it work.",
+  h2:"You're on the job. Sam is on <em>the leads.</em>",ask:"Hear Sam take a call.",ask2:"Play the customer. He quotes and books you in a real voice call.",
+  book:[["Missed-call text-back","Every call you can't take gets a text back in seconds, before the customer tries the next business.",["Phone line","SMS"]],["Instant lead reply","Every form, DM and message gets an answer right away, with the questions you would ask.",["Website","Instagram"]],["Quotes and follow-up","Gives your price range, books the visit and keeps following up until there's a yes or a no.",["Price list","Lead list"]],["Booking","Puts the appointment on your calendar and sends the confirmation and the reminder.",["Calendar","SMS"]],["Reviews","Asks every happy customer for a review and tells you first when someone isn't happy.",["Google","Facebook"]],["Payments","Sends deposit and payment links by text and follows up on what's still owed.",["Payment links","Invoices"]]],
+  items:[
+  {name:"The bakery",play:"The Custom Order",em:"Custom",ch:"Instagram DM · 9:50 PM",stat:"Order taken while she slept",why:"The cake enquiry lands while she's asleep before a 4 AM bake. Sam takes the details, gives the starting price and books the pickup.",
+   chat:[["s","Do you do custom birthday cakes for Saturday?"],["n","We do. How many people, and any flavor in mind? Cakes for 12 start at $85."],["s","12, chocolate."]],
+   log:["Answered the DM in seconds","Took the order details and the pickup time","Sent the deposit link"],
+   ticket:[["Order","Birthday cake, serves 12"],["Pickup","Saturday 10:00 AM"],["Starting price","$85"],["Deposit","Link sent"]]},
+  {name:"The flower shop",play:"The Missed Call",em:"Missed",ch:"Text · 20 seconds after the call",stat:"Missed call turned into an order",why:"He's wrapping a bouquet and the phone rings out. Sam texts the caller back before they try the next shop.",
+   chat:[["n","Sorry we missed you. This is Sam at the flower shop. What can I get started for you?"],["s","I need anniversary flowers delivered tomorrow."],["n","Happy to. What's the delivery address, and what's your budget?"]],
+   log:["Caught the missed call","Texted back in 20 seconds","Created the delivery order"],
+   ticket:[["Order","Anniversary bouquet"],["Delivery","Tomorrow"],["Source","Missed call"],["Reply time","20 seconds"]]},
+  {name:"The cleaning company",play:"The Instant Quote",em:"Quote",ch:"Web form · Sunday 7:15 PM",stat:"Walkthrough booked",why:"The first company to quote usually wins the job. Sam asks your questions, gives your price range and books the walkthrough.",
+   chat:[["s","I need a quote for office cleaning, about 2,500 square feet."],["n","Offices that size start at $180 a visit. How many days a week are you thinking?"],["s","Three."],["n","I can do a 15-minute walkthrough Thursday at 10 or Friday at 2."]],
+   log:["Replied to the form in seconds","Asked your qualifying questions","Booked the walkthrough on your calendar"],
+   ticket:[["Lead","Office cleaning, 2,500 sq ft"],["Frequency","3 days a week"],["Starting price","$180 a visit"],["Walkthrough","Thursday 10:00 AM"]]},
+  {name:"The gym",play:"The Win-Back",em:"Win-Back",ch:"Text · 30 days since his last visit",stat:"Member back on the schedule",why:"Members drift before they cancel. Sam notices the gap and gets them back on the schedule.",
+   chat:[["n","Hey Chris, it's Sam from the gym. Haven't seen you in a few weeks. Want me to save you a spot Tuesday at 6?"],["s","Yeah, do it."],["n","Done. Coach will be glad to see you."]],
+   log:["Found members with no visit in 30 days","Booked Tuesday at 6:00 PM","Told the coach he's coming"],
+   ticket:[["Member","30 days inactive"],["Booked","Tuesday 6:00 PM"],["Status","Back on the schedule"],["Coach","Notified"]]}]},
+ auto:{img:"auto",hs:.44,count:"Lead · demo",eyebrow:"Ridgeway Motors · a demo dealership run by WearLab AI",h1:"Every car on the lot has a <em>play</em> behind it.",sub:"Four cars. Behind each one, a job Cole runs to get a buyer through the door. Drag to watch it work.",
+  h2:"Three dealers got the lead. Cole answered <em>first.</em>",ask:"Hear Cole take a call.",ask2:"Play the shopper. He books your test drive in a real voice call.",
+  book:[["Internet leads","Replies to every web and third-party lead the moment it lands, day or night.",["Lead inbox","Inventory"]],["Test drives","Confirms the car is here, books the drive and hands your salesperson the notes.",["Inventory","Calendar"]],["Trade-ins","Collects year, miles and condition so the appraisal is ready when they walk in.",["Customer record","Used car desk"]],["Service lane","Books first services and reminders so the customer comes back to you, not the corner shop.",["Service schedule","SMS"]],["Price and stock alerts","Tells every shopper who asked about a car the hour its price or status changes.",["Inventory","Lead list"]],["Unsold follow-up","Keeps in touch with shoppers who left without buying until they buy or say no.",["Lead list","SMS"]]],
+  items:[
+  {name:"Silver SUV · on the front line",play:"The Night Lead",em:"Night",ch:"Web lead · 11:08 PM",stat:"Test drive booked",why:"The same lead goes to three dealers. Cole answers first, confirms the car is here and books the test drive.",
+   chat:[["s","Is the silver SUV still available?"],["n","It is, and it's on the front line. I can have it ready Saturday at 10 or at 11:30."],["s","10 works."]],
+   log:["Checked live inventory","Booked the test drive","Sent the lead and notes to your salesperson"],
+   ticket:[["Lead","Internet, 11:08 PM"],["Vehicle","Silver SUV"],["Test drive","Saturday 10:00 AM"],["Assigned","Sales floor"]]},
+  {name:"Red hatchback · trade question",play:"The Trade-In",em:"Trade-In",ch:"Text · Saturday 9:12 AM",stat:"Appraisal requested",why:"The trade is the real question behind most deals. Cole collects the details so the appraisal is ready when they walk in.",
+   chat:[["s","Do you take trade-ins? I've got a 2018 sedan."],["n","We do. What's the mileage, and any accidents? I'll have the appraisal ready when you get here."],["s","62k, clean."]],
+   log:["Collected year, miles and condition","Added the trade to the customer record","Flagged the appraisal for the used car desk"],
+   ticket:[["Interested in","Red hatchback"],["Trade","2018 sedan, 62k miles"],["Appraisal","Requested"],["Visit","Today 1:00 PM"]]},
+  {name:"White pickup · first service",play:"The Service Reminder",em:"Service",ch:"Text · 6 months after delivery",stat:"Service booked",why:"The service lane is where a dealership keeps a customer. Cole books the first service before the corner shop gets it.",
+   chat:[["n","Hi Mike, it's Cole at Ridgeway. Your truck is due for its first service. Thursday at 8 or Saturday at 9?"],["s","Saturday."],["n","Booked. Do you want the shuttle, or will you wait?"]],
+   log:["Pulled the vehicles due for service","Booked the service lane for Saturday","Noted that he'll wait"],
+   ticket:[["Vehicle","White pickup"],["Service","First scheduled service"],["Time","Saturday 9:00 AM"],["Customer will","Wait"]]},
+  {name:"Blue sedan · price change",play:"The Price Drop",em:"Price",ch:"Text · the day the price changes",stat:"Shoppers messaged, drive booked",why:"Shoppers go quiet, then the price moves. Cole tells everyone who asked about that car, the same hour.",
+   chat:[["n","Hi Sarah, the blue sedan you asked about just dropped in price. Still interested?"],["s","Maybe. What's it at now?"],["n","The new price is on the listing I just sent. I can hold a test drive tomorrow at 5."]],
+   log:["Saw the price change in inventory","Messaged everyone who asked about that car","Booked the test drive"],
+   ticket:[["Vehicle","Blue sedan"],["Trigger","Price change"],["Shoppers messaged","6"],["Test drive","Tomorrow 5:00 PM"]]}]}
+};
+const rw={i:0,cur:-1.15,target:0,vel:0,raf:0,timer:0,playing:true,bodies:[],drag:null,bag:0,sizes:{},key:"fashion"};
+const ARW=`<svg viewBox="0 0 26 14"><path d="M1 7h24M19 1l6 6-6 6"/></svg>`,ARWL=`<svg viewBox="0 0 26 14"><path d="M25 7H1M7 1L1 7l6 6"/></svg>`;
+function stageHTML(key){const S=STG[key],d=I[key];return `
+<div class="rw playing${S.shop?"":" svc"}" id="rw" style="--tint:${d.tint}">
+  <div class="rw-left">
+    <div class="rw-head"><span class="eyebrow">${S.eyebrow}</span><h1>${S.h1}</h1><p>${S.sub}</p></div>
+    <div class="rw-stage" id="rwStage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Use arrow keys or drag to change"><div class="rw-ghost" id="rwGhost" aria-hidden="true"></div></div>
+    <div class="play" id="rwPlay" aria-live="polite"></div>
+    <div class="rw-ctl"><button class="icn" id="rwPrev" aria-label="Previous">${ARWL}</button>
+      <div class="ticks" id="rwTicks">${S.items.map((L,i)=>`<button class="tick" data-t="${i}" aria-label="Play ${i+1}: ${L.play}"><span class="bar"></span><span>0${i+1}<span class="nm">&nbsp;&nbsp;${L.play}</span></span></button>`).join("")}</div>
+      <button class="icn" id="rwAuto" aria-label="Autoplay" aria-pressed="true" style="font-size:.8rem">❚❚</button>
+      <button class="icn" id="rwNext" aria-label="Next">${ARW}</button></div>
+  </div>
+  <aside class="rw-panel"><div class="rw-ph"><h3 id="rwName"></h3><span class="muted-s" id="rwCount">${S.shop?`3 pieces · bag <b id="bagN">0</b>`:S.count}</span></div>
+    <ul class="items" id="rwItems"></ul>
+    <button class="asknoor" data-call="${key}"><span class="av" style="background:${d.tint}">${d.agent[0]}</span><span><b>${S.ask}</b><br><span style="color:var(--muted)">${S.ask2}</span></span></button>
+    ${S.shop?`<div class="bundle"><p id="rwmsg" role="status"></p><div class="row"><div><b style="font-size:.84rem;font-weight:500">Complete the look</b><small>All three pieces, one tap</small></div><div><span id="rwDeal"></span></div></div>
+      <button class="bigbtn" id="rwAll">Add full look to bag →</button></div>`:`<div class="bundle"><button class="bigbtn" data-call="${key}">Talk to ${d.agent} live →</button><a class="ghost" href="#demo">Book a demo</a></div>`}</aside>
+</div>`}
+const playbook=(cells)=>`<div class="pbook">${cells.map((c,i)=>`<div class="pcell"><span class="n">0${i+1}</span><h3>${c[0]}</h3><p>${c[1]}</p><div class="chips">${c[2].map(x=>`<i>${x}</i>`).join("")}</div></div>`).join("")}</div>`;
+function fashion(){const d=I.fashion;return `${stageHTML("fashion")}
+<section data-sec><div class="wrap"><div class="build">
+  <div class="shot"><img src="media/look-3.webp" alt="" style="left:6%" data-par="-.03"><img src="media/look-5.webp" alt="" style="left:34%;height:98%" data-par=".02"><img src="media/look-2.webp" alt="" style="left:64%" data-par="-.05"></div>
+  <div><span class="eyebrow">Creativity runs in our blood</span><h2 style="margin-top:14px">We built this for a client. We'll build <em>yours.</em></h2><p class="lede" style="margin-top:14px">The shoppable lookbook above started as a client project. We don't sell templates. We study your store, find where shoppers drop off, and design the thing that will convert best for your brand.</p>
+   <ul><li><b>First we look</b><span>Your traffic, your product pages, your returns. We find where the money is leaking.</span></li>
+   <li><b>Then we design</b><span>A storefront idea built around your brand, not a theme a thousand other stores are using.</span></li>
+   <li><b>Then we automate</b><span>${d.agent} runs the plays behind it, inside Shopify, every hour of the day.</span></li>
+   <li><b>Then we measure</b><span>Every idea is judged on conversion and revenue. If it doesn't earn its place, we change it.</span></li></ul>
+   <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="pill" href="#demo">Get ideas for my store</a><button class="ghost" data-call="fashion">Talk to ${d.agent} live</button></div></div></div></div></section>
+<section data-sec style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow"><i class="dot"></i>AI employees for fashion brands on Shopify</span><h2>The look gets the click. ${d.agent} handles <em>everything after.</em></h2><p class="lede">${d.agent} is the AI employee we put inside your store. She talks to shoppers in chat, text, WhatsApp, Instagram and on the phone, and she can act on what they say: carts, orders, exchanges, restocks, campaigns.</p></div>
+  ${playbook(PBOOK)}
+  <p class="muted-s" style="margin-top:16px">The tags are the parts of Shopify each play reads or writes.</p></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow">From first visit to second order</span><h2>One shopper, <em>five</em> moments ${d.agent} owns.</h2></div>
+  ${journeyHTML("fashion",false)}</div></section>
+<section id="calc-sec" style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow">Calculator</span><h2>What is it worth to <em>you?</em></h2></div><div id="calcWrap">${calcHTML("fashion",false)}</div></div></section>
+${faq}${demo}`}
+function page(key){const d=I[key],S=STG[key];return `${stageHTML(key)}
+<section data-sec><div class="wrap"><div class="sec-head"><span class="eyebrow"><i class="dot"></i>AI employees for ${d.low}</span><h2>${S.h2}</h2><p class="lede">${d.lede}</p>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#demo">Book a demo</a></div></div>
+  ${playbook(S.book)}
+  <p class="muted-s" style="margin-top:16px">The tags are the systems each job reads or writes. We connect to the ones you already use.</p></div></section>
+<section id="journey-sec" style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow">From hello to booked</span><h2>One customer, <em>five</em> moments ${d.agent} owns.</h2></div>
+  ${journeyHTML(key,false)}</div></section>
+<section id="calc-sec" style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow">Calculator</span><h2>What is it worth to <em>you?</em></h2></div><div id="calcWrap">${calcHTML(key,false)}</div></div></section>
+${faq}${demo}`}
+const CINE={
+ auto:{vid:"showroom",eyebrow:"Ridgeway Motors · a demo dealership run by WearLab AI",h1:"It's 11:08 PM. Your showroom is closed. Your leads <em>aren't.</em>",sub:"Scroll through one night on the floor.",
+  clock:["FRI 11:08 PM","FRI 11:41 PM","SAT 1:15 AM","SAT 7:30 AM"],am:["Saturday · 7:30 AM","Lights on. Three appointments are already on <em>the board.</em>"],dawn:1.5,
+  counts:[["Leads tonight",[0,1,2,3]],["Answered",[0,1,2,3]],["Appointments set",[0,1,2,3]],["Staff on the floor",[0,0,0,0]]],
+  leads:[{t:"11:08 PM",src:"Website",q:"Is the graphite coupe still available?",a:"Cole answered in seconds, confirmed it's on the floor and offered two times.",chip:"Test drive · Saturday 10:00 AM"},
+   {t:"11:41 PM",src:"Text",q:"What would you give me for a 2018 sedan with 62k miles?",a:"Cole collected year, miles and condition and flagged the appraisal for your used car desk.",chip:"Trade appraisal · Saturday 11:30 AM"},
+   {t:"1:15 AM",src:"Listing site",q:"Can I get pre-approved before I come in?",a:"Cole sent your secure finance application and booked the visit. No financial details taken in chat.",chip:"Finance application sent · Saturday 1:00 PM"}],
+  arrive:{img:"media/dealer.jpg",eyebrow:"Saturday · 10:00 AM",h2:"The first buyer walks in. Your salesperson already has <em>the notes.</em>",hand:[["10:00 AM","Test drive, graphite coupe"],["11:30 AM","Trade appraisal, 2018 sedan, 62k miles"],["1:00 PM","Finance application in, visit booked"]],lede:"Cole did the overnight work. Your team does what they're best at: the handshake, the drive and the close."}},
+ "med-spa":{vid:"medspa",light:true,left:true,eyebrow:"Lumen Aesthetics · a demo med spa run by WearLab AI",h1:"One DM at 10:20 PM. A client for <em>the year.</em>",sub:"Scroll through twelve months with one client, and see what she's worth when nothing slips.",
+  clock:["NIGHT 1 · 10:20 PM","NIGHT 1 · 10:24 PM","DAY 2","WEEK 12","MONTH 6","ONE YEAR"],am:["One year later","She never called another med spa. She never had <em>to.</em>"],dawn:0,
+  counts:[["Visits booked",[0,1,1,1,2,3]],["Deposits taken",[0,0,1,1,1,1]],["Reviews asked for",[0,0,0,1,1,1]],["Member",["No","No","No","No","No","Yes"]]],
+  leads:[{t:"Night 1 · 10:20 PM",src:"Instagram DM",q:"How much is lip filler? Anything this week?",a:"Brooke explained the free consult and booked her with the right provider.",chip:"Consult · Thursday 5:30 PM"},
+   {t:"Night 1 · 10:24 PM",src:"Text",q:"Paid. See you Thursday!",a:"Brooke sent the deposit link the moment she booked, so a no-show can't cost you a provider hour.",chip:"Deposit paid · $50"},
+   {t:"Day 2",src:"Text",q:"My skin looks amazing.",a:"Brooke checked in after treatment, had nothing to flag for the provider, and asked for a review.",chip:"Review requested"},
+   {t:"Week 12",src:"Text",q:"Yes, Friday works.",a:"Brooke knew her treatment was due and offered her usual Friday with the same provider.",chip:"Rebooked · Friday 10:00 AM"},
+   {t:"Month 6",src:"Text",q:"Sign me up.",a:"After her third visit, Brooke offered the membership.",chip:"Member · $99 a month"}],
+  arrive:{img:"media/collection.jpg",collection:true,eyebrow:"The collection",h2:"Five things Brooke does for every <em>client.</em>",hand:[["No. 01","The Consult"],["No. 02","The Deposit"],["No. 03","The Aftercare"],["No. 04","The Rebook"],["No. 05","The Membership"]],lede:"Each one is small. Together they are the difference between a one-time visit and a client for the year."}}};
+function cinePage(key){const d=I[key],S=STG[key],C=CINE[key],A=C.arrive;return `
+<div class="show${C.light?" lite":""}${C.left?" lefty":""}" id="show" data-key="${key}"><div class="sh-stage">
+  <video id="showVid" muted playsinline preload="auto" poster="media/${C.vid}.jpg" aria-hidden="true"><source src="media/${C.vid}.mp4" type="video/mp4"></video>
+  <div class="sh-vig"></div><div class="sh-dawn" id="shDawn"></div>
+  <div class="sh-copy" id="shCopy"><span class="eyebrow">${C.eyebrow}</span><h1>${C.h1}</h1><p>${C.sub}</p></div>
+  <div class="sh-copy sh-am" id="shAm"><span class="eyebrow">${C.am[0]}</span><h1>${C.am[1]}</h1></div>
+  <div class="sh-clock" id="shClock">${C.clock[0]}</div>
+  <div class="sh-leads">${C.leads.map((l,i)=>`<div class="lead" data-i="${i}"><div class="lh"><span>${l.src}</span><span>${l.t}</span></div><p class="lq">“${l.q}”</p><div class="lr"><div><p>${l.a}</p><span class="lchip">${l.chip}</span></div></div></div>`).join("")}</div>
+  <div class="sh-count">${C.counts.map((c,i)=>`<div><b data-c="${i}">${c[1][0]}</b><span>${c[0]}</span></div>`).join("")}</div>
+</div></div>
+${A.img?`<section class="arrive${A.collection?" coll":""}" data-sec><img class="bgimg" src="${A.img}" alt="" data-par="-0.08"><div class="wrap" style="position:relative;z-index:2;width:100%"><span class="eyebrow">${A.eyebrow}</span><h2 style="margin-top:14px">${A.h2}</h2>
+  <div class="handoff">${A.hand.map(h=>`<span><small>${h[0]}</small>${h[1]}</span>`).join("")}</div>
+  <p class="lede">${A.lede}</p>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:22px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#demo">Book a demo</a></div></div></section>`
+ :`<section class="arrive plain" data-sec><div class="wrap" style="width:100%"><span class="eyebrow">${A.eyebrow}</span><h2 style="margin-top:14px">${A.h2}</h2>
+  <div class="handoff">${A.hand.map(h=>`<span><small>${h[0]}</small>${h[1]}</span>`).join("")}</div>
+  <p class="lede">${A.lede}</p>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:22px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#demo">Book a demo</a></div></div></section>`}
+<section data-sec><div class="wrap"><div class="sec-head"><span class="eyebrow"><i class="dot"></i>AI employees for ${d.low}</span><h2>${S.h2}</h2><p class="lede">${d.lede}</p></div>
+  ${playbook(S.book)}
+  <p class="muted-s" style="margin-top:16px">The tags are the systems each job reads or writes. We connect to the ones you already use.</p></div></section>
+<section id="calc-sec" style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow">Calculator</span><h2>What is it worth to <em>you?</em></h2></div><div id="calcWrap">${calcHTML(key,false)}</div></div></section>
+${faq}${demo}`}
+const sh={t:0,cur:0,raf:0};
+function showLoop(){const v=$("#showVid");if(!v){sh.raf=0;return}sh.cur+=(sh.t-sh.cur)*.14;
+  if(v.readyState>1&&isFinite(v.duration)&&Math.abs(v.currentTime-sh.cur)>.03){try{v.currentTime=sh.cur}catch(e){}}
+  if(Math.abs(sh.t-sh.cur)>.004)sh.raf=requestAnimationFrame(showLoop);else sh.raf=0}
+function driveTick(){const el=$("#show");if(!el)return;const C=CINE[el.dataset.key],n=C.leads.length,r=el.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-vh))),cl=x=>Math.max(0,Math.min(1,x));
+  const v=$("#showVid"),dur=v&&isFinite(v.duration)?v.duration:5;sh.t=Math.min(dur-.05,p*dur);if(!sh.raf)sh.raf=requestAnimationFrame(showLoop);
+  const dawn=cl((p-.80)/.14);$("#shDawn").style.opacity=dawn.toFixed(3);if(v&&C.dawn)v.style.filter="brightness("+(1+dawn*C.dawn).toFixed(2)+") saturate("+(1-dawn*.25).toFixed(2)+")";
+  const c=$("#shCopy");c.style.opacity=(1-cl((p-.03)/.05)).toFixed(3);c.style.transform="translateY("+(-p*260).toFixed(0)+"px)";
+  $("#shAm").style.opacity=cl((p-.86)/.07).toFixed(3);
+  const span=.70/n;let on=0,done=0;
+  $$(".lead").forEach((e,i)=>{const at=.09+i*span,dn=at+span*.5,isOn=p>=at&&p<.82,isDn=p>=dn;e.classList.toggle("on",isOn);e.classList.toggle("done",isDn);if(p>=at)on++;if(isDn)done++});
+  $$(".lead").forEach((e,i)=>e.classList.toggle("old",i<on-2));
+  $("#shClock").textContent=p>=.82?C.clock[C.clock.length-1]:C.clock[Math.max(0,on-1)];
+  $$("[data-c]").forEach(b=>{b.textContent=C.counts[+b.dataset.c][1][done]})}
+const DCH=[
+ {t:"8:03 AM",play:"The Cancellation Fill",em:"Cancellation",ch:"Text · 8:03 AM",who:"Tyler",visit:"Cleaning, from the waitlist",slot:"Today 2:30 PM",why:"A cancelled hour is gone unless someone works the phone that minute. Claire texts the waitlist the moment a slot opens.",
+  chat:[["n","Hi Tyler, a 2:30 just opened up today at Maple Street Dental. Want it?"],["s","Yes!"],["n","It's yours. See you at 2:30."]],log:["Saw the 2:30 cancellation","Texted the waitlist in order","Filled the chair in three minutes"]},
+ {t:"9:20 AM",play:"The Missed Call",em:"Missed",ch:"Phone · front desk checking a patient in",who:"Marcus",visit:"Chipped tooth, same-day slot",slot:"Today 11:00 AM",why:"The phone rings while your front desk is with someone. Claire picks up, hears it's urgent and uses your same-day slot.",
+  chat:[["s","I chipped a tooth this morning. Can anyone see me today?"],["n","Ouch, I'm sorry. I'm marking this urgent. I have 11 this morning or 1:30. Which one?"],["s","11."]],log:["Answered while the desk was busy","Marked it urgent by your rules","Booked the same-day slot and told the team"]},
+ {t:"12:40 PM",play:"The New Patient Call",em:"New Patient",ch:"Phone · front desk at lunch",who:"Priya",visit:"New patient, 80 minutes",slot:"Thursday 2:00 PM",why:"New patients call two or three practices and book with the one that answers. Claire answers, checks insurance and books the right visit.",
+  chat:[["s","Are you taking new patients? I have Delta Dental."],["n","We are, and we're in network with Delta. I have Thursday at 2 or Monday at 9:30."],["s","Thursday."]],log:["Checked the plan against your in-network list","Booked the 80-minute new-patient visit","Texted the intake forms"]},
+ {t:"2:15 PM",play:"The Recall",em:"Recall",ch:"Text · overdue 9 months",who:"Arjun",visit:"Cleaning and exam",slot:"Friday 8:00 AM",why:"Overdue hygiene is the biggest pile of unbooked revenue in most practices. Claire works the list every week.",
+  chat:[["n","Hi Arjun, it's Claire at Maple Street Dental. You're due for a cleaning. Tuesday at 4 or Friday at 8?"],["s","Friday at 8 works."],["n","You're booked. See you Friday."]],log:["Pulled the patients overdue for hygiene","Booked him with his usual hygienist","Updated the recall list"]},
+ {t:"4:50 PM",play:"The Plan Follow-Up",em:"Follow-Up",ch:"Phone · 4 days after her exam",who:"Helen",visit:"Crown, first of two visits",slot:"Wednesday 10:00 AM",why:"Patients leave with a plan and questions they didn't ask in the chair. Claire calls back and books it. Anything clinical goes to your team.",
+  chat:[["n","Hi Helen, it's Claire from Maple Street Dental. Any questions about the crown the doctor recommended?"],["s","Mostly how long it takes."],["n","Two visits, about two weeks apart. I can start you Wednesday at 10 or the Monday after."]],log:["Opened the treatment plans with no date","Answered from the plan notes, nothing clinical","Booked both visits"]},
+ {t:"7:45 PM",play:"The After-Hours Text",em:"After-Hours",ch:"Text · office closed",who:"Sofia",visit:"Whitening consult, free",slot:"Tuesday 5:30 PM",why:"Cosmetic enquiries come in the evening, after you close. Claire answers while they're still thinking about it.",
+  chat:[["s","Do you do whitening? How much is it?"],["n","We do. The consult is free and the dentist goes over options and price there. Tuesday at 5:30 or Thursday at noon?"],["s","Tuesday."]],log:["Replied after hours in seconds","Booked the free whitening consult","Set the day-before reminder"]}];
+const dn={i:0,cur:-.9,target:0,vel:0,raf:0,timer:0,t2:0,playing:true,filled:[0,0,0,0,0,0],bodies:[],drag:null};
+const MSP=[
+ {t:"Night 1 · 10:20 PM",g:"10:20 PM",ch:"Instagram DM",play:"The Consult",em:"Consult",deg:0,row:"Consult booked",chip:"Consult · Thursday 5:30 PM",why:"Most enquiries arrive after you close. Brooke explains the free consult and books it with the right provider.",chat:[["s","How much is lip filler? Anything this week?"],["n","It depends on the look you want, so the consult is free. Thursday at 5:30?"],["s","Yes please."]],log:["Answered the DM at 10:20 PM","Explained the free consult","Booked Thursday 5:30 PM"]},
+ {t:"Night 1 · 10:24 PM",g:"10:24 PM",ch:"Text",play:"The Deposit",em:"Deposit",deg:13,row:"Deposit taken",chip:"Deposit paid · $50",why:"A booking without a deposit is a maybe. Brooke sends the link the moment she books, so a no-show can't cost you a provider hour.",chat:[["n","You're booked for Thursday at 5:30. A $50 deposit holds your time. Here's the link."],["s","Paid. See you Thursday!"]],log:["Sent the deposit link","Took the $50 deposit","Held the provider's hour"]},
+ {t:"Day 2",g:"Day 2",ch:"Text",play:"The Aftercare",em:"Aftercare",deg:28,row:"Review asked for",chip:"Review requested",why:"Brooke checks in after treatment, flags anything the provider should see, and asks for a review while she's happy.",chat:[["n","Hi, it's Brooke from Lumen. How are you feeling after yesterday?"],["s","My skin looks amazing."],["n","So glad. If you have a minute, a review would mean a lot to us."]],log:["Checked in after treatment","Nothing to flag for the provider","Asked for a review"]},
+ {t:"Week 12",g:"Week 12",ch:"Text",play:"The Rebook",em:"Rebook",deg:84,row:"Rebooked",chip:"Rebooked · Friday 10:00 AM",why:"Brooke knows when each treatment is due and offers her usual time with the same provider.",chat:[["n","It's been twelve weeks, so you're due. Your usual Friday at 10 with the same provider?"],["s","Yes, Friday works."]],log:["Saw her treatment was due","Offered her usual Friday","Rebooked with the same provider"]},
+ {t:"Month 6",g:"Month 6",ch:"Text",play:"The Membership",em:"Membership",deg:180,row:"Membership offered",chip:"Member · $99 a month",why:"After her third visit, Brooke offers the membership.",chat:[["n","That was your third visit. Our membership is $99 a month. Want me to set it up?"],["s","Sign me up."]],log:["Counted her third visit","Offered the membership","Set up $99 a month"]},
+ {t:"One year",g:"One year",ch:"12 months",play:"One year later",em:"year",deg:360,row:"A client for the year",chip:"Still a client · month 12",why:"She never called another med spa. She never had to.",chat:[],log:["3 visits booked","1 deposit taken, 1 review asked for","Member since month six"]}];
+const MSC={v:[1,1,1,2,3,3],d:[0,1,1,1,1,1],r:[0,0,1,1,1,1],m:["No","No","No","No","Yes","Yes"]};
+const ms={i:0,cur:0,target:0,vel:0,raf:0,done:[0,0,0,0,0,0],timer:0,t2:0,playing:true,drag:null,D:0};
+function medspaPage(){const d=I["med-spa"],S=STG["med-spa"],C=CINE["med-spa"],A=C.arrive,key="med-spa";return `
+<div class="rw svc ms playing" id="ms" style="--tint:${d.tint}">
+  <div class="rw-left">
+    <div class="rw-head"><span class="eyebrow">${C.eyebrow}</span><h1>${C.h1}</h1><p>Watch twelve months with one client. Every time ${d.agent} acts, the year moves forward. Drag the dial, or tap a moment.</p></div>
+    <div class="rw-stage" id="msStage" tabindex="0" role="region" aria-label="One client, twelve months. Use arrow keys or drag the dial"><div class="rw-ghost" id="msGhost" aria-hidden="true"></div>
+      <div class="ms-dial" id="msDial">
+        <div class="ms-face"><video autoplay muted loop playsinline preload="auto" poster="media/medspa-loop.jpg" aria-hidden="true"><source src="media/medspa-loop.mp4" type="video/mp4"></video></div>
+        <svg class="ms-ring" viewBox="-500 -500 1000 1000" aria-hidden="true"><g transform="rotate(-90)"><circle class="trk" r="440"/><circle class="arc" id="msArc" r="440" pathLength="360" stroke-dasharray="0 360"/></g>
+          ${Array.from({length:12},(_,k)=>{const a=(k+1)*30*Math.PI/180,sx=Math.sin(a),cy=-Math.cos(a);return `<line class="tk" x1="${(sx*452).toFixed(1)}" y1="${(cy*452).toFixed(1)}" x2="${(sx*464).toFixed(1)}" y2="${(cy*464).toFixed(1)}"/><text x="${(sx*488).toFixed(1)}" y="${(cy*488).toFixed(1)}">${k+1}</text>`}).join("")}
+          ${MSP.slice(0,5).map((L,i)=>{const a=L.deg*Math.PI/180;return `<circle class="sd" data-sd="${i}" cx="${(Math.sin(a)*440).toFixed(1)}" cy="${(-Math.cos(a)*440).toFixed(1)}" r="8"/>`}).join("")}</svg>
+        <div class="ms-hand" id="msHand"><i></i></div>
+        <div class="ms-chip" id="msChip"></div>
+      </div></div>
+    <div class="play" id="msPlay" aria-live="polite"></div>
+    <div class="rw-ctl"><button class="icn" id="msPrev" aria-label="Previous moment">${ARWL}</button>
+      <div class="ticks" id="msTicks">${MSP.map((L,i)=>`<button class="tick" data-t="${i}" aria-label="${L.play}"><span class="bar"></span><span>0${i+1}<span class="nm">&nbsp;&nbsp;${L.g}</span></span></button>`).join("")}</div>
+      <button class="icn" id="msAuto" aria-label="Autoplay" aria-pressed="true" style="font-size:.8rem">❚❚</button>
+      <button class="icn" id="msNext" aria-label="Next moment">${ARW}</button></div>
+  </div>
+  <aside class="rw-panel"><div class="rw-ph"><h3>One client, one year</h3><span class="muted-s">Demo client</span></div>
+    <div class="dn-meter"><b id="msN">0</b><span>visits booked</span><i><u id="msBar"></u></i></div>
+    <div class="ms-stats"><div><b id="msD">0</b><span>Deposits</span></div><div><b id="msR">0</b><span>Reviews asked</span></div><div><b id="msM">No</b><span>Member</span></div></div>
+    <ul class="items" id="msRows">${MSP.slice(0,5).map((L,i)=>`<li class="drow" data-r="${i}"><span class="dch">0${i+1}</span><div><b>${L.play}</b><small>${L.chip}</small></div><span class="dst">Waiting</span></li>`).join("")}</ul>
+    <button class="asknoor" data-call="${key}"><span class="av" style="background:${d.tint}">${d.agent[0]}</span><span><b>Hear ${d.agent} take a call.</b><br><span style="color:var(--muted)">Play the client. She books your consult on a real voice call.</span></span></button>
+    <div class="bundle"><button class="bigbtn" data-call="${key}">Talk to ${d.agent} live →</button><a class="ghost" href="#demo">Book a demo</a></div></aside>
+</div>
+<section class="arrive coll" data-sec><img class="bgimg" src="${A.img}" alt="" data-par="-0.08"><div class="wrap" style="position:relative;z-index:2;width:100%"><span class="eyebrow">${A.eyebrow}</span><h2 style="margin-top:14px">${A.h2}</h2>
+  <div class="handoff">${A.hand.map(h=>`<span><small>${h[0]}</small>${h[1]}</span>`).join("")}</div>
+  <p class="lede">${A.lede}</p>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:22px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#demo">Book a demo</a></div></div></section>
+<section data-sec><div class="wrap"><div class="sec-head"><span class="eyebrow"><i class="dot"></i>AI employees for ${d.low}</span><h2>${S.h2}</h2><p class="lede">${d.lede}</p></div>
+  ${playbook(S.book)}
+  <p class="muted-s" style="margin-top:16px">The tags are the systems each job reads or writes. We connect to the ones you already use.</p></div></section>
+<section id="calc-sec" style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow">Calculator</span><h2>What is it worth to <em>you?</em></h2></div><div id="calcWrap">${calcHTML(key,false)}</div></div></section>
+${faq}${demo}`}
+function msLayout(){const st=$("#msStage"),dl=$("#msDial");if(!st)return;const W=st.clientWidth,H=st.clientHeight,mob=W<700;
+  const D=Math.round(Math.min(H*(mob?.8:.84),W*(mob?.8:.5)));ms.D=D;dl.style.width=dl.style.height=D+"px";
+  dl.style.transform=`translate(${Math.round(W/2+(mob?0:W*.17)-D/2)}px,${Math.round(H*(mob?.54:.5)-D/2)}px)`}
+function msDraw(){const a=Math.max(0,Math.min(360,ms.cur));const arc=$("#msArc");if(!arc)return;arc.setAttribute("stroke-dasharray",a.toFixed(2)+" 360");$("#msHand").style.transform="rotate("+a.toFixed(2)+"deg)"}
+function msLoop(){if(!$("#msStage")){ms.raf=0;return}const K=38,C=2*Math.sqrt(K)*.92,h=1/180;
+  if(!ms.drag){for(let s=0;s<3;s++){const acc=-K*(ms.cur-ms.target)-C*ms.vel;ms.vel+=acc*h;ms.cur+=ms.vel*h}
+    if(Math.abs(ms.cur-ms.target)<.03&&Math.abs(ms.vel)<.03){ms.cur=ms.target;ms.vel=0;msDraw();ms.raf=0;return}}
+  msDraw();ms.raf=requestAnimationFrame(msLoop)}
+const msKick=()=>{if(!ms.raf)ms.raf=requestAnimationFrame(msLoop)};
+function msPaint(){const n=ms.done.lastIndexOf(1),set=(id,v)=>{const e=$(id);if(e&&e.textContent!==String(v))e.textContent=v};
+  set("#msN",n<0?0:MSC.v[n]);set("#msD",n<0?0:MSC.d[n]);set("#msR",n<0?0:MSC.r[n]);set("#msM",n<0?"No":MSC.m[n]);
+  $("#msBar").style.transform="scaleX("+(n<0?0:MSP[n].deg/360)+")";
+  $$("#msRows .drow").forEach((r,a)=>{r.classList.toggle("on",!!ms.done[a]);r.classList.toggle("cur",a===ms.i);$(".dst",r).textContent=ms.done[a]?"Done":"Waiting"});
+  $$("#msDial .sd").forEach((c,a)=>c.classList.toggle("on",!!ms.done[a]));
+  $$("#msTicks .tick").forEach((t,j)=>{t.setAttribute("aria-current",j===ms.i);t.classList.toggle("past",!!ms.done[j]&&j!==ms.i)})}
+function msCard(){const L=MSP[ms.i],d=I["med-spa"],n=L.chat.length;
+  $("#msPlay").innerHTML=`<div class="ph"><span style="white-space:nowrap">${L.t}</span><span>${L.ch}</span></div><h4>${L.play.replace(L.em,"<em>"+L.em+"</em>")}</h4><p class="why">${L.why}</p>
+   ${n?`<div class="pchat">${L.chat.map((c,j)=>`<div class="pb ${c[0]}" style="animation-delay:${250+j*600}ms">${c[1]}</div>`).join("")}</div>`:""}
+   <div class="plog"><b>${ms.i===5?"The year, added up":"What "+d.agent+" did"}</b>${L.log.map((t,j)=>`<span style="animation-delay:${250+(n+j)*600}ms">${t}</span>`).join("")}</div>`;
+  const g=$("#msGhost");g.classList.add("out");clearTimeout(ms.gt);ms.gt=setTimeout(()=>{g.textContent=L.g;g.classList.remove("out")},g.textContent?320:0)}
+function msGo(i,manual){i=((i%6)+6)%6;const ch=$("#msChip");ch.classList.remove("on");
+  if(!manual&&i===0){ms.done=[0,0,0,0,0,0];ms.cur=0;ms.vel=0}
+  if(manual){ms.done=ms.done.map((v,a)=>a<i?1:0)}
+  ms.i=i;ms.target=MSP[i].deg;msCard();msPaint();msKick();clearTimeout(ms.t2);
+  ms.t2=setTimeout(()=>{if(!$("#ms"))return;ms.done[i]=1;msPaint();ch.textContent=MSP[i].chip;ch.classList.add("on")},2100);msTimer()}
+function msTimer(){clearTimeout(ms.timer);const el=$("#ms");if(!el)return;el.classList.remove("playing");void el.offsetWidth;if(ms.playing)el.classList.add("playing");
+  if(ms.playing)ms.timer=setTimeout(()=>{if($("#ms")&&!ms.drag&&!$("#callwrap").classList.contains("on"))msGo(ms.i+1);else msTimer()},ms.i===5?10500:6500)}
+function bindMedspa(){const st=$("#msStage");ms.i=0;ms.cur=0;ms.target=0;ms.vel=0;ms.done=[0,0,0,0,0,0];ms.drag=null;msLayout();msDraw();
+  const v=$("video",st);if(v){const pl=()=>{const p=v.play();p&&p.catch&&p.catch(()=>{})};pl();v.addEventListener("canplay",pl,{once:true})}
+  ms.playing=!REDUCED;$("#msAuto").textContent=ms.playing?"❚❚":"▶";msGo(0,true);
+  $("#msPrev").onclick=()=>msGo(ms.i-1,true);$("#msNext").onclick=()=>msGo(ms.i+1,true);
+  $("#msAuto").onclick=e=>{ms.playing=!ms.playing;e.currentTarget.textContent=ms.playing?"❚❚":"▶";e.currentTarget.setAttribute("aria-pressed",ms.playing);msTimer()};
+  $("#msTicks").onclick=e=>{const t=e.target.closest(".tick");if(t)msGo(+t.dataset.t,true)};
+  $("#msRows").onclick=e=>{const r=e.target.closest(".drow");if(r)msGo(+r.dataset.r,true)};
+  st.onkeydown=e=>{if(e.key==="ArrowRight"){e.preventDefault();msGo(ms.i+1,true)}if(e.key==="ArrowLeft"){e.preventDefault();msGo(ms.i-1,true)}};
+  const ang=e=>{const r=$("#msDial").getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);let a=Math.atan2(x,-y)*180/Math.PI;if(a<0)a+=360;return {a,rad:Math.hypot(x,y)/(r.width/2)}};
+  const near=a=>{let b=0,bd=1e9;MSP.forEach((L,i)=>{const d=Math.abs(L.deg-a);if(d<bd){bd=d;b=i}});return b};
+  st.onpointerdown=e=>{const q=ang(e);if(q.rad>1.25)return;ms.drag={x:e.clientX,y:e.clientY,moved:false,last:q.a};try{st.setPointerCapture(e.pointerId)}catch(_){}};
+  st.onpointermove=e=>{if(!ms.drag)return;if(!ms.drag.moved&&Math.hypot(e.clientX-ms.drag.x,e.clientY-ms.drag.y)<8)return;
+    if(!ms.drag.moved){ms.drag.moved=true;st.classList.add("drag");$("#msChip").classList.remove("on");clearTimeout(ms.t2)}
+    let a=ang(e).a;if(Math.abs(a-ms.drag.last)>180)a=ms.drag.last>180?360:0;ms.drag.last=a;ms.cur=a;ms.vel=0;msKick()};
+  const up=()=>{if(!ms.drag)return;const d=ms.drag;ms.drag=null;st.classList.remove("drag");msGo(d.moved?near(ms.cur):ms.i+1,true)};
+  st.onpointerup=up;st.onpointercancel=up;
+  if(!bindMedspa.rs){bindMedspa.rs=1;addEventListener("resize",()=>{msLayout()})}}
+function dentalPage(){const d=I.dental,S=STG.dental;return `
+<div class="rw svc dn playing" id="dn" style="--tint:${d.tint}">
+  <div class="rw-left">
+    <div class="rw-head"><span class="eyebrow">Maple Street Dental · a demo practice run by WearLab AI</span><h1>Six chairs. Zero <em>empty.</em></h1><p>Watch one day. Every time ${d.agent} books a patient, a chair fills. Drag the room, or tap a chair.</p></div>
+    <div class="rw-stage dn-stage" id="dnStage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Six dental chairs. Use arrow keys or drag"><div class="rw-ghost" id="dnGhost" aria-hidden="true"></div></div>
+    <div class="play" id="dnPlay" aria-live="polite"></div>
+    <div class="rw-ctl"><button class="icn" id="dnPrev" aria-label="Previous chair">${ARWL}</button>
+      <div class="ticks" id="dnTicks">${DCH.map((L,i)=>`<button class="tick" data-t="${i}" aria-label="Chair ${i+1}: ${L.play}"><span class="bar"></span><span>0${i+1}<span class="nm">&nbsp;&nbsp;${L.t}</span></span></button>`).join("")}</div>
+      <button class="icn" id="dnAuto" aria-label="Autoplay" aria-pressed="true" style="font-size:.8rem">❚❚</button>
+      <button class="icn" id="dnNext" aria-label="Next chair">${ARW}</button></div>
+  </div>
+  <aside class="rw-panel"><div class="rw-ph"><h3>Chairs ${d.agent} filled</h3><span class="muted-s">Demo day</span></div>
+    <div class="dn-meter"><b id="dnN">0</b><span>of 6 chairs filled</span><i><u id="dnBar"></u></i></div>
+    <ul class="items" id="dnRows">${DCH.map((L,i)=>`<li class="drow" data-r="${i}"><span class="dch">0${i+1}</span><div><b>${L.who} · ${L.visit}</b><small>${L.slot}</small></div><span class="dst">Open</span></li>`).join("")}</ul>
+    <button class="asknoor" data-call="dental"><span class="av" style="background:${d.tint}">${d.agent[0]}</span><span><b>Hear ${d.agent} take a call.</b><br><span style="color:var(--muted)">Play the patient. She books you on a real voice call.</span></span></button>
+    <div class="bundle"><button class="bigbtn" data-call="dental">Talk to ${d.agent} live →</button><a class="ghost" href="#demo">Book a demo</a></div></aside>
+</div>
+<section data-sec><div class="wrap"><div class="sec-head"><span class="eyebrow"><i class="dot"></i>AI employees for ${d.low}</span><h2>${S.h2}</h2><p class="lede">${d.lede}</p>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><button class="pill" data-call="dental">Talk to ${d.agent} live</button><a class="ghost" href="#demo">Book a demo</a></div></div>
+  ${playbook(S.book)}
+  <p class="muted-s" style="margin-top:16px">The tags are the systems each job reads or writes. We connect to the ones you already use.</p></div></section>
+<section id="journey-sec" style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow">From hello to booked</span><h2>One patient, <em>five</em> moments ${d.agent} owns.</h2></div>${journeyHTML("dental",false)}</div></section>
+<section id="calc-sec" style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow">Calculator</span><h2>What is it worth to <em>you?</em></h2></div><div id="calcWrap">${calcHTML("dental",false)}</div></div></section>
+${faq}${demo}`}
+function dnRender(){const st=$("#dnStage");if(!st)return;const W=st.clientWidth,H=st.clientHeight,N=6,step=Math.PI*2/N,mob=W<700;
+  const R=(mob?.5:.36)*W,P=1.5*W,floor=H-26,hor=.5*H;
+  dn.bodies.forEach((b,a)=>{let phi=((a-dn.cur)*step)%(Math.PI*2);if(phi>Math.PI)phi-=Math.PI*2;if(phi<=-Math.PI)phi+=Math.PI*2;
+    const z=R*(1-Math.cos(phi)),persp=P/(P+z),sl=Math.abs(phi)/step,sc=persp*(1+.1*Math.max(0,1-sl));
+    const x=W/2+(mob?0:W*.14)+R*Math.sin(phi)*persp,feet=hor+(floor-hor)*persp,blur=Math.min(sl*1.6,5);
+    b.style.transform=`translate3d(${x}px,${-(H-feet)}px,0) translateX(-50%) scale(${sc})`;b.style.zIndex=Math.round(sc*1000);
+    b.style.opacity=(sl<.5?1:Math.max(.42,1-sl*.24)).toFixed(3);b.style.filter=blur>.05?`blur(${blur.toFixed(1)}px)`:"";b.style.cursor=sl<.5?"default":"pointer"})}
+function dnLoop(){const st=$("#dnStage");if(!st){dn.raf=0;return}const K=70,C=2*Math.sqrt(K),h=1/180;
+  for(let s=0;s<3;s++){const acc=-K*(dn.cur-dn.target)-C*dn.vel;dn.vel+=acc*h;dn.cur+=dn.vel*h}
+  if(Math.abs(dn.cur-dn.target)<.0005&&Math.abs(dn.vel)<.0005&&!dn.drag){dn.cur=dn.target;dnRender();dn.raf=0;return}
+  dnRender();dn.raf=requestAnimationFrame(dnLoop)}
+const dnKick=()=>{if(!dn.raf)dn.raf=requestAnimationFrame(dnLoop)};
+function dnPaint(){const n=dn.filled.reduce((a,b)=>a+b,0);$("#dnN").textContent=n;$("#dnBar").style.transform="scaleX("+n/6+")";
+  dn.bodies.forEach((b,a)=>b.classList.toggle("full",!!dn.filled[a]));
+  $$(".drow").forEach((r,a)=>{r.classList.toggle("on",!!dn.filled[a]);r.classList.toggle("cur",a===dn.i);$(".dst",r).textContent=dn.filled[a]?"Booked":"Open"});
+  $$("#dnTicks .tick").forEach((t,j)=>{t.setAttribute("aria-current",j===dn.i);t.classList.toggle("past",!!dn.filled[j]&&j!==dn.i)})}
+function dnCard(){const L=DCH[dn.i],d=I.dental,n=L.chat.length;
+  $("#dnPlay").innerHTML=`<div class="ph"><span style="white-space:nowrap">Chair 0${dn.i+1}</span><span>${L.ch}</span></div><h4>${L.play.replace(L.em,"<em>"+L.em+"</em>")}</h4><p class="why">${L.why}</p>
+   <div class="pchat">${L.chat.map((c,j)=>`<div class="pb ${c[0]}" style="animation-delay:${250+j*600}ms">${c[1]}</div>`).join("")}</div>
+   <div class="plog"><b>What ${d.agent} did</b>${L.log.map((t,j)=>`<span style="animation-delay:${250+(n+j)*600}ms">${t}</span>`).join("")}</div>`;
+  const g=$("#dnGhost");g.classList.add("out");clearTimeout(dn.gt);dn.gt=setTimeout(()=>{g.textContent=L.t;g.classList.remove("out")},g.textContent?320:0)}
+function dnGo(T,manual){const all=dn.filled.every(Boolean);if(all&&!manual){dn.filled=[0,0,0,0,0,0]}
+  dn.target=T;dn.i=((T%6)+6)%6;dnCard();dnPaint();dnKick();clearTimeout(dn.t2);
+  dn.t2=setTimeout(()=>{if(!$("#dn"))return;dn.filled[dn.i]=1;dnPaint();if(dn.filled.every(Boolean)){const g=$("#dnGhost");g.classList.add("out");setTimeout(()=>{g.textContent="Zero empty";g.classList.remove("out")},320)}},2100);dnTimer()}
+function dnTimer(){clearTimeout(dn.timer);const el=$("#dn");if(!el)return;el.classList.remove("playing");void el.offsetWidth;if(dn.playing)el.classList.add("playing");
+  if(dn.playing)dn.timer=setTimeout(()=>{if($("#dn")&&!dn.drag&&!$("#callwrap").classList.contains("on"))dnGo(Math.round(dn.target)+1);else dnTimer()},dn.filled.filter(Boolean).length>=5?10500:6500)}
+function bindDental(){const st=$("#dnStage"),mh=()=>Math.max(140,Math.round(Math.min(st.clientHeight*.6,st.clientWidth*.5)));
+  dn.bodies=[];dn.cur=REDUCED?0:-.9;dn.target=0;dn.vel=0;dn.i=0;dn.filled=[0,0,0,0,0,0];
+  for(let a=0;a<6;a++){const b=document.createElement("div");b.className="body chair";b.style.height=mh()+"px";b.innerHTML=`<img class="ce" src="media/chair-e.webp" alt="" draggable="false"><img class="cf" src="media/chair-${a+1}.webp" alt="" draggable="false">`;b.dataset.a=a;st.append(b);dn.bodies.push(b)}
+  $$("img",st).forEach(im=>im.addEventListener("load",dnRender));
+  dn.playing=!REDUCED;$("#dnAuto").textContent=dn.playing?"❚❚":"▶";dnGo(0,true);
+  $("#dnPrev").onclick=()=>dnGo(Math.round(dn.target)-1,true);$("#dnNext").onclick=()=>dnGo(Math.round(dn.target)+1,true);
+  $("#dnAuto").onclick=e=>{dn.playing=!dn.playing;e.currentTarget.textContent=dn.playing?"❚❚":"▶";e.currentTarget.setAttribute("aria-pressed",dn.playing);dnTimer()};
+  const jump=k=>{let d=(k-dn.i+6)%6;if(d>3)d-=6;dnGo(Math.round(dn.target)+d,true)};
+  $("#dnTicks").onclick=e=>{const t=e.target.closest(".tick");if(t)jump(+t.dataset.t)};
+  $("#dnRows").onclick=e=>{const r=e.target.closest(".drow");if(r)jump(+r.dataset.r)};
+  st.onkeydown=e=>{if(e.key==="ArrowRight"){e.preventDefault();dnGo(Math.round(dn.target)+1,true)}if(e.key==="ArrowLeft"){e.preventDefault();dnGo(Math.round(dn.target)-1,true)}};
+  st.onpointerdown=e=>{dn.drag={x:e.clientX,t:dn.target,moved:false,el:e.target.closest(".body")}};
+  st.onpointermove=e=>{if(!dn.drag)return;const dx=e.clientX-dn.drag.x;if(Math.abs(dx)>8){dn.drag.moved=true;st.classList.add("drag");dn.target=dn.drag.t-dx/Math.max(140,.34*st.clientWidth);dnKick()}};
+  const up=()=>{if(!dn.drag)return;const d=dn.drag;dn.drag=null;st.classList.remove("drag");
+    if(d.moved)dnGo(Math.round(dn.target),true);else if(d.el)jump(+d.el.dataset.a)};
+  st.onpointerup=up;st.onpointercancel=up;st.onpointerleave=up;
+  if(!bindDental.rs){bindDental.rs=1;addEventListener("resize",()=>{const s2=$("#dnStage");if(!s2)return;const h=Math.max(140,Math.round(Math.min(s2.clientHeight*.6,s2.clientWidth*.5)));dn.bodies.forEach(b=>b.style.height=h+"px");dnRender()})}}
+function rwRender(){const st=$("#rwStage");if(!st)return;const W=st.clientWidth,H=st.clientHeight,N=12,step=Math.PI*2/N,mob=W<700;
+  const R=(mob?.72:.62)*W,P=(mob?1.9:1.65)*W,floor=H-30,hor=.36*H,fs=1.08;
+  rw.bodies.forEach((b,a)=>{let phi=((a-rw.cur)*step)%(Math.PI*2);if(phi>Math.PI)phi-=Math.PI*2;if(phi<=-Math.PI)phi+=Math.PI*2;
+    const z=R*(1-Math.cos(phi)),persp=P/(P+z),sl=Math.abs(phi)/step,sc=persp*(1+(fs-1)*Math.max(0,Math.min(1,1-sl)));
+    const x=W/2+R*Math.sin(phi)*persp,feet=hor+(floor-hor)*persp,blur=sl<=1?1.8*sl:Math.min(1.8+(sl-1)*2,6.5);
+    let op=Math.max(0,Math.min(1,(Math.cos(phi)+.55)/.3));const w=b.offsetWidth;if(x+w*sc/2<-4||x-w*sc/2>W+4)op=0;
+    b.style.transform=`translate3d(${x}px,${-(H-feet)}px,0) translateX(-50%) scale(${sc})`;b.style.opacity=op.toFixed(3);b.style.zIndex=Math.round(sc*1000);
+    b.style.visibility=op<.01?"hidden":"visible";b.style.filter=blur>.05?`blur(${blur.toFixed(1)}px)`:"";b.style.cursor=sl<.5?"default":"pointer"})}
+function rwLoop(t){const st=$("#rwStage");if(!st){rw.raf=0;return}const K=95,C=2*Math.sqrt(K),h=1/180;
+  for(let s=0;s<3;s++){const acc=-K*(rw.cur-rw.target)-C*rw.vel;rw.vel+=acc*h;rw.cur+=rw.vel*h}
+  if(Math.abs(rw.cur-rw.target)<.0005&&Math.abs(rw.vel)<.0005&&!rw.drag){rw.cur=rw.target;rwRender();rw.raf=0;return}
+  rwRender();rw.raf=requestAnimationFrame(rwLoop)}
+const rwKick=()=>{if(!rw.raf)rw.raf=requestAnimationFrame(rwLoop)};
+function rwPanel(){const S=STG[rw.key],d=I[rw.key],L=S.items[rw.i],k=rw.i+1;
+  $("#rwName").textContent=L.name;
+  if(S.shop){$("#rwItems").innerHTML=L.pieces.map((p,n)=>{const id=rw.i+"-"+n,sz=p[2]==="shoe"?[40,41,42,43,44,45]:["XS","S","M","L","XL"];
+    return `<li class="item${rw.sizes[id]?.added?" added":""}" data-id="${id}" style="animation-delay:${n*85+140}ms"><div class="thumb"><img src="media/p${k}${n+1}.webp" alt=""><b>${n+1}</b></div>
+    <div><span class="t">Atelier Sol</span><span class="n2">${p[0]}</span><span class="p">${money(p[1])}.00</span></div><button class="plus" aria-expanded="false" aria-label="Choose a size: ${p[0]}">${rw.sizes[id]?.added?"✓":"+"}</button>
+    <div class="picker" hidden><div class="sizes">${sz.map(s=>`<button aria-pressed="${rw.sizes[id]?.s==s}" data-s="${s}">${s}</button>`).join("")}</div><button class="confirm">Add to bag</button></div></li>`}).join("");
+    const sum=L.pieces.reduce((a,p)=>a+p[1],0);$("#rwDeal").textContent=money(sum)+".00";$("#rwmsg").textContent=""}
+  else $("#rwItems").innerHTML=`<li style="list-style:none"><span class="tstat">${L.stat}</span></li>`+L.ticket.map((t,n)=>`<li class="trow" style="animation-delay:${n*85+140}ms"><span>${t[0]}</span><b>${t[1]}</b></li>`).join("");
+  const n=L.chat.length;
+  $("#rwPlay").innerHTML=`<div class="ph"><span style="white-space:nowrap">Play 0${k}</span><span>${L.ch}</span></div><h4>${L.play.replace(L.em,"<em>"+L.em+"</em>")}</h4><p class="why">${L.why}</p>
+   <div class="pchat">${L.chat.map((c,j)=>`<div class="pb ${c[0]}" style="animation-delay:${300+j*650}ms">${c[1]}</div>`).join("")}</div>
+   <div class="plog"><b>What ${d.agent} did${S.shop?" in Shopify":""}</b>${L.log.map((t,j)=>`<span style="animation-delay:${300+(n+j)*650}ms">${t}</span>`).join("")}</div>`;
+  const g=$("#rwGhost");g.classList.add("out");clearTimeout(rw.gt);rw.gt=setTimeout(()=>{g.textContent=L.play.replace(/^The /,"");g.classList.remove("out")},g.textContent?320:0);
+  $$(".tick").forEach((t,j)=>{t.setAttribute("aria-current",j===rw.i);t.classList.toggle("past",j<rw.i)})}
+function rwGo(T){const n=STG[rw.key].items.length;rw.target=T;rw.i=((T%n)+n)%n;rwPanel();rwKick();rwTimer()}
+function rwTimer(){clearTimeout(rw.timer);const el=$("#rw");if(!el)return;el.classList.remove("playing");void el.offsetWidth;if(rw.playing)el.classList.add("playing");
+  if(rw.playing)rw.timer=setTimeout(()=>{if($("#rw")&&!rw.drag&&!$("#callwrap").classList.contains("on"))rwGo(Math.round(rw.target)+1);else rwTimer()},8000)}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2500)}
+function bindStage(key){rw.key=key;const S=STG[key],n=S.items.length,st=$("#rwStage"),mh=()=>Math.max(120,Math.round((st.clientHeight-52)/1.08*(S.hs||1)));
+  rw.bodies=[];rw.cur=matchMedia("(prefers-reduced-motion:reduce)").matches?0:-1.15;rw.target=0;rw.vel=0;rw.i=0;
+  for(let a=0;a<12;a++){const b=document.createElement("div");b.className="body";b.style.height=mh()+"px";b.innerHTML=`<img src="media/${S.img}-${a%n+1}.webp" alt="" draggable="false">`;b.dataset.a=a;st.append(b);rw.bodies.push(b)}
+  rwPanel();rwKick();rw.playing=!matchMedia("(prefers-reduced-motion:reduce)").matches;$("#rwAuto").textContent=rw.playing?"❚❚":"▶";rwTimer();
+  $$("img",st).forEach(im=>im.addEventListener("load",rwRender));
+  $("#rwPrev").onclick=()=>rwGo(Math.round(rw.target)-1);$("#rwNext").onclick=()=>rwGo(Math.round(rw.target)+1);
+  $("#rwAuto").onclick=e=>{rw.playing=!rw.playing;e.currentTarget.textContent=rw.playing?"❚❚":"▶";e.currentTarget.setAttribute("aria-pressed",rw.playing);rwTimer()};
+  $("#rwTicks").onclick=e=>{const t=e.target.closest(".tick");if(!t)return;let d=(+t.dataset.t-rw.i+n)%n;if(d>n/2)d-=n;rwGo(Math.round(rw.target)+d)};
+  st.onkeydown=e=>{if(e.key==="ArrowRight"){e.preventDefault();rwGo(Math.round(rw.target)+1)}if(e.key==="ArrowLeft"){e.preventDefault();rwGo(Math.round(rw.target)-1)}};
+  st.onpointerdown=e=>{rw.drag={x:e.clientX,t:rw.target,moved:false,el:e.target.closest(".body")}};
+  st.onpointermove=e=>{if(!rw.drag)return;const dx=e.clientX-rw.drag.x;if(Math.abs(dx)>8){rw.drag.moved=true;st.classList.add("drag");rw.target=rw.drag.t-dx/Math.max(120,.3*st.clientWidth);rwKick()}};
+  const up=()=>{if(!rw.drag)return;const d=rw.drag;rw.drag=null;st.classList.remove("drag");
+    if(d.moved)rwGo(Math.round(rw.target));else if(d.el){let k=((+d.el.dataset.a-Math.round(rw.target))%12+12)%12;if(k>6)k-=12;if(k)rwGo(Math.round(rw.target)+k)}};
+  st.onpointerup=up;st.onpointercancel=up;st.onpointerleave=up;
+  if(S.shop){$("#rwItems").onclick=e=>{const li=e.target.closest(".item");if(!li)return;const id=li.dataset.id,pk=$(".picker",li);rw.sizes[id]=rw.sizes[id]||{};
+    if(e.target.closest(".plus")){if(rw.sizes[id].added)return;pk.hidden=!pk.hidden;li.classList.toggle("open",!pk.hidden);rw.playing=false;$("#rwAuto").textContent="▶";rwTimer()}
+    const s=e.target.closest("[data-s]");if(s){rw.sizes[id].s=s.dataset.s;$$("[data-s]",li).forEach(x=>x.setAttribute("aria-pressed",x===s))}
+    if(e.target.closest(".confirm")){if(!rw.sizes[id].s){$("#rwmsg").textContent="Pick a size first.";return}rw.sizes[id].added=true;rw.bag++;$("#bagN").textContent=rw.bag;rwPanel();toast("Piece saved to the demo bag")}};
+  $("#rwAll").onclick=()=>{const L=S.items[rw.i],need=[],ready=[];L.pieces.forEach((p,n)=>{const z=rw.sizes[rw.i+"-"+n]||{};if(z.added)return;(z.s?ready:need).push([n,p[0]])});
+    ready.forEach(([n])=>{rw.sizes[rw.i+"-"+n].added=true;rw.bag++});$("#bagN").textContent=rw.bag;rwPanel();
+    if(need.length){need.forEach(([n])=>{const li=$(`.item[data-id="${rw.i}-${n}"]`);$(".picker",li).hidden=false;li.classList.add("open")});$("#rwmsg").textContent="Pick a size for: "+need.map(x=>x[1]).join(", ");rw.playing=false;$("#rwAuto").textContent="▶";rwTimer()}
+    else toast("Full look saved to the demo bag")}}
+  if(!bindStage.rs){bindStage.rs=1;addEventListener("resize",()=>{if(!$("#rwStage"))return;const S2=STG[rw.key],s2=$("#rwStage"),h=Math.max(120,Math.round((s2.clientHeight-52)/1.08*(S2.hs||1)));rw.bodies.forEach(b=>b.style.height=h+"px");rwRender()})}}
+
+/* ================= scroll parallax ================= */
+const REDUCED=matchMedia("(prefers-reduced-motion:reduce)").matches;let parEls=[],parTick=0;
+function initPar(){parEls=REDUCED?[]:$$("[data-par],[data-parx]").map(el=>({el,sec:el.closest("[data-sec]")||el.parentElement,y:+el.dataset.par||0,x:+el.dataset.parx||0}));onScroll()}
+function onScroll(){parTick=0;driveTick();const vh=innerHeight,y=scrollY;$("header.top").classList.toggle("scrolled",y>vh*.8);
+  const pin=$(".pin");if(pin&&!REDUCED){const p=Math.max(0,Math.min(1,y/Math.max(1,pin.offsetHeight-vh)));
+    const v=$("#heroVid"),c=$("#heroCopy");if(v)v.style.transform="scale("+(1+.55*p).toFixed(4)+")";
+    if(c){c.style.transform="translate3d(0,"+(-p*190).toFixed(1)+"px,0)";c.style.opacity=Math.max(0,1-p*1.7).toFixed(3)}
+    const st=$("#heroStrip"),cu=$("#heroCue");if(st)st.style.opacity=Math.max(0,1-p*4).toFixed(3);if(cu)cu.style.opacity=Math.max(0,1-p*6).toFixed(3)}
+  parEls.forEach(o=>{const r=o.sec.getBoundingClientRect();if(r.bottom<-300||r.top>vh+300)return;const d=r.top+r.height/2-vh/2;
+    o.el.style.transform="translate3d("+(d*o.x).toFixed(1)+"px,"+(d*o.y).toFixed(1)+"px,0)"})}
+addEventListener("scroll",()=>{if(!parTick)parTick=requestAnimationFrame(onScroll)},{passive:true});
+addEventListener("resize",()=>{if(!parTick)parTick=requestAnimationFrame(onScroll)});
+
+/* ================= routing ================= */
+const ANCH={team:"#team-sec",live:"#live-sec",demo:"#demo-sec",calculator:"#calc-sec",journey:"#journey-sec",faq:"#faq-sec",industries:"#industries-sec"};
+function draw(key){clearTimeout(ms.timer);clearTimeout(ms.t2);cancelAnimationFrame(ms.raf);ms.raf=0;clearTimeout(dn.timer);clearTimeout(dn.t2);cancelAnimationFrame(dn.raf);dn.raf=0;clearTimeout(rw.timer);cancelAnimationFrame(rw.raf);rw.raf=0;current=key;
+  document.body.dataset.theme=key==="home"?"dark":"white";
+  document.body.classList.toggle("noir",!!CINE[key]&&!CINE[key].light);$("#links").innerHTML=ORDER.map(k=>`<a href="#${k}" ${k===key?'aria-current="page"':""}>${I[k].nav}</a>`).join("");
+  $("#app").innerHTML=key==="home"?home():key==="fashion"?fashion():key==="dental"?dentalPage():key==="med-spa"?medspaPage():CINE[key]?cinePage(key):page(key);
+  if(key==="home"){$$("[data-j]").forEach(b=>b.onclick=()=>{sel.journey=b.dataset.j;$$("[data-j]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#journeyBig").innerHTML=bigStages(sel.journey);initPar()});bindCalc(sel.calc,true)}
+  else{if(key==="dental")bindDental();else if(key==="med-spa")bindMedspa();else if(!CINE[key])bindStage(key);bindCalc(key,false)}
+  bindForm(key);initPar()}
+function render(){const h=(location.hash||"").replace("#","");
+  if(ANCH[h]){if(!current)draw("home");const el=$(ANCH[h])||$("#demo-sec");el&&el.scrollIntoView();return}
+  draw(I[h]?h:"home");scrollTo(0,0)}
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-call]");if(c){e.preventDefault();openCall(c.dataset.call);return}
+  if(e.target.closest("[data-endcall]")){endCall();return}
+  const a=e.target.closest("a[href^='#']");if(!a)return;const h=a.getAttribute("href").slice(1);
+  if(ANCH[h]){const el=$(ANCH[h]);if(el){e.preventDefault();el.scrollIntoView()}}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#callwrap").classList.contains("on"))endCall()});
+addEventListener("hashchange",render);
+render();
+</script>
+</body>
+</html>
