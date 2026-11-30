@@ -526,6 +526,35 @@ body.noir header.top .pill{background:#fff;color:#151413}
 .ms-stats span{font-family:var(--mono);font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:700px){.ms .rw-stage{min-height:400px;background:radial-gradient(60% 50% at 50% 56%,color-mix(in srgb,var(--tint) 62%,transparent),transparent 74%)}.ms .tick[aria-current="true"]{flex:0 0 70px}.ms .tick span{display:none}.ms .ticks{gap:4px}.ms-chip{font-size:.74rem;padding:9px 14px 9px 10px}}
 .callp.ringing .orb{animation:ringing 1.3s ease-out infinite}@keyframes ringing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--t) 75%,transparent)}100%{box-shadow:0 0 0 34px transparent}}
+/* ============ HVAC: the thermostat ============ */
+.hv .rw-stage{background:#0b1220;touch-action:pan-y;margin-top:16px}.hv .drow small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hv-bg{object-position:38% 72%}
+.hv.playing .tick[aria-current="true"] .bar::after{animation-duration:6.5s}
+.hv-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;pointer-events:none;transition:opacity 2.4s var(--ease);animation:hvdrift 26s ease-in-out infinite alternate}
+.hv-bg.warm{opacity:0}.hv.warm .hv-bg.warm{opacity:1}
+@keyframes hvdrift{from{transform:scale(1.04) translateX(-.8%)}to{transform:scale(1.1) translateX(.8%)}}
+.hv-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,10,20,.72),rgba(6,10,20,.18) 46%,rgba(6,10,20,.1)),linear-gradient(to top,rgba(6,10,20,.55),transparent 40%);pointer-events:none}
+.hv-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity 2.4s var(--ease)}
+.hv.warm .hv-snow{opacity:.35}.hv.spring .hv-snow{opacity:0}
+.hv-snow i{position:absolute;top:-4%;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);filter:blur(var(--b));animation:hvfall var(--d) linear var(--dl) infinite}
+@keyframes hvfall{to{transform:translate3d(var(--x),110vh,0)}}
+.hv .rw-ghost{color:rgba(255,255,255,.1);z-index:1}
+.hv-stat{position:absolute;left:0;top:0;border-radius:50%;z-index:2;--glow:#7DB8FF;cursor:grab;touch-action:none;
+  background:radial-gradient(circle at 34% 26%,#3a3f49,#15171c 58%,#0a0b0e);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 0 0 10px rgba(12,14,18,.9),0 0 0 11px rgba(255,255,255,.16),0 50px 90px -30px rgba(0,0,0,.8),0 0 110px -10px color-mix(in srgb,var(--glow) 55%,transparent);transition:box-shadow 1.6s var(--ease)}
+.hv-stat:active{cursor:grabbing}
+.hv.warm .hv-stat{--glow:#FFB25A}.hv.spring .hv-stat{--glow:#67D6C8}
+.hv-stat::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--glow);opacity:.5;animation:hvpulse 3.2s ease-out infinite;pointer-events:none;transition:border-color 1.6s}
+@keyframes hvpulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.2);opacity:0}}
+.hv-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;will-change:transform}
+.hv-ring line{stroke:rgba(255,255,255,.28);stroke-width:3;stroke-linecap:round}
+.hv-ring line.hot{stroke:var(--glow);transition:stroke 1.6s}
+.hv-ring circle{fill:var(--glow);transition:fill 1.6s}
+.hv-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;pointer-events:none;gap:2px}
+.hv-mode{font-family:var(--mono);font-size:clamp(.5rem,1.1vw,.66rem);letter-spacing:.16em;text-transform:uppercase;color:var(--glow);transition:color 1.6s}
+.hv-temp{font-size:clamp(3.4rem,9vw,6.4rem);font-weight:200;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;display:flex;align-items:flex-start}
+.hv-temp sup{font-size:.3em;font-weight:300;margin-top:.5em;letter-spacing:0;opacity:.7}
+.hv-sub{font-size:clamp(.66rem,1.3vw,.82rem);color:rgba(255,255,255,.72);max-width:70%;text-align:center;min-height:1.3em}
+.hv .ms-chip{bottom:-22px}
+@media (max-width:700px){.hv .rw-stage{min-height:420px}.hv .tick[aria-current="true"]{flex:0 0 70px}.hv .tick span{display:none}.hv .ticks{gap:4px}.hv-shade{background:linear-gradient(to top,rgba(6,10,20,.6),rgba(6,10,20,.2))}}
 /* ============ service stages ============ */
 .rw.svc .rw-stage{background:radial-gradient(58% 46% at 50% 104%,color-mix(in srgb,var(--tint) 70%,transparent),transparent 72%)}
 .tstat{display:inline-flex;gap:8px;align-items:center;font-size:.72rem;font-weight:500;padding:7px 13px;border-radius:30px;background:color-mix(in srgb,var(--go) 13%,transparent);color:#126a3f;margin:2px 0 16px}
@@ -1186,6 +1215,87 @@ function bindMedspa(){const st=$("#msStage");ms.i=0;ms.cur=0;ms.target=0;ms.vel=
   const up=()=>{if(!ms.drag)return;const d=ms.drag;ms.drag=null;st.classList.remove("drag");msGo(d.moved?near(ms.cur):ms.i+1,true)};
   st.onpointerup=up;st.onpointercancel=up;
   if(!bindMedspa.rs){bindMedspa.rs=1;addEventListener("resize",()=>{msLayout()})}}
+const HVS=[
+ {g:"2:14 AM",mode:"Heat · not running",t0:61,t1:58,sub:"Indoor, and falling",a:{mode:"Heat · not running",sub:"Tech booked · 7:00 AM",t:58},cls:"",acls:"",chip:"Booked · 7:00 AM"},
+ {g:"6:40 AM",mode:"Heat · not running",t0:58,t1:58,sub:"Waiting on the tech",a:{mode:"Heat · on",sub:"After the 7:00 AM visit",t:70},cls:"",acls:"warm",chip:"Marcus is 20 minutes out"},
+ {g:"Day 3",mode:"Heat · on",t0:70,t1:70,sub:"Old system, estimate open",a:{mode:"Heat · on",sub:"Install booked · Thursday",t:70},cls:"warm",acls:"warm",chip:"Estimate won · install Thursday"},
+ {g:"Spring",mode:"Cool · on",t0:74,t1:76,sub:"First warm week",a:{mode:"Cool · on",sub:"Tune-up booked · Friday",t:72},cls:"warm spring",acls:"warm spring",chip:"Tune-up booked · Friday"}];
+const hv={i:0,cur:0,target:0,vel:0,raf:0,done:[0,0,0,0],timer:0,t2:0,playing:true,drag:null,temp:61,tt:61,traf:0};
+function hvacPage(){const key="hvac",d=I.hvac,S=STG.hvac,IT=S.items;return `
+<div class="rw svc hv playing" id="hv" style="--tint:${d.tint}">
+  <div class="rw-left">
+    <div class="rw-head"><span class="eyebrow">${S.eyebrow}</span><h1>It's 2:14 AM and the heat is <em>out.</em></h1><p>Watch one house go from cold to warm. Every quarter turn is a job ${d.agent} runs for your shop. Turn the thermostat, or tap a job.</p></div>
+    <div class="rw-stage" id="hvStage" tabindex="0" role="region" aria-label="A thermostat in front of a house. Use arrow keys or turn the dial">
+      <img class="hv-bg" src="media/house-cold.jpg" alt=""><img class="hv-bg warm" src="media/house-warm.jpg" alt=""><div class="hv-shade"></div>
+      <div class="hv-snow" aria-hidden="true">${Array.from({length:46},(_,k)=>{const r=n=>((Math.sin((k+1)*n)*43758.5453)%1+1)%1;return `<i style="left:${(r(12.9)*104-2).toFixed(1)}%;--s:${(2+r(7.3)*4).toFixed(1)}px;--o:${(.35+r(3.1)*.55).toFixed(2)};--b:${(r(5.7)*1.4).toFixed(1)}px;--d:${(7+r(2.3)*9).toFixed(1)}s;--dl:-${(r(9.1)*16).toFixed(1)}s;--x:${(r(4.4)*90-45).toFixed(0)}px"></i>`}).join("")}</div>
+      <div class="rw-ghost" id="hvGhost" aria-hidden="true"></div>
+      <div class="hv-stat" id="hvStat">
+        <svg class="hv-ring" id="hvRing" viewBox="-500 -500 1000 1000" aria-hidden="true">${Array.from({length:72},(_,k)=>{const a=k*5*Math.PI/180,q=k%18===0,x=Math.sin(a),y=-Math.cos(a);return `<line${q?' class="hot"':""} x1="${(x*(q?392:420)).toFixed(1)}" y1="${(y*(q?392:420)).toFixed(1)}" x2="${(x*452).toFixed(1)}" y2="${(y*452).toFixed(1)}"/>`}).join("")}<circle cx="0" cy="-476" r="9"/></svg>
+        <div class="hv-face"><span class="hv-mode" id="hvMode"></span><span class="hv-temp"><span id="hvTemp">61</span><sup>°F</sup></span><span class="hv-sub" id="hvSub"></span></div>
+        <div class="ms-chip" id="hvChip"></div>
+      </div></div>
+    <div class="play" id="hvPlay" aria-live="polite"></div>
+    <div class="rw-ctl"><button class="icn" id="hvPrev" aria-label="Previous job">${ARWL}</button>
+      <div class="ticks" id="hvTicks">${IT.map((L,i)=>`<button class="tick" data-t="${i}" aria-label="${L.play}"><span class="bar"></span><span>0${i+1}<span class="nm">&nbsp;&nbsp;${HVS[i].g}</span></span></button>`).join("")}</div>
+      <button class="icn" id="hvAuto" aria-label="Autoplay" aria-pressed="true" style="font-size:.8rem">❚❚</button>
+      <button class="icn" id="hvNext" aria-label="Next job">${ARW}</button></div>
+  </div>
+  <aside class="rw-panel"><div class="rw-ph"><h3>Jobs ${d.agent} handled</h3><span class="muted-s">Demo shop</span></div>
+    <div class="dn-meter"><b id="hvN">0</b><span>of 4 jobs handled</span><i><u id="hvBar"></u></i></div>
+    <ul class="items" id="hvRows">${IT.map((L,i)=>`<li class="drow" data-r="${i}"><span class="dch">0${i+1}</span><div><b>${L.play}</b><small>${L.name.split(" · ")[0]} · ${L.stat}</small></div><span class="dst">Open</span></li>`).join("")}</ul>
+    <button class="asknoor" data-call="${key}"><span class="av" style="background:${d.tint}">${d.agent[0]}</span><span><b>${S.ask}</b><br><span style="color:var(--muted)">${S.ask2}</span></span></button>
+    <div class="bundle"><button class="bigbtn" data-call="${key}">Talk to ${d.agent} live →</button><a class="ghost" href="#demo">Book a demo</a></div></aside>
+</div>
+<section data-sec><div class="wrap"><div class="sec-head"><span class="eyebrow"><i class="dot"></i>AI employees for ${d.low}</span><h2>${S.h2}</h2><p class="lede">${d.lede}</p>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#demo">Book a demo</a></div></div>
+  ${playbook(S.book)}
+  <p class="muted-s" style="margin-top:16px">The tags are the systems each job reads or writes. We connect to the ones you already use.</p></div></section>
+<section id="journey-sec" style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow">From hello to booked</span><h2>One customer, <em>five</em> moments ${d.agent} owns.</h2></div>
+  ${journeyHTML(key,false)}</div></section>
+<section id="calc-sec" style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow">Calculator</span><h2>What is it worth to <em>you?</em></h2></div><div id="calcWrap">${calcHTML(key,false)}</div></div></section>
+${faq}${demo}`}
+function hvLayout(){const st=$("#hvStage"),el=$("#hvStat");if(!st)return;const W=st.clientWidth,H=st.clientHeight,mob=W<700;
+  const D=Math.round(Math.min(H*(mob?.6:.6),W*(mob?.64:.35)));el.style.width=el.style.height=D+"px";
+  el.style.transform=`translate(${Math.round(W/2+(mob?0:W*.2)-D/2)}px,${Math.round(H*(mob?.5:.47)-D/2)}px)`}
+function hvDraw(){const r=$("#hvRing");if(r)r.style.transform="rotate("+(hv.cur*90).toFixed(2)+"deg)"}
+function hvLoop(){if(!$("#hvStage")){hv.raf=0;return}const K=60,C=2*Math.sqrt(K)*.8,h=1/180;
+  if(!hv.drag){for(let s=0;s<3;s++){const acc=-K*(hv.cur-hv.target)-C*hv.vel;hv.vel+=acc*h;hv.cur+=hv.vel*h}
+    if(Math.abs(hv.cur-hv.target)<.0008&&Math.abs(hv.vel)<.0008){hv.cur=hv.target;hv.vel=0;hvDraw();hv.raf=0;return}}
+  hvDraw();hv.raf=requestAnimationFrame(hvLoop)}
+const hvKick=()=>{if(!hv.raf)hv.raf=requestAnimationFrame(hvLoop)};
+function hvTempTo(t){hv.tt=t;if(hv.traf)return;const step=()=>{const e=$("#hvTemp");if(!e){hv.traf=0;return}const d=hv.tt-hv.temp;
+    if(Math.abs(d)<.04){hv.temp=hv.tt;e.textContent=Math.round(hv.temp);hv.traf=0;return}hv.temp+=d*.035+Math.sign(d)*.012;e.textContent=Math.round(hv.temp);hv.traf=requestAnimationFrame(step)};hv.traf=requestAnimationFrame(step)}
+function hvFace(o,cls){const el=$("#hv");if(!el)return;el.classList.toggle("warm",/warm/.test(cls));el.classList.toggle("spring",/spring/.test(cls));$("#hvMode").textContent=o.mode;$("#hvSub").textContent=o.sub}
+function hvPaint(){const n=hv.done.reduce((a,b)=>a+b,0);$("#hvN").textContent=n;$("#hvBar").style.transform="scaleX("+n/4+")";
+  $$("#hvRows .drow").forEach((r,a)=>{r.classList.toggle("on",!!hv.done[a]);r.classList.toggle("cur",a===hv.i);$(".dst",r).textContent=hv.done[a]?"Done":"Open"});
+  $$("#hvTicks .tick").forEach((t,j)=>{t.setAttribute("aria-current",j===hv.i);t.classList.toggle("past",!!hv.done[j]&&j!==hv.i)})}
+function hvCard(){const L=STG.hvac.items[hv.i],d=I.hvac,n=L.chat.length;
+  $("#hvPlay").innerHTML=`<div class="ph"><span style="white-space:nowrap">${L.name}</span><span>${L.ch}</span></div><h4>${L.play.replace(L.em,"<em>"+L.em+"</em>")}</h4><p class="why">${L.why}</p>
+   <div class="pchat">${L.chat.map((c,j)=>`<div class="pb ${c[0]}" style="animation-delay:${250+j*600}ms">${c[1]}</div>`).join("")}</div>
+   <div class="plog"><b>What ${d.agent} did</b>${L.log.map((t,j)=>`<span style="animation-delay:${250+(n+j)*600}ms">${t}</span>`).join("")}</div>`;
+  const g=$("#hvGhost");g.classList.add("out");clearTimeout(hv.gt);hv.gt=setTimeout(()=>{g.textContent=HVS[hv.i].g;g.classList.remove("out")},g.textContent?320:0)}
+function hvGo(T,manual){const i=((T%4)+4)%4,P=HVS[i],ch=$("#hvChip");ch.classList.remove("on");
+  if(!manual&&i===0)hv.done=[0,0,0,0];if(manual)hv.done=hv.done.map((v,a)=>a<i?1:0);
+  hv.i=i;hv.target=T;hvCard();hvPaint();hvKick();hvFace(P,P.cls);if(Math.abs(hv.temp-P.t0)>9){hv.temp=P.t0}hvTempTo(P.t1);clearTimeout(hv.t2);
+  hv.t2=setTimeout(()=>{if(!$("#hv"))return;hv.done[i]=1;hvPaint();hvFace(P.a,P.acls);hvTempTo(P.a.t);ch.textContent=P.chip;ch.classList.add("on")},2300);hvTimer()}
+function hvTimer(){clearTimeout(hv.timer);const el=$("#hv");if(!el)return;el.classList.remove("playing");void el.offsetWidth;if(hv.playing)el.classList.add("playing");
+  if(hv.playing)hv.timer=setTimeout(()=>{if($("#hv")&&!hv.drag&&!$("#callwrap").classList.contains("on"))hvGo(Math.round(hv.target)+1);else hvTimer()},hv.i===3?9500:6500)}
+function bindHvac(){const st=$("#hvStage"),dial=$("#hvStat");hv.i=0;hv.cur=REDUCED?0:-.5;hv.target=0;hv.vel=0;hv.done=[0,0,0,0];hv.drag=null;hv.temp=63;cancelAnimationFrame(hv.traf);hv.traf=0;hvLayout();hvDraw();
+  hv.playing=!REDUCED;$("#hvAuto").textContent=hv.playing?"❚❚":"▶";hvGo(0,true);
+  $("#hvPrev").onclick=()=>hvGo(Math.round(hv.target)-1,true);$("#hvNext").onclick=()=>hvGo(Math.round(hv.target)+1,true);
+  $("#hvAuto").onclick=e=>{hv.playing=!hv.playing;e.currentTarget.textContent=hv.playing?"❚❚":"▶";e.currentTarget.setAttribute("aria-pressed",hv.playing);hvTimer()};
+  const jump=k=>{let d=(k-hv.i+4)%4;if(d>2)d-=4;hvGo(Math.round(hv.target)+d,true)};
+  $("#hvTicks").onclick=e=>{const t=e.target.closest(".tick");if(t)jump(+t.dataset.t)};
+  $("#hvRows").onclick=e=>{const r=e.target.closest(".drow");if(r)jump(+r.dataset.r)};
+  st.onkeydown=e=>{if(e.key==="ArrowRight"){e.preventDefault();hvGo(Math.round(hv.target)+1,true)}if(e.key==="ArrowLeft"){e.preventDefault();hvGo(Math.round(hv.target)-1,true)}};
+  const ang=e=>{const r=dial.getBoundingClientRect();return Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))*180/Math.PI};
+  dial.onpointerdown=e=>{hv.drag={a:ang(e),acc:0,c0:hv.target,x:e.clientX,y:e.clientY,moved:false};try{dial.setPointerCapture(e.pointerId)}catch(_){}};
+  dial.onpointermove=e=>{const d=hv.drag;if(!d)return;if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return;
+    if(!d.moved){d.moved=true;d.a=ang(e);$("#hvChip").classList.remove("on");clearTimeout(hv.t2)}
+    let a=ang(e),da=a-d.a;if(da>180)da-=360;if(da<-180)da+=360;d.a=a;d.acc+=da;hv.cur=d.c0+d.acc/90;hv.vel=0;hvKick()};
+  const up=()=>{const d=hv.drag;if(!d)return;hv.drag=null;hvGo(d.moved?Math.round(hv.cur):Math.round(hv.target)+1,true)};
+  dial.onpointerup=up;dial.onpointercancel=up;
+  if(!bindHvac.rs){bindHvac.rs=1;addEventListener("resize",()=>{hvLayout()})}}
 function dentalPage(){const d=I.dental,S=STG.dental;return `
 <div class="rw svc dn playing" id="dn" style="--tint:${d.tint}">
   <div class="rw-left">
@@ -1323,12 +1433,12 @@ addEventListener("resize",()=>{if(!parTick)parTick=requestAnimationFrame(onScrol
 
 /* ================= routing ================= */
 const ANCH={team:"#team-sec",live:"#live-sec",demo:"#demo-sec",calculator:"#calc-sec",journey:"#journey-sec",faq:"#faq-sec",industries:"#industries-sec"};
-function draw(key){clearTimeout(ms.timer);clearTimeout(ms.t2);cancelAnimationFrame(ms.raf);ms.raf=0;clearTimeout(dn.timer);clearTimeout(dn.t2);cancelAnimationFrame(dn.raf);dn.raf=0;clearTimeout(rw.timer);cancelAnimationFrame(rw.raf);rw.raf=0;current=key;
+function draw(key){clearTimeout(hv.timer);clearTimeout(hv.t2);cancelAnimationFrame(hv.raf);hv.raf=0;cancelAnimationFrame(hv.traf);hv.traf=0;clearTimeout(ms.timer);clearTimeout(ms.t2);cancelAnimationFrame(ms.raf);ms.raf=0;clearTimeout(dn.timer);clearTimeout(dn.t2);cancelAnimationFrame(dn.raf);dn.raf=0;clearTimeout(rw.timer);cancelAnimationFrame(rw.raf);rw.raf=0;current=key;
   document.body.dataset.theme=key==="home"?"dark":"white";
   document.body.classList.toggle("noir",!!CINE[key]&&!CINE[key].light);$("#links").innerHTML=ORDER.map(k=>`<a href="#${k}" ${k===key?'aria-current="page"':""}>${I[k].nav}</a>`).join("");
-  $("#app").innerHTML=key==="home"?home():key==="fashion"?fashion():key==="dental"?dentalPage():key==="med-spa"?medspaPage():CINE[key]?cinePage(key):page(key);
+  $("#app").innerHTML=key==="home"?home():key==="fashion"?fashion():key==="dental"?dentalPage():key==="med-spa"?medspaPage():key==="hvac"?hvacPage():CINE[key]?cinePage(key):page(key);
   if(key==="home"){$$("[data-j]").forEach(b=>b.onclick=()=>{sel.journey=b.dataset.j;$$("[data-j]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#journeyBig").innerHTML=bigStages(sel.journey);initPar()});bindCalc(sel.calc,true)}
-  else{if(key==="dental")bindDental();else if(key==="med-spa")bindMedspa();else if(!CINE[key])bindStage(key);bindCalc(key,false)}
+  else{if(key==="dental")bindDental();else if(key==="med-spa")bindMedspa();else if(key==="hvac")bindHvac();else if(!CINE[key])bindStage(key);bindCalc(key,false)}
   bindForm(key);initPar()}
 function render(){const h=(location.hash||"").replace("#","");
   if(ANCH[h]){if(!current)draw("home");const el=$(ANCH[h])||$("#demo-sec");el&&el.scrollIntoView();return}
