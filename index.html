@@ -555,6 +555,26 @@ body.noir header.top .pill{background:#fff;color:#151413}
 .hv-sub{font-size:clamp(.66rem,1.3vw,.82rem);color:rgba(255,255,255,.72);max-width:70%;text-align:center;min-height:1.3em}
 .hv .ms-chip{bottom:-22px}
 @media (max-width:700px){.hv .rw-stage{min-height:420px}.hv .tick[aria-current="true"]{flex:0 0 70px}.hv .tick span{display:none}.hv .ticks{gap:4px}.hv-shade{background:linear-gradient(to top,rgba(6,10,20,.6),rgba(6,10,20,.2))}}
+/* ============ SMALL BUSINESS: the street ============ */
+.sb .rw-stage{background:#0c1424;touch-action:pan-y;margin-top:16px;cursor:grab}
+.sb .rw-stage.drag{cursor:grabbing}
+.sb.playing .tick[aria-current="true"] .bar::after{animation-duration:6.5s}
+.sb-street{position:absolute;left:0;top:0;height:100%;display:flex;will-change:transform}
+.sb-shop{position:relative;height:100%;flex:none;overflow:hidden}
+.sb-shop img{position:absolute;top:0;height:100%;width:400%;max-width:none;object-fit:cover;object-position:50% 92%;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.sb-shop img.lit{opacity:0;transition:opacity 1.8s var(--ease)}
+.sb-shop.on img.lit{opacity:1}
+.sb-shop::after{content:"";position:absolute;inset:0;background:rgba(8,12,24,.26);transition:opacity .9s var(--ease);pointer-events:none}
+.sb-shop.cur::after{opacity:0}
+.sb-sign{position:absolute;left:50%;top:7%;transform:translateX(-50%);z-index:2;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(10,14,26,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);padding:8px 14px;border-radius:30px;white-space:nowrap;display:flex;gap:9px;align-items:center}
+.sb-sign::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff6b5e;box-shadow:0 0 0 0 rgba(255,107,94,.7);animation:sbring 1.4s ease-out infinite}
+.sb-shop.on .sb-sign::before{background:var(--go);animation:none}
+@keyframes sbring{to{box-shadow:0 0 0 12px rgba(255,107,94,0)}}
+.sb-shop .ms-chip{bottom:12%;z-index:3}
+.sb-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,10,20,.7),rgba(6,10,20,.1) 44%,transparent),linear-gradient(to top,rgba(6,10,20,.5),transparent 30%);pointer-events:none;z-index:4}
+.sb .rw-ghost{color:rgba(255,255,255,.12);z-index:5;top:1%}
+.sb .drow small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:700px){.sb .rw-stage{min-height:400px}.sb .tick[aria-current="true"]{flex:0 0 70px}.sb .tick span{display:none}.sb .ticks{gap:4px}.sb-shade{background:linear-gradient(to top,rgba(6,10,20,.5),transparent 30%)}}
 /* ============ service stages ============ */
 .rw.svc .rw-stage{background:radial-gradient(58% 46% at 50% 104%,color-mix(in srgb,var(--tint) 70%,transparent),transparent 72%)}
 .tstat{display:inline-flex;gap:8px;align-items:center;font-size:.72rem;font-weight:500;padding:7px 13px;border-radius:30px;background:color-mix(in srgb,var(--go) 13%,transparent);color:#126a3f;margin:2px 0 16px}
@@ -1296,6 +1316,73 @@ function bindHvac(){const st=$("#hvStage"),dial=$("#hvStat");hv.i=0;hv.cur=REDUC
   const up=()=>{const d=hv.drag;if(!d)return;hv.drag=null;hvGo(d.moved?Math.round(hv.cur):Math.round(hv.target)+1,true)};
   dial.onpointerup=up;dial.onpointercancel=up;
   if(!bindHvac.rs){bindHvac.rs=1;addEventListener("resize",()=>{hvLayout()})}}
+const SBG=["9:50 PM","20 seconds","Sunday night","Day 30"];
+const sb={i:0,cur:0,target:0,vel:0,raf:0,done:[0,0,0,0],timer:0,t2:0,playing:true,drag:null,w:0};
+function smbPage(){const key="small-business",d=I[key],S=STG[key],IT=S.items;return `
+<div class="rw svc sb playing" id="sb" style="--tint:${d.tint}">
+  <div class="rw-left">
+    <div class="rw-head"><span class="eyebrow">${S.eyebrow}</span><h1>Every shop on the street has a lead <em>waiting.</em></h1><p>Slide down the street. At each door, ${d.agent} does the job the owner never has time for, and the lights come on. Drag the street, or tap a shop.</p></div>
+    <div class="rw-stage" id="sbStage" tabindex="0" role="region" aria-label="A street of four shops. Use arrow keys or drag">
+      <div class="sb-street" id="sbStreet">${[0,1,2].map(c=>IT.map((L,i)=>`<div class="sb-shop" data-a="${i}"><img src="media/street-dark.jpg" alt="" style="left:${-i*100}%"><img class="lit" src="media/street-lit.jpg" alt="" style="left:${-i*100}%"><span class="sb-sign">${L.name}</span><div class="ms-chip"></div></div>`).join("")).join("")}</div>
+      <div class="sb-shade"></div><div class="rw-ghost" id="sbGhost" aria-hidden="true"></div></div>
+    <div class="play" id="sbPlay" aria-live="polite"></div>
+    <div class="rw-ctl"><button class="icn" id="sbPrev" aria-label="Previous shop">${ARWL}</button>
+      <div class="ticks" id="sbTicks">${IT.map((L,i)=>`<button class="tick" data-t="${i}" aria-label="${L.name}: ${L.play}"><span class="bar"></span><span>0${i+1}<span class="nm">&nbsp;&nbsp;${L.name}</span></span></button>`).join("")}</div>
+      <button class="icn" id="sbAuto" aria-label="Autoplay" aria-pressed="true" style="font-size:.8rem">❚❚</button>
+      <button class="icn" id="sbNext" aria-label="Next shop">${ARW}</button></div>
+  </div>
+  <aside class="rw-panel"><div class="rw-ph"><h3>Leads ${d.agent} handled</h3><span class="muted-s">Demo street</span></div>
+    <div class="dn-meter"><b id="sbN">0</b><span>of 4 shops lit</span><i><u id="sbBar"></u></i></div>
+    <ul class="items" id="sbRows">${IT.map((L,i)=>`<li class="drow" data-r="${i}"><span class="dch">0${i+1}</span><div><b>${L.name} · ${L.play}</b><small>${L.stat}</small></div><span class="dst">Waiting</span></li>`).join("")}</ul>
+    <button class="asknoor" data-call="${key}"><span class="av" style="background:${d.tint}">${d.agent[0]}</span><span><b>${S.ask}</b><br><span style="color:var(--muted)">${S.ask2}</span></span></button>
+    <div class="bundle"><button class="bigbtn" data-call="${key}">Talk to ${d.agent} live →</button><a class="ghost" href="#demo">Book a demo</a></div></aside>
+</div>
+<section data-sec><div class="wrap"><div class="sec-head"><span class="eyebrow"><i class="dot"></i>AI employees for ${d.low}</span><h2>${S.h2}</h2><p class="lede">${d.lede}</p>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><button class="pill" data-call="${key}">Talk to ${d.agent} live</button><a class="ghost" href="#demo">Book a demo</a></div></div>
+  ${playbook(S.book)}
+  <p class="muted-s" style="margin-top:16px">The tags are the systems each job reads or writes. We connect to the ones you already use.</p></div></section>
+<section id="journey-sec" style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow">From hello to booked</span><h2>One customer, <em>five</em> moments ${d.agent} owns.</h2></div>
+  ${journeyHTML(key,false)}</div></section>
+<section id="calc-sec" style="padding-top:10px"><div class="wrap"><div class="sec-head"><span class="eyebrow">Calculator</span><h2>What is it worth to <em>you?</em></h2></div><div id="calcWrap">${calcHTML(key,false)}</div></div></section>
+${faq}${demo}`}
+function sbLayout(){const st=$("#sbStage");if(!st)return;const W=st.clientWidth,H=st.clientHeight,mob=W<700;
+  sb.w=Math.round(Math.max(H*.82,W*(mob?.78:.46)));sb.fx=W*(mob?.5:.66);$$(".sb-shop",st).forEach(e=>e.style.width=sb.w+"px");sbDraw()}
+function sbDraw(){const el=$("#sbStreet");if(!el)return;const c=((sb.cur%4)+4)%4;el.style.transform=`translate3d(${(sb.fx-(4+c+.5)*sb.w).toFixed(1)}px,0,0)`;
+  const k=Math.round(c)%4;$$(".sb-shop",el).forEach(e=>e.classList.toggle("cur",+e.dataset.a===k))}
+function sbLoop(){if(!$("#sbStage")){sb.raf=0;return}const K=46,C=2*Math.sqrt(K)*.95,h=1/180;
+  if(!sb.drag){for(let s=0;s<3;s++){const acc=-K*(sb.cur-sb.target)-C*sb.vel;sb.vel+=acc*h;sb.cur+=sb.vel*h}
+    if(Math.abs(sb.cur-sb.target)<.0006&&Math.abs(sb.vel)<.0006){sb.cur=sb.target;sb.vel=0;sbDraw();sb.raf=0;return}}
+  sbDraw();sb.raf=requestAnimationFrame(sbLoop)}
+const sbKick=()=>{if(!sb.raf)sb.raf=requestAnimationFrame(sbLoop)};
+function sbPaint(){const n=sb.done.reduce((a,b)=>a+b,0),IT=STG["small-business"].items;$("#sbN").textContent=n;$("#sbBar").style.transform="scaleX("+n/4+")";
+  $$("#sbStreet .sb-shop").forEach(e=>{const a=+e.dataset.a,on=!!sb.done[a];e.classList.toggle("on",on);const ch=$(".ms-chip",e);ch.textContent=IT[a].stat;ch.classList.toggle("on",on&&a===sb.i)});
+  $$("#sbRows .drow").forEach((r,a)=>{r.classList.toggle("on",!!sb.done[a]);r.classList.toggle("cur",a===sb.i);$(".dst",r).textContent=sb.done[a]?"Done":"Waiting"});
+  $$("#sbTicks .tick").forEach((t,j)=>{t.setAttribute("aria-current",j===sb.i);t.classList.toggle("past",!!sb.done[j]&&j!==sb.i)})}
+function sbCard(){const L=STG["small-business"].items[sb.i],d=I["small-business"],n=L.chat.length;
+  $("#sbPlay").innerHTML=`<div class="ph"><span style="white-space:nowrap">${L.name}</span><span>${L.ch}</span></div><h4>${L.play.replace(L.em,"<em>"+L.em+"</em>")}</h4><p class="why">${L.why}</p>
+   <div class="pchat">${L.chat.map((c,j)=>`<div class="pb ${c[0]}" style="animation-delay:${250+j*600}ms">${c[1]}</div>`).join("")}</div>
+   <div class="plog"><b>What ${d.agent} did</b>${L.log.map((t,j)=>`<span style="animation-delay:${250+(n+j)*600}ms">${t}</span>`).join("")}</div>`;
+  const g=$("#sbGhost");g.classList.add("out");clearTimeout(sb.gt);sb.gt=setTimeout(()=>{g.textContent=SBG[sb.i];g.classList.remove("out")},g.textContent?320:0)}
+function sbGo(T,manual){const i=((T%4)+4)%4;if(!manual&&sb.done.every(Boolean))sb.done=[0,0,0,0];
+  sb.i=i;sb.target=T;sbCard();sbPaint();sbKick();clearTimeout(sb.t2);
+  sb.t2=setTimeout(()=>{if(!$("#sb"))return;sb.done[i]=1;sbPaint()},2300);sbTimer()}
+function sbTimer(){clearTimeout(sb.timer);const el=$("#sb");if(!el)return;el.classList.remove("playing");void el.offsetWidth;if(sb.playing)el.classList.add("playing");
+  if(sb.playing)sb.timer=setTimeout(()=>{if($("#sb")&&!sb.drag&&!$("#callwrap").classList.contains("on"))sbGo(Math.round(sb.target)+1);else sbTimer()},sb.done.filter(Boolean).length>=3?9500:6500)}
+function bindSmb(){const st=$("#sbStage");sb.i=0;sb.cur=REDUCED?0:-.6;sb.target=0;sb.vel=0;sb.done=[0,0,0,0];sb.drag=null;sbLayout();
+  $$("img",st).forEach(im=>im.addEventListener("load",sbLayout,{once:true}));
+  sb.playing=!REDUCED;$("#sbAuto").textContent=sb.playing?"❚❚":"▶";sbGo(0,true);
+  $("#sbPrev").onclick=()=>sbGo(Math.round(sb.target)-1,true);$("#sbNext").onclick=()=>sbGo(Math.round(sb.target)+1,true);
+  $("#sbAuto").onclick=e=>{sb.playing=!sb.playing;e.currentTarget.textContent=sb.playing?"❚❚":"▶";e.currentTarget.setAttribute("aria-pressed",sb.playing);sbTimer()};
+  const jump=k=>{let d=(k-sb.i+4)%4;if(d>2)d-=4;sbGo(Math.round(sb.target)+d,true)};
+  $("#sbTicks").onclick=e=>{const t=e.target.closest(".tick");if(t)jump(+t.dataset.t)};
+  $("#sbRows").onclick=e=>{const r=e.target.closest(".drow");if(r)jump(+r.dataset.r)};
+  st.onkeydown=e=>{if(e.key==="ArrowRight"){e.preventDefault();sbGo(Math.round(sb.target)+1,true)}if(e.key==="ArrowLeft"){e.preventDefault();sbGo(Math.round(sb.target)-1,true)}};
+  st.onpointerdown=e=>{sb.drag={x:e.clientX,t:sb.target,moved:false,el:e.target.closest(".sb-shop")}};
+  st.onpointermove=e=>{const d=sb.drag;if(!d)return;const dx=e.clientX-d.x;if(!d.moved&&Math.abs(dx)<8)return;
+    if(!d.moved){d.moved=true;st.classList.add("drag");clearTimeout(sb.t2);try{st.setPointerCapture(e.pointerId)}catch(_){}}sb.cur=d.t-dx/sb.w;sb.vel=0;sbKick()};
+  const up=()=>{const d=sb.drag;if(!d)return;sb.drag=null;st.classList.remove("drag");if(d.moved)sbGo(Math.round(sb.cur),true);else if(d.el)jump(+d.el.dataset.a)};
+  st.onpointerup=up;st.onpointercancel=up;st.onpointerleave=()=>{if(sb.drag&&!sb.drag.moved)sb.drag=null};
+  if(!bindSmb.rs){bindSmb.rs=1;addEventListener("resize",()=>{sbLayout()})}}
 function dentalPage(){const d=I.dental,S=STG.dental;return `
 <div class="rw svc dn playing" id="dn" style="--tint:${d.tint}">
   <div class="rw-left">
@@ -1433,12 +1520,12 @@ addEventListener("resize",()=>{if(!parTick)parTick=requestAnimationFrame(onScrol
 
 /* ================= routing ================= */
 const ANCH={team:"#team-sec",live:"#live-sec",demo:"#demo-sec",calculator:"#calc-sec",journey:"#journey-sec",faq:"#faq-sec",industries:"#industries-sec"};
-function draw(key){clearTimeout(hv.timer);clearTimeout(hv.t2);cancelAnimationFrame(hv.raf);hv.raf=0;cancelAnimationFrame(hv.traf);hv.traf=0;clearTimeout(ms.timer);clearTimeout(ms.t2);cancelAnimationFrame(ms.raf);ms.raf=0;clearTimeout(dn.timer);clearTimeout(dn.t2);cancelAnimationFrame(dn.raf);dn.raf=0;clearTimeout(rw.timer);cancelAnimationFrame(rw.raf);rw.raf=0;current=key;
+function draw(key){clearTimeout(sb.timer);clearTimeout(sb.t2);cancelAnimationFrame(sb.raf);sb.raf=0;clearTimeout(hv.timer);clearTimeout(hv.t2);cancelAnimationFrame(hv.raf);hv.raf=0;cancelAnimationFrame(hv.traf);hv.traf=0;clearTimeout(ms.timer);clearTimeout(ms.t2);cancelAnimationFrame(ms.raf);ms.raf=0;clearTimeout(dn.timer);clearTimeout(dn.t2);cancelAnimationFrame(dn.raf);dn.raf=0;clearTimeout(rw.timer);cancelAnimationFrame(rw.raf);rw.raf=0;current=key;
   document.body.dataset.theme=key==="home"?"dark":"white";
   document.body.classList.toggle("noir",!!CINE[key]&&!CINE[key].light);$("#links").innerHTML=ORDER.map(k=>`<a href="#${k}" ${k===key?'aria-current="page"':""}>${I[k].nav}</a>`).join("");
-  $("#app").innerHTML=key==="home"?home():key==="fashion"?fashion():key==="dental"?dentalPage():key==="med-spa"?medspaPage():key==="hvac"?hvacPage():CINE[key]?cinePage(key):page(key);
+  $("#app").innerHTML=key==="home"?home():key==="fashion"?fashion():key==="dental"?dentalPage():key==="med-spa"?medspaPage():key==="hvac"?hvacPage():key==="small-business"?smbPage():CINE[key]?cinePage(key):page(key);
   if(key==="home"){$$("[data-j]").forEach(b=>b.onclick=()=>{sel.journey=b.dataset.j;$$("[data-j]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#journeyBig").innerHTML=bigStages(sel.journey);initPar()});bindCalc(sel.calc,true)}
-  else{if(key==="dental")bindDental();else if(key==="med-spa")bindMedspa();else if(key==="hvac")bindHvac();else if(!CINE[key])bindStage(key);bindCalc(key,false)}
+  else{if(key==="dental")bindDental();else if(key==="med-spa")bindMedspa();else if(key==="hvac")bindHvac();else if(key==="small-business")bindSmb();else if(!CINE[key])bindStage(key);bindCalc(key,false)}
   bindForm(key);initPar()}
 function render(){const h=(location.hash||"").replace("#","");
   if(ANCH[h]){if(!current)draw("home");const el=$(ANCH[h])||$("#demo-sec");el&&el.scrollIntoView();return}
