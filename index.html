@@ -818,6 +818,7 @@ body.noir header.top .pill{background:#fff;color:#151413}
 .vs li::before{content:"×";position:absolute;left:2px;color:rgba(255,255,255,.4)}.vs .us li{color:#fff}.vs .us li::before{content:"✓";color:#9db4ff}
 .lg{overflow:hidden;border-top:1px solid var(--dl);padding:26px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .lg>div{display:flex;gap:64px;width:max-content;animation:lgrun 38s linear infinite}.lg a{white-space:nowrap;font-size:1.12rem;font-weight:500;letter-spacing:-.01em;color:rgba(255,255,255,.62);transition:color .3s}.lg a:hover{color:#fff}
+.lgo{display:inline-flex;align-items:center;gap:12px;line-height:1}.lgo img{display:block;width:auto;max-width:none}.lgo b{font-weight:600;font-size:1rem;color:#fff;white-space:nowrap}.cs-c .lgo{height:48px}.lg a{display:flex;align-items:center;opacity:.78;transition:opacity .3s}.lg a:hover{opacity:1}.lg>div{align-items:center;gap:76px}
 .lg small{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-left:10px}
 @keyframes lgrun{to{transform:translateX(-50%)}}
 .cs-f{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:36px}
@@ -1914,39 +1915,40 @@ function demoVideo(){let n="";try{n=sessionStorage.getItem("wl_lead")||""}catch(
 const ANCH={team:"#team-sec",live:"#live-sec",calculator:"#calc-sec",journey:"#journey-sec",faq:"#faq-sec",industries:"#industries-sec"};
 /* ===== Clients. Fill the blank KPI values here: put the number between the first pair of quotes. ===== */
 const CL=[
- {k:"wearlab-inc",n:"WearLab Inc",ind:"fashion",tag:"Fashion production house",h:"WearLab Inc went from 35 to 92 appointments a month.",
+ {k:"wearlab-inc",lg:["media/logos/wearlabinc.png",30,0],n:"WearLab Inc",ind:"fashion",tag:"Fashion production house",h:"WearLab Inc went from 35 to 92 appointments a month.",
   about:"WearLab Inc is a fashion production house. Sales, paperwork and stock ordering all ran by hand, so leads waited while the team caught up.",
   did:["Sales follow-up on every new lead","Proposals written and sent","Contracts issued","Invoices raised","Inventory orders placed"],
   kpi:[["35 → 92","appointments a month in the first 30 days, on the same ad spend"],["","hours of admin taken off the team each week"],["","of proposals sent the same day","%"]]},
- {k:"ismile-dentistry",n:"iSmile Dentistry",ind:"dental",tag:"Family and cosmetic dentistry · Tampa, FL",h:"iSmile Dentistry books patients after the front desk goes home.",
+ {k:"ismile-dentistry",lg:["media/logos/ismile.png",36,0],n:"iSmile Dentistry",ind:"dental",tag:"Family and cosmetic dentistry · Tampa, FL",h:"iSmile Dentistry books patients after the front desk goes home.",
   about:"iSmile Dentistry is a family and cosmetic practice in North Tampa. Patients who called or messaged after closing had to wait until morning to book.",
   did:["After-hours calls and messages answered","Appointments booked straight into the schedule"],
   kpi:[["+27%","more bookings, taken after the practice had closed"],["","new patients booked a month"],["","fewer no-shows","%"]]},
- {k:"quorum-group",n:"Quorum Group",ind:"hvac",tag:"Construction · Langley, BC",h:"Quorum Group's HVAC enquiries get an answer in seconds.",
+ {k:"quorum-group",lg:["media/logos/quorum.png",30,0],n:"Quorum Group",ind:"hvac",tag:"Construction · Langley, BC",h:"Quorum Group's HVAC enquiries get an answer in seconds.",
   about:"Quorum Group is a construction company in Langley, British Columbia. We work with them on the HVAC side of the business.",
   did:["HVAC enquiries answered and qualified","Jobs booked onto the schedule"],
   kpi:[["","faster reply to a new enquiry","%"],["","HVAC jobs booked a month"],["","hours saved each week"]]},
- {k:"enerco-electrical",n:"Enerco Electrical",ind:"hvac",tag:"Electrical contractor · Langley, BC",h:"Enerco Electrical runs lead to finished job on one AI flow.",
+ {k:"enerco-electrical",lg:["media/logos/enerco.svg",30,0],n:"Enerco Electrical",ind:"hvac",tag:"Electrical contractor · Langley, BC",h:"Enerco Electrical runs lead to finished job on one AI flow.",
   about:"Enerco Electrical is an electrical contractor in Langley, British Columbia. We automated their entire lead flow, through customer success and jobs.",
   did:["Every new lead captured and answered","Customer success follow-ups","Jobs scheduled and tracked"],
   kpi:[["","more leads turned into booked jobs","%"],["","seconds to answer a new lead"],["","hours saved each week"]]},
- {k:"pm-installation-group",n:"P&M Installation Group",ind:"small-business",tag:"Cabinetry and appliance installation · Coquitlam, BC",h:"P&M Installation Group put dispatch, leads and support on AI.",
+ {k:"pm-installation-group",lg:["media/logos/pm.png",46,1],n:"P&M Installation Group",ind:"small-business",tag:"Cabinetry and appliance installation · Coquitlam, BC",h:"P&M Installation Group put dispatch, leads and support on AI.",
   about:"P&M Installation Group is a family-run cabinetry and appliance installation business in Coquitlam, British Columbia. We rebuilt their funnel, and AI now runs the work around every job.",
   did:["Funnel rebuilt","Dispatch","Lead handling","Every inbox answered","Customer support"],
   kpi:[["","more installs booked","%"],["","average review rating","★"],["","new reviews since launch"]]},
- {k:"allstar-auto-finance",n:"Allstar Auto Finance",ind:"auto",tag:"Auto sales and financing · Vancouver, BC",h:"Allstar Auto Finance answers every buyer, day or night.",
+ {k:"allstar-auto-finance",lg:["media/logos/allstar.png",48,0],n:"Allstar Auto Finance",ind:"auto",tag:"Auto sales and financing · Vancouver, BC",h:"Allstar Auto Finance answers every buyer, day or night.",
   about:"Allstar Auto Finance sells and finances vehicles online from Vancouver, British Columbia. We rebuilt how the dealership handles its buyers.",
   did:["Buyer enquiries answered","Follow-up until the buyer books or passes"],
   kpi:[["","more appointments set","%"],["","seconds to answer a new buyer"],["","after-hours leads handled a month"]]},
- {k:"paytrie",n:"Paytrie",ind:"small-business",tag:"Fintech · Canada",h:"Paytrie's support tickets get an answer from AI first.",
+ {k:"paytrie",lg:["media/logos/paytrie.svg",26,0],n:"Paytrie",ind:"small-business",tag:"Fintech · Canada",h:"Paytrie's support tickets get an answer from AI first.",
   about:"Paytrie is a Canadian fintech that lets people buy and sell stablecoins. We fixed how their support tickets are handled.",
   did:["Support tickets sorted and answered","Hard cases passed to the team with notes"],
   kpi:[["","of tickets resolved without a person","%"],["","minutes to first reply"],["","fewer open tickets","%"]]}
 ];
 const CLK=Object.fromEntries(CL.map(c=>[c.k,c]));
 const kv=k=>`<b class="kv">${k[0]?k[0]:`<i class="blank"></i>${k[2]||""}`}</b>`;
-const csCard=c=>`<a class="cs-c" href="#story-${c.k}" data-ind="${c.ind}"><span class="tg">${I[c.ind].nav} · ${c.n}</span><h3>${c.h}</h3><div>${kv(c.kpi[0])}<span class="kl">${c.kpi[0][1]}</span></div><span class="go">Read the story →</span></a>`;
-const logoStrip=()=>{const r=CL.map(c=>`<a href="#story-${c.k}">${c.n}<small>${I[c.ind].nav}</small></a>`).join("");return `<div class="lg" aria-label="Clients"><div>${r}${r}</div></div>`};
+const lgo=(c,m=1)=>`<span class="lgo"><img src="${c.lg[0]}" alt="${c.n}" style="height:${Math.round(c.lg[1]*m)}px" loading="lazy">${c.lg[2]?`<b>${c.n}</b>`:""}</span>`;
+const csCard=c=>`<a class="cs-c" href="#story-${c.k}" data-ind="${c.ind}">${lgo(c)}<span class="tg">${I[c.ind].nav} · ${c.n}</span><h3>${c.h}</h3><div>${kv(c.kpi[0])}<span class="kl">${c.kpi[0][1]}</span></div><span class="go">Read the story →</span></a>`;
+const logoStrip=()=>{const r=CL.map(c=>`<a href="#story-${c.k}" title="${c.n}">${lgo(c,1.15)}</a>`).join("");return `<div class="lg" aria-label="Clients"><div>${r}${r}</div></div>`};
 function clientBand(ind){const cs=CL.filter(c=>c.ind===ind);if(!cs.length)return "";return `<div class="pd"><section class="cb"><div class="wrap"><div class="pd-h"><h2>${cs.length>1?"Clients":"A client"} running this <em>today.</em></h2><p>${cs.map(c=>c.n).join(" and ")} ${cs.length>1?"run":"runs"} on a WearLab AI employee.</p></div><div class="cs-g">${cs.map(csCard).join("")}</div></div></section></div>`}
 const JX={
  hvac:["9:42 PM · Text","My furnace just quit. Can someone come tomorrow?","Sorry about that. I can get a tech out tomorrow. Is it blowing cold air, or not turning on at all?","Not turning on","Thanks. Is the system gas or electric, and about how old?","Gas, maybe 12 years","I have 8:00 AM or 11:30 AM tomorrow. Which works?","8 AM","Tomorrow · 8:00 AM","Your tech arrives tomorrow between 8 and 9. Reply C to confirm.","It's been a year since your last tune-up. Want me to book one before winter?"],
@@ -1984,7 +1986,7 @@ function custPage(){const inds=ORDER.filter(k=>CL.some(c=>c.ind===k));return `<d
 <section class="pd-dark"><div class="wrap pd-end"><h2>Want to be the next story?</h2><div class="pd-cta"><a class="pd-btn" href="#watch-demo">Watch a demo</a><button class="pd-btn gh" data-call="">Talk to one live</button></div></div></section></div>`}
 function bindCust(){$$("#csF button").forEach(b=>b.onclick=()=>{$$("#csF button").forEach(x=>x.setAttribute("aria-pressed",x===b));$$("#csG .cs-c").forEach(c=>c.hidden=!!b.dataset.f&&c.dataset.ind!==b.dataset.f)})}
 function storyPage(k){const c=CLK[k],d=I[c.ind],more=CL.filter(x=>x.k!==k).slice(0,3);return `<div class="pd">
-<section class="pg-hero left" style="padding-bottom:clamp(90px,13vh,140px)"><div class="wrap"><span class="ey"><a href="#customers">Customer stories</a> · ${d.nav} · ${c.tag}</span><h1>${c.h}</h1></div></section>
+<section class="pg-hero left" style="padding-bottom:clamp(90px,13vh,140px)"><div class="wrap"><span class="ey"><a href="#customers">Customer stories</a> · ${d.nav} · ${c.tag}</span><div style="margin:26px 0 6px">${lgo(c,1.7)}</div><h1>${c.h}</h1></div></section>
 <section class="pd-light" style="padding-top:0"><div class="wrap"><div class="st-k">${c.kpi.map(x=>`<div>${kv(x)}<span>${x[1]}</span></div>`).join("")}</div>
  <div class="st-b"><div><h2>About ${c.n}</h2><p>${c.about}</p></div><div><h2>What we automated</h2><ul>${c.did.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
  <div class="st-v"><div><span class="rec"><i></i>Recording</span><b>${c.n} on working with WearLab AI</b><small>Video testimonial coming soon.</small></div></div>
