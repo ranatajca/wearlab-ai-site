@@ -982,6 +982,14 @@ body.nofab .fab{display:none}
 .h-ind .im{aspect-ratio:1.05}.h-ind img.cut{object-fit:cover}
 .itop{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin-bottom:34px}.itop div{background:#18181C;color:#fff;border-radius:10px;aspect-ratio:1;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;font-size:.76rem}.itop svg{width:30px;height:30px;fill:#fff}
 @media (max-width:900px){.itop{grid-template-columns:repeat(4,1fr)}.h-tr .lg>div{grid-template-columns:repeat(2,1fr);gap:30px 20px}.h-tr .lg a{min-width:0;max-width:100%}.h-tr .lg .lgo{max-width:100%}.h-tr .lg img{max-width:140px;height:auto!important;max-height:30px;object-fit:contain}.h-tr .lg .lgo b{display:none}}
+/* ---- glitch fixes ---- */
+.pd-cover{position:relative}.pd-cover::before{content:"";position:absolute;left:0;right:0;top:0;height:1200px;pointer-events:none;z-index:0;border-radius:44px 44px 0 0;background:radial-gradient(46% 70% at 0% 0%,rgba(214,150,60,.2),transparent 72%),radial-gradient(44% 70% at 100% 0%,rgba(70,100,190,.2),transparent 72%)}
+.pd-cover>section{position:relative;z-index:1}.pd-cover .pd-dark{background:transparent}.pd-cover .pd-dark::before{display:none}
+.sx-c{-webkit-backdrop-filter:none;backdrop-filter:none;background:#24242b}.sx-c.me{background:#2b3152}.sx-c.wh{background:#fff}
+.sx-sc[data-s="3"] .sx-c:not(.wh){background:rgba(24,24,28,.94)}
+.vt-t small{white-space:nowrap}
+body.lock{overflow:hidden}
+@media (min-width:901px){.hero{left:max(calc(75.5*var(--u)),calc((100vw - 1200px)/2))}.scrollcue{right:max(calc(75*var(--u)),calc((100vw - 1200px)/2))}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -2199,7 +2207,7 @@ function home4(){return `<div class="pd">
 <section class="pd-dark pd-full"><div class="wrap"><div class="pd-h"><span class="eyebrow" style="color:rgba(255,255,255,.6)">The WearLab AI difference</span><h2 style="margin-top:14px">From missed leads to a calendar that fills <em>itself.</em></h2><p>Slow replies and follow-up nobody has time for cost you customers you already paid to reach.</p></div>
   <div class="df"><div class="k hd"></div><div class="b hd">Before WearLab AI</div><div class="a hd"><span style="color:var(--acc);margin-right:8px;vertical-align:-2px">${IC.zap}</span>With your AI employee</div>${DIFF.map((r,i)=>`<div class="k"><i>${r[0]}</i>${r[1]}</div><div class="b">${r[2]}</div><div class="a${i===DIFF.length-1?" ls":""}">${r[3]}</div>`).join("")}</div></div></section>
 <section class="pd-light"><div class="wrap"><div class="vt"><div><span class="eyebrow">Grow with us</span><h2>Businesses that run on WearLab AI</h2></div>
-  <div class="vt-r">${CL.map(c=>`<a class="vt-t" href="#story-${c.k}"><img class="bg" src="${CPH[c.k]}" alt="" loading="lazy"><span class="tg">${I[c.ind].nav}</span><span class="pl">${IC.play}</span><div>${lgo(c,.9)}<small>Video testimonial · recording now</small></div></a>`).join("")}</div></div></div></section>
+  <div class="vt-r">${CL.map(c=>`<a class="vt-t" href="#story-${c.k}"><img class="bg" src="${CPH[c.k]}" alt="" loading="lazy"><span class="tg">${I[c.ind].nav}</span><span class="pl">${IC.play}</span><div>${lgo(c,.9)}<small>Recording now</small></div></a>`).join("")}</div></div></div></section>
 ${boxCTA()}
 <section class="pd-light"><div class="wrap"><div class="fm"><div><h2>More booked jobs, without adding headcount</h2><p>Your AI employee answers at once, qualifies the lead and books the appointment, so your team stays with the customers and conversations that need a person.</p><a class="pd-btn dk" href="#watch-demo">Watch a demo ▷</a></div>
   <video controls preload="none" playsinline poster="media/demo-film.jpg" src="${FUNNEL.film}"></video></div></div></section>
@@ -2219,8 +2227,8 @@ function bindHome4(){clearInterval(pdT);clearInterval(pdC);sxI=0;
   pdT=setInterval(()=>{if(!$("#sxSt")){clearInterval(pdT);return}if(innerWidth<=900)sxSet((sxI+1)%4)},5200);
   const words=["Answering…","Booking…","Following up…","Confirming…"];let n=0;pdC=setInterval(()=>{const e=$("#pdChip");if(!e){clearInterval(pdC);return}n=(n+1)%words.length;e.textContent=words[n]},1900);
   const pk=$("#pdPick");let seen=false;try{seen=!!sessionStorage.getItem("wl_pick")}catch(e){}
-  const close=()=>{pk.classList.remove("on");try{sessionStorage.setItem("wl_pick","1")}catch(e){}};
-  if(!seen&&!REDUCED)setTimeout(()=>{if($("#pdPick")&&current==="home")pk.classList.add("on")},1400);
+  const close=()=>{pk.classList.remove("on");document.body.classList.remove("lock");try{sessionStorage.setItem("wl_pick","1")}catch(e){}};
+  if(!seen&&!REDUCED)setTimeout(()=>{if($("#pdPick")&&current==="home"&&scrollY<200){pk.classList.add("on");document.body.classList.add("lock")}},1400);
   $("#pdPickX").onclick=close;pk.onclick=e=>{if(e.target===pk||e.target.closest("a"))close()}}
 addEventListener("scroll",sxScroll,{passive:true});
 /* ---- global bar, floating CTA, mobile menu ---- */
@@ -2276,7 +2284,7 @@ function thanksPage(){return `<div class="pd">${pgHero("You're booked","Thank yo
 Object.assign(PAGES,{why:[whyPage,null],resources:[resPage,null],calculator:[calcPage,()=>bindCalc(sel.calc,true)],faq:[faqPage,null],integrations:[intgPage,null],refer:[referPage,bindRefer],privacy:[legalPage("privacy"),null],terms:[legalPage("terms"),null],"thank-you":[thanksPage,null]});
 function draw(key){clearTimeout(au.timer);clearTimeout(au.t2);cancelAnimationFrame(au.raf);au.raf=0;clearTimeout(sb.timer);clearTimeout(sb.t2);cancelAnimationFrame(sb.raf);sb.raf=0;clearTimeout(hv.timer);clearTimeout(hv.t2);cancelAnimationFrame(hv.raf);hv.raf=0;cancelAnimationFrame(hv.traf);hv.traf=0;clearTimeout(ms.timer);clearTimeout(ms.t2);cancelAnimationFrame(ms.raf);ms.raf=0;clearTimeout(dn.timer);clearTimeout(dn.t2);cancelAnimationFrame(dn.raf);dn.raf=0;clearTimeout(rw.timer);cancelAnimationFrame(rw.raf);rw.raf=0;current=key;
   clearInterval(pdT);clearInterval(pdC);document.body.dataset.theme="white";
-  chrome();document.body.classList.add("noir");document.body.classList.toggle("nofab",key==="watch-demo"||key==="demo-video");$("header.top").style.top="";$("#links").innerHTML=navHTML(key);
+  chrome();document.body.classList.add("noir");document.body.classList.remove("lock");document.body.classList.toggle("nofab",key==="watch-demo"||key==="demo-video");$("header.top").style.top="";$("#links").innerHTML=navHTML(key);
   $("#app").innerHTML=PAGES[key]?PAGES[key][0]():key.indexOf("story-")===0?storyPage(key.slice(6)):key.indexOf("guide-")===0?guidePage(key.slice(6)):key==="home"?home4():key==="watch-demo"?watchDemo():key==="demo-video"?demoVideo():key==="fashion"?fashion():key==="dental"?dentalPage():key==="med-spa"?medspaPage():key==="hvac"?hvacPage():key==="small-business"?smbPage():key==="auto"?autoPage():CINE[key]?cinePage(key):page(key);
   if(isPg(key)){PAGES[key]&&PAGES[key][1]&&PAGES[key][1]();initPar();return}if(I[key])$("#app").insertAdjacentHTML("beforeend",clientBand(key));
   if(key==="watch-demo"){bindWatch();return}if(key==="demo-video"){return}
